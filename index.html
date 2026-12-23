@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>더엘 운영관리</title>
+  <meta name="application-name" content="더엘 운영관리">
+  <meta name="apple-mobile-web-app-title" content="더엘 운영관리">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0F1E3A">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: #0F1E3A;
+      color: #F8FAFC;
+    }
+    .wrap {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .logo {
+      width: 112px;
+      height: 112px;
+      border-radius: 26px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      margin-bottom: 20px;
+      object-fit: cover;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .sub {
+      font-size: 15px;
+      color: #CBD5E1;
+      line-height: 1.5;
+      margin-bottom: 28px;
+    }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      max-width: 300px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: #C9A24B;
+      color: #0F1E3A;
+      font-size: 18px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(201, 162, 75, 0.3);
+    }
+    .btn:active { transform: scale(0.98); }
+    .guide {
+      margin-top: 28px;
+      width: 100%;
+      max-width: 320px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 14px;
+      color: #E2E8F0;
+      line-height: 1.6;
+      text-align: left;
+    }
+    .guide strong { color: #FDE68A; }
+    .guide p + p { margin-top: 6px; }
+    .loading {
+      font-size: 15px;
+      color: #CBD5E1;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="view-install">
+    <img class="logo" src="./icon-192.png" alt="더엘 운영관리 로고">
+    <h1>더엘 운영관리</h1>
+    <p class="sub">홈 화면에 추가하면 별도 앱 없이<br>공식 로고 아이콘으로 바로 열립니다.</p>
+    <a class="btn" id="open-btn" href="https://script.google.com/macros/s/AKfycbzYSKkEGo43H-VGy--pQ0E2MgmzHqzQYb-4G6AUMWzBhYORNf2XoaVuoPheKXDfgM3a/exec">바로 열기</a>
+    <div class="guide">
+      <p><strong>아이폰 (Safari)</strong><br>아래 공유(□↑) → <strong>홈 화면에 추가</strong></p>
+      <p><strong>갤럭시 (크롬·삼성 인터넷)</strong><br>메뉴(⋮ / ≡) → <strong>홈 화면에 추가</strong></p>
+    </div>
+  </div>
+
+  <div class="wrap" id="view-launch" style="display:none;">
+    <img class="logo" src="./icon-192.png" alt="더엘 운영관리 로고">
+    <h1>더엘 운영관리</h1>
+    <p class="loading">화면을 열고 있어요...</p>
+  </div>
+
+  <script>
+    var TARGET_URL = 'https://script.google.com/macros/s/AKfycbzYSKkEGo43H-VGy--pQ0E2MgmzHqzQYb-4G6AUMWzBhYORNf2XoaVuoPheKXDfgM3a/exec';
+    var isStandalone = (window.navigator.standalone === true) ||
+      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    if (isStandalone) {
+      document.getElementById('view-install').style.display = 'none';
+      document.getElementById('view-launch').style.display = 'flex';
+      window.location.replace(TARGET_URL);
+    }
+  </script>
+</body>
+</html>
