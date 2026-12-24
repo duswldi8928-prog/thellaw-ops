@@ -752,6 +752,41 @@ body, button, input, select, textarea{ font-family:"Pretendard Variable", Preten
   .hero{ padding:22px 22px 18px; }
   .hero-cols.c3 .hero-v{ font-size:22px; }
 }
+
+/* ===== v24: 숫자 출처 1줄 · 12월 자금 전망 · 조하니 그룹 카드 (그라데이션·그림자 0) ===== */
+.basis-src{ margin-top:2px; color:#6B7684; }
+.fx-card{ margin-top:10px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 14px 12px; box-shadow:none; }
+.fx-head{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:0 2px 10px; }
+.fx-head h3{ margin:0; font-size:17px; font-weight:800; letter-spacing:-.02em; color:#191F28; }
+.fx-head span{ font-size:12px; font-weight:600; color:#8B95A1; white-space:nowrap; }
+.fx-navy{ background:#0F1E33; color:#fff; border-radius:14px; padding:16px 16px 14px; }
+.fx-lab{ font-size:13px; font-weight:600; color:#A9B7CC; line-height:1.3; }
+.fx-big{ margin-top:5px; font-size:clamp(30px,8.6vw,38px); font-weight:800; letter-spacing:-.035em; line-height:1.1; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.fx-sub{ margin-top:6px; font-size:13px; font-weight:600; color:#C7D3E6; }
+.fx-rows{ padding:2px 2px 0; }
+.fx-row{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:9px 0 0; font-size:14.5px; font-weight:700; color:#6B7684; line-height:1.35; }
+.fx-row b{ font-size:17px; font-weight:800; color:#191F28; letter-spacing:-.01em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.fx-hr{ height:1px; background:var(--line); margin:11px 0 0; }
+.fx-row.fx-total{ padding-top:11px; color:#191F28; font-weight:800; font-size:15px; }
+.fx-row.fx-total b{ font-size:18px; }
+.fx-note{ margin:10px 2px 0; font-size:12px; font-weight:600; color:#8B95A1; line-height:1.5; }
+.fx-more{ margin-top:6px; }
+.fx-more summary{ font-size:12.5px; color:#6B7684; padding:6px 2px; }
+.jo-card{ margin-top:10px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:15px 16px 14px; box-shadow:none; }
+.jo-top{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+.jo-ttl{ font-size:17.5px; font-weight:800; letter-spacing:-.02em; color:#191F28; }
+.jo-sub{ font-size:12.5px; font-weight:600; color:#8B95A1; white-space:nowrap; }
+.jo-main{ display:flex; align-items:baseline; gap:8px; margin-top:6px; flex-wrap:wrap; }
+.jo-big{ font-size:clamp(30px,9vw,38px); font-weight:800; letter-spacing:-.035em; line-height:1.1; color:#0F1E33; font-variant-numeric:tabular-nums; }
+.jo-big span{ font-size:.45em; font-weight:700; color:#6B7684; margin-left:2px; letter-spacing:0; }
+.jo-delta{ font-size:15px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.jo-delta.up{ color:#157A4A; } .jo-delta.down{ color:#B42318; } .jo-delta.flat{ color:#8B95A1; }
+.jo-stats{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:12px; }
+.jo-stats > div{ min-width:0; }
+.jo-k{ display:block; font-size:12.5px; font-weight:600; color:#8B95A1; line-height:1.3; white-space:nowrap; }
+.jo-v{ display:block; margin-top:3px; font-size:20px; font-weight:800; letter-spacing:-.02em; color:#191F28; font-variant-numeric:tabular-nums; line-height:1.15; }
+.jo-v span{ font-size:.52em; font-weight:700; color:#6B7684; margin-left:1px; letter-spacing:0; }
+.jo-foot{ margin:6px 3px 0; font-size:12.5px; font-weight:600; color:#8B95A1; }
 </style>
 </head>
 <body>
@@ -1560,6 +1595,8 @@ function dashHome(){
       {k:'미수금', v: esc(compactAmt(es.bal))}
     ] });
   h += '<p class="basis" id="homeBasis">' + esc(cmpBasisText(mo, c)) + '</p>';
+  h += '<p class="basis basis-src" id="homeSource">승인기표 기준 (' + fmtInt(sg.conf) + '건 · ' + esc(compactAmt(sg.fee)) + ')' +
+       ' · 입금·미수금은 이카운트 계약달 기준 (' + fmtInt(es.n) + '건 · ' + esc(compactAmt(es.fee)) + ')</p>';
   h += '<section class="hk-grid" id="homeKpi">' +
     hkCard('신규 등록', fmtInt(sg.rows), '건', '승인기표 등록') +
     hkCard('계약금 합계', fmtInt(Math.round(num(sg.down)/10000)), '만', '확정 ' + fmtInt(sg.conf) + '건 기준') +
@@ -1567,15 +1604,6 @@ function dashHome(){
     hkCard(isDec ? '당월 취소' : '취소', fmtInt(sg.cancel), '건', '승인기표 취소 표기') +
   '</section>';
   if(isDec){
-    var fc = monthForecast();
-    var w = fc.simple > 0 ? Math.max(0, Math.min(100, Math.round(sg.conf / fc.simple * 100))) : 0;
-    h += '<section class="fc" id="homeForecast">' +
-      '<div class="fc-t">월말 예상 실적 <span class="fc-tag">보수적 전망</span></div>' +
-      '<div class="fc-big">' + fc.lo + '~' + fc.hi + '<span class="u">건</span></div>' +
-      '<div class="fc-sub">현재 <b>' + fmtInt(sg.conf) + '건</b> · 단순 페이스 <b>' + fmtInt(fc.simple) + '건</b></div>' +
-      '<div class="fc-bar" role="img" aria-label="현재 ' + sg.conf + '건 / 단순 예상 ' + fc.simple + '건"><i style="width:' + w + '%"></i></div>' +
-    '</section>';
-
     var sd = window.__stlDec || null;
     var sm = sd && sd.summary ? sd.summary : null;
     var rp = sm ? num(sm.remainPartners) : null, rc = sm ? num(sm.remainCases) : null;
@@ -1599,6 +1627,15 @@ function dashHome(){
         '<button type="button" class="ck-row" data-act="goto" data-tab="docs"><span class="ck-l">2차 서류 데이터</span>' + docsRight + '</button>' +
       '</div>' +
     '</section>';
+    var fc = monthForecast();
+    var w = fc.simple > 0 ? Math.max(0, Math.min(100, Math.round(sg.conf / fc.simple * 100))) : 0;
+    h += '<section class="fc" id="homeForecast">' +
+      '<div class="fc-t">월말 예상 실적 <span class="fc-tag">보수적 전망</span></div>' +
+      '<div class="fc-big">' + fc.lo + '~' + fc.hi + '<span class="u">건</span></div>' +
+      '<div class="fc-sub">현재 <b>' + fmtInt(sg.conf) + '건</b> · 단순 페이스 <b>' + fmtInt(fc.simple) + '건</b></div>' +
+      '<div class="fc-bar" role="img" aria-label="현재 ' + sg.conf + '건 / 단순 예상 ' + fc.simple + '건"><i style="width:' + w + '%"></i></div>' +
+    '</section>';
+
   }
   var cs = (SNAP && SNAP.consult) || [];
   if(cs.length){
@@ -2092,16 +2129,37 @@ function renderPartnerList(){
   var list = P_STATE.list || [], isDec = P_STATE.isDec;
   var q = String(UI.pq || '').trim().toLowerCase().replace(/\s+/g, '');
   var shown = list.filter(function(p){ return !q || p.nm.toLowerCase().replace(/\s+/g, '').indexOf(q) >= 0; });
+  /* v24: 회색 설명 박스 → '조하니 그룹' 플랫 화이트 카드 (3개 지점 합산 · 진행 중 월은 동기간, 지난 달은 전월 전체 비교) */
   var jo = list.filter(function(p){ return p.nm.indexOf('조하니') === 0; });
-  var jA=0, jP=0, jC=0, jW=0;
   var cw = (P_STATE.mo === 'ALL') ? '취소' : '당월 취소';
-  for(var i=0;i<jo.length;i++){ jA += jo[i].conf; jP += (jo[i].cmpBase != null ? jo[i].cmpBase : (jo[i].prevAll||0)); jC += jo[i].cancel; jW += jo[i].wait; }
+  var joKind = (jo.length && jo[0].cmpKind) || 'none';
+  var jA=0, jP=0, jC=0, jW=0;
+  for(var i=0;i<jo.length;i++){
+    jA += jo[i].conf; jC += jo[i].cancel; jW += jo[i].wait;
+    if(joKind !== 'none') jP += num(jo[i].cmpBase);
+  }
   var sameCut = (list.length && list[0].cmpKind === 'same') ? list[0].cmpCut : 0;
-  var sum = document.getElementById('pSummary');
-  if(sum) sum.innerHTML = '조하니 ' + jo.length + '개 지점 합계: <b>기표 ' + jA + '건</b>' +
-    ' · ' + cw + ' ' + jC + '건 · 승인 대기 ' + jW + '건 · ' + (sameCut ? '전월 동기간 ' + jP + '건' : '전월 ' + jP + '건') +
-    '<br><span style="color:var(--sub)">거래처 <b>' + list.length + '곳</b> · 보이는 곳 <b>' + shown.length + '곳</b>' +
-    (sameCut ? ' · 전월 동기간(11/1~' + sameCut + ') 대비' : ' · 전월 전체 대비') + '</span>';
+  var joEl = document.getElementById('joCard');
+  if(joEl){
+    var baseLb = (joKind === 'same') ? '전월 동기간' : (joKind === 'full' ? '전월 전체' : '전월 비교 없음');
+    var dlt = (joKind === 'none') ? null : (jA - jP);
+    var pv = (dlt != null && jP) ? (dlt / jP * 100) : null;
+    var dTxt = '—', dCls = 'flat';
+    if(dlt != null){
+      if(dlt === 0){ dTxt = '— 0%'; }
+      else { dCls = dlt > 0 ? 'up' : 'down'; dTxt = (dlt > 0 ? '▲ ' : '▼ ') + (pv == null ? fmtInt(Math.abs(dlt)) + '건' : Math.round(Math.abs(pv)) + '%'); }
+    }
+    joEl.innerHTML = '<div class="jo-top"><span class="jo-ttl">조하니 그룹</span><span class="jo-sub">' + jo.length + '개 지점 통합</span></div>' +
+      '<div class="jo-main"><span class="jo-big">' + fmtInt(jA) + '<span>건</span></span>' +
+        '<span class="jo-delta ' + dCls + '">' + esc(dTxt) + '</span></div>' +
+      '<div class="jo-stats">' +
+        '<div><span class="jo-k">' + esc(baseLb) + '</span>' + (joKind === 'none' ? '<b class="jo-v">—</b>' : '<b class="jo-v">' + fmtInt(jP) + '<span>건</span></b>') + '</div>' +
+        '<div><span class="jo-k">승인 대기</span><b class="jo-v">' + fmtInt(jW) + '<span>건</span></b></div>' +
+        '<div><span class="jo-k">' + esc(cw) + '</span><b class="jo-v">' + fmtInt(jC) + '<span>건</span></b></div>' +
+      '</div>';
+  }
+  var joF = document.getElementById('joFoot');
+  if(joF) joF.textContent = '전체 거래처 ' + list.length + '곳 · 지금 보이는 곳 ' + shown.length + '곳';
   var box = document.getElementById('pList');
   if(!box) return;
   if(!shown.length){ box.innerHTML = '<div class="p-empty">일치하는 거래처가 없습니다.<br>예: 행복A · 김준현 · GP</div>'; return; }
@@ -2261,7 +2319,8 @@ function renderPartner(){
   h += '<div class="searchbar"><span class="search-ico">' + ICON_SEARCH + '</span>' +
        '<input id="pq" type="search" inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="거래처 이름 (예: 행복A, 김준현, GP)" aria-label="거래처 검색" value="' + esc(UI.pq || '') + '">' +
        '<button class="search-clear' + ((UI.pq || '').length ? ' on' : '') + '" id="pqClear" data-act="pqClear" type="button" aria-label="검색어 지우기">✕</button></div>';
-  h += '<div class="p-summary" id="pSummary"></div>';
+  h += '<section class="jo-card" id="joCard" aria-label="조하니 그룹 요약"></section>' +
+       '<p class="jo-foot" id="joFoot"></p>';
   h += '<div class="p-list" id="pList"></div>';
 
   /* v5: 취소·환수 조회 카드 — 드롭다운 3개(보고월·구분·거래처) + 검색 */
@@ -2784,6 +2843,57 @@ function finCancelSheets(){
   h += '</tbody></table></div>';
   return h;
 }
+/* ===== v24: 자금관리 출처·기준일 · 12월 자금 전망 ===== */
+function finSourceTxt(){
+  var sd = ymd((SNAP.meta && SNAP.meta.snapDate) || '');
+  return '이카운트 계약달 기준' + (sd ? ' · ' + sd : '');
+}
+function eokRange(a, b){
+  var sa = eokShort(a), sb = eokShort(b);
+  if(sa.indexOf('억') < 0 && sb.indexOf('억') < 0 && /만$/.test(sa) && /만$/.test(sb)) return sa.replace(/만$/, '') + '~' + sb + '원';
+  return sa + '~' + sb + '원';
+}
+function finDecForecastHtml(){
+  var e12 = M.esa['2026-12'] || zeroEsa();
+  var d = (SNAP.finance && SNAP.finance.decCollect) || null;
+  if(!d || d.chargedTotal == null) return '';
+  var paid = num(e12.paid), due = num(d.chargedTotal), lo = num(d.expectedMin), hi = num(d.expectedMax);
+  var maxTot = paid + due;
+  function e2(v){ return (Math.round(v / 1e6) / 100).toFixed(2); }
+  var bigTxt = e2(paid + lo) + '~' + e2(paid + hi) + '억원';
+  var d25 = d.dec25 || {}, d31 = d.dec31 || {};
+  var h = '<section class="fx-card" id="finForecast" aria-label="12월 자금 전망">' +
+    '<div class="fx-head"><h3>12월 자금 전망</h3><span>' + esc(finSourceTxt()) + '</span></div>' +
+    '<div class="fx-navy">' +
+      '<div class="fx-lab">월말 예상 누적 입금액</div>' +
+      '<div class="fx-big" id="finForecastBig">' + esc(bigTxt) + '</div>' +
+      '<div class="fx-sub">보수적 수납 전망 기준</div>' +
+    '</div>' +
+    '<div class="fx-rows">' +
+      '<div class="fx-row"><span>현재 입금 완료</span><b>' + esc(eokShort(paid)) + '원</b></div>' +
+      '<div class="fx-row"><span>향후 입금 예정</span><b>' + esc(eokShort(due)) + '원</b></div>' +
+      '<div class="fx-row"><span>향후 보수적 예상 입금</span><b>' + esc(eokRange(lo, hi)) + '</b></div>' +
+    '</div>' +
+    '<div class="fx-hr"></div>' +
+    '<div class="fx-row fx-total"><span>월말 최대 예상 누적 입금</span><b>' + esc(eokShort(maxTot)) + '원</b></div>' +
+    '<p class="fx-note" id="finForecastNote">※ 보수적 범위는 향후 입금 예정의 75~85% 수납 가정 · 12/25 대상 ' + fmtInt(num(d25.count)) + '명과 12/31 대상 ' + fmtInt(num(d31.count)) + '명은 서로 겹치지 않으며, 12월 계약달 ' + fmtInt(num(e12.n)) + '건 고객과도 겹치지 않아 현재 입금 완료와 중복 없음.</p>' +
+    '<details class="more fx-more"><summary>산정 근거</summary><div class="more-body"><p class="note">' +
+      '· 현재 입금 완료 ' + esc(eokShort(paid)) + '원 = 이카운트 계약달 12월(' + fmtInt(num(e12.n)) + '건) 누적 입금 · 기준일 ' + esc(ymd((SNAP.meta && SNAP.meta.snapDate) || '')) + '<br>' +
+      '· 향후 입금 예정 ' + esc(eokShort(due)) + '원 = 12/25 ' + fmtInt(num(d25.count)) + '명 ' + esc(eokShort(num(d25.total))) + '원(분납금 전송 5종 확정) + 12/31 ' + fmtInt(num(d31.count)) + '명 ' + esc(eokShort(num(d31.total))) + '원(납입일 말일·잔액 있는 고객의 이번 달 분납 추정 · 잔액 ' + esc(eokShort(num(d31.balance))) + '원)<br>' +
+      '· 향후 보수적 예상 입금 ' + esc(eokRange(lo, hi)) + '원 = 향후 입금 예정의 75~85% 수납 가정<br>' +
+      '· 월말 최대 예상 누적 입금 ' + esc(eokShort(maxTot)) + '원 = 현재 입금 완료 + 향후 입금 예정(100% 수납 시)' +
+    '</p></div></details>' +
+  '</section>';
+  return h;
+}
+function finPeriodCard(ctx){
+  var h = '<section class="fx-card" id="finPeriodCard" aria-label="' + esc(ctx.short) + ' 입금 현황">' +
+    '<div class="fx-head"><h3>' + esc(ctx.short) + ' 입금 현황</h3><span>' + esc(finSourceTxt()) + '</span></div>' +
+    '<div class="fx-row fx-total"><span>' + esc(ctx.short) + ' 실제 입금액</span><b>' + esc(eokShort(ctx.paid)) + '원</b></div>' +
+    '<p class="fx-note">※ 월말 자금 전망 카드는 2026년 12월 진행 중일 때만 표시합니다.</p>' +
+  '</section>';
+  return h;
+}
 function renderFin(){
   var f = SNAP.finance, ctx = finCtx();
   var h;
@@ -2792,6 +2902,8 @@ function renderFin(){
     h = heroCard({ id:'finHero', lab: '12월 실입금 · 이카운트 계약달', big: esc(eokShort(ctx.paid)) + '<span class="u">원</span>',
       sub: '회수율 <b>' + (ctx.recovery != null ? ctx.recovery.toFixed(1) + '%' : '–') + '</b> · ' + fmtInt(ctx.n) + '건 기준',
       cols: [{k:'총 수임료', v: esc(compactAmt(ctx.eFee))}, {k:'미수금', v: esc(compactAmt(ctx.unpaid))}] });
+    h += '<p class="basis" id="finSource">' + esc(finSourceTxt()) + ' · ' + fmtInt(ctx.n) + '건 · ' + esc(compactAmt(ctx.eFee)) + '</p>';
+    h += finDecForecastHtml();
     h += '<div class="sec-h">12월 입금 예정 · 자금 계획</div>';
     h += finDecKpis(f, true);
     h += finGroups();
@@ -2806,6 +2918,8 @@ function renderFin(){
   h = heroCard({ id:'finHero', lab: ctx.full + ' 실입금 · 이카운트 계약달', big: esc(eokShort(ctx.paid)) + '<span class="u">원</span>',
     sub: '회수율 <b>' + (ctx.recovery != null ? ctx.recovery.toFixed(1) + '%' : '–') + '</b> · ' + fmtInt(ctx.n) + '건 기준',
     cols: [{k:'총 수임료', v: esc(compactAmt(ctx.eFee))}, {k:'미수금', v: esc(compactAmt(ctx.unpaid))}] });
+  h += '<p class="basis" id="finSource">' + esc(finSourceTxt()) + ' · ' + fmtInt(ctx.n) + '건 · ' + esc(compactAmt(ctx.eFee)) + '</p>';
+  h += finPeriodCard(ctx);
   h += '<div class="kpi-grid mt8">' +
     kpiCard(ctx.short + ' 총 수임료', eokShort(ctx.eFee) + '<span class="unit">원</span>', '이카운트 계약달 기준 <b>' + fmtInt(ctx.n) + '건</b> 합계', 'dot-blue') +
     kpiCard(ctx.short + ' 실입금', eokShort(ctx.paid) + '<span class="unit">원</span>', '이카운트 계약달 입금 합계', 'dot-green') +
