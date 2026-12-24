@@ -1,0 +1,23 @@
+{
+  "name": "더엘 2차 서류 간편 제출",
+  "short_name": "2차 서류 제출",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0D3B54",
+  "theme_color": "#0D3B54",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
