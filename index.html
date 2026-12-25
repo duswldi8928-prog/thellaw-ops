@@ -640,7 +640,7 @@ body{background:var(--bg);color:var(--text)}
 :root{ --line:#E5E9F0; --hero:#0F1E33; --hero2:#13233A; }
 body, button, input, select, textarea{ font-family:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; }
 .logo-tile, .hd-name{ font-family:Georgia, "Noto Serif KR", "Nanum Myeongjo", "Times New Roman", serif; font-weight:700; letter-spacing:.01em; }
-.app{ padding:calc(8px + env(safe-area-inset-top)) 14px calc(92px + env(safe-area-inset-bottom)); }
+.app{ padding:calc(8px + env(safe-area-inset-top)) 14px calc(108px + env(safe-area-inset-bottom)); }
 @media (min-width:1040px){ .app{ max-width:1200px; padding:14px 26px 44px; } }
 
 /* 헤더 슬림 (1줄) */
@@ -791,6 +791,109 @@ body, button, input, select, textarea{ font-family:"Pretendard Variable", Preten
 .jo-v{ display:block; margin-top:3px; font-size:20px; font-weight:800; letter-spacing:-.02em; color:#191F28; font-variant-numeric:tabular-nums; line-height:1.15; }
 .jo-v span{ font-size:.52em; font-weight:700; color:#6B7684; margin-left:1px; letter-spacing:0; }
 .jo-foot{ margin:6px 3px 0; font-size:12.5px; font-weight:600; color:#8B95A1; }
+
+/* ===== v26: 정보 밀도 다이어트 · 사건 리스크 관리 · 입금 기준 분리 ===== */
+.dash-more{ margin-top:14px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:0 14px 10px; }
+.dash-more > summary{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 2px; font-size:15.5px; }
+.dash-more > summary small{ font-size:12px; font-weight:600; color:#8B95A1; text-align:right; line-height:1.35; }
+.dash-more .more-body{ padding:0 0 4px; border-top:1px solid var(--line); }
+.dash-more .more-body > .sec-h:first-child{ margin-top:12px; }
+.p-meta{ display:flex; flex-wrap:wrap; align-items:center; gap:3px 8px; margin-top:2px; }
+.p-meta .p-delta{ display:inline; margin-top:0; font-size:12.5px; }
+.p-cxl{ font-size:11.5px; font-weight:800; color:var(--amber-fg); background:var(--amber-bg); border-radius:999px; padding:1px 7px; white-space:nowrap; }
+.p-track{ display:block; height:5px; border-radius:999px; background:#EEF1F5; overflow:hidden; margin-top:7px; }
+.p-track i{ display:block; height:100%; border-radius:999px; background:#0F1E33; }
+.pcard .p-head{ padding:10px 14px 11px 15px; }
+.pcard .p-name{ font-size:16px; }
+.pcard .p-appr b{ font-size:21px; }
+.sev-참고{ background:var(--blue-bg); color:var(--blue-fg); }
+.an-item{ display:flex; gap:8px; align-items:flex-start; padding:8px 0; border-top:1px solid var(--line); font-size:14px; line-height:1.45; }
+.an-item:first-child{ border-top:0; }
+.an-item .an-t{ font-weight:800; color:#191F28; }
+.an-item .an-d{ font-weight:600; color:#6B7684; font-size:13px; }
+.an-more{ margin-top:4px; }
+.an-more > summary{ font-size:14px; padding:10px 2px; }
+.an-chart{ margin-top:2px; }
+.rk-card{ margin-top:10px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px 12px 4px; }
+.rk-head{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:0 2px 6px; }
+.rk-head h3{ margin:0; font-size:17px; font-weight:800; letter-spacing:-.02em; color:#191F28; }
+.rk-head small{ font-size:11.5px; font-weight:600; color:#8B95A1; text-align:right; line-height:1.35; }
+.rk-item{ border-top:1px solid var(--line); }
+.rk-item > summary{ list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px; padding:11px 2px; }
+.rk-item > summary::-webkit-details-marker{ display:none; }
+.rk-l{ flex:1; min-width:0; }
+.rk-name{ display:block; font-size:15px; font-weight:800; color:#191F28; letter-spacing:-.01em; line-height:1.3; }
+.rk-sub{ display:block; margin-top:2px; font-size:12px; font-weight:600; color:#6B7684; line-height:1.35; }
+.rk-n{ flex:0 0 auto; font-size:18px; font-weight:800; color:#0F1E33; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.rk-n small{ font-size:12px; font-weight:700; color:#6B7684; margin-left:1px; }
+.rk-n.hot{ color:#B42318; }
+.rk-arr{ flex:0 0 auto; color:#8B95A1; font-size:13px; transition:transform .15s; }
+.rk-item[open] > summary .rk-arr{ transform:rotate(90deg); }
+.rk-body{ padding:0 2px 10px; }
+.rk-list{ display:flex; flex-direction:column; gap:6px; }
+.rk-row{ background:var(--fill); border-radius:12px; padding:8px 10px; font-size:13px; font-weight:600; color:#4E5968; line-height:1.45; }
+.rk-row b, .rk-row .nm{ color:#191F28; font-weight:800; }
+.rk-row .nm{ font-size:14px; }
+.rk-row .pill{ font-size:11.5px; padding:2px 7px; font-weight:800; }
+.rk-more{ margin:7px 2px 0; font-size:12px; font-weight:600; color:#8B95A1; line-height:1.4; }
+.fx-split .fx-row{ padding-top:11px; border-top:1px solid var(--line); margin-top:0; }
+.fx-split .fx-row:first-child{ border-top:0; }
+.fx-row span small{ display:block; margin-top:2px; font-size:11.5px; font-weight:600; color:#8B95A1; line-height:1.35; }
+.fx-row b.pending{ font-size:13px; font-weight:800; color:var(--amber-fg); background:var(--amber-bg); border-radius:999px; padding:4px 9px; white-space:nowrap; }
+
+/* v26: 오늘의 브리핑 · 데이터 정합성 · 경영 시뮬레이션 */
+.brief{ margin-top:10px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px 14px 8px; }
+.brief-h{ display:flex; align-items:baseline; gap:7px; font-size:15px; font-weight:800; color:#191F28; }
+.brief-h small{ font-size:12px; font-weight:600; color:#8B95A1; margin-left:auto; white-space:nowrap; }
+.brief-dot{ width:8px; height:8px; border-radius:50%; background:#0F1E33; display:inline-block; flex:0 0 auto; }
+.brief-l{ margin:6px 0 0; padding:0; list-style:none; }
+.brief-l li{ display:flex; gap:8px; align-items:flex-start; padding:7px 0; border-top:1px solid var(--line); font-size:13.5px; font-weight:600; color:#4E5968; line-height:1.45; }
+.brief-l li:first-child{ border-top:0; }
+.brief-k{ flex:0 0 52px; font-size:12.5px; font-weight:800; color:#6B7684; padding-top:1px; }
+.brief-l b{ color:#191F28; font-weight:800; }
+.brief-l b.up{ color:#157A4A; } .brief-l b.down{ color:#B42318; }
+.dc-card{ margin-top:10px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:13px 14px 8px; }
+.dc-head{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:0 2px 8px; }
+.dc-head h3{ margin:0; font-size:17px; font-weight:800; letter-spacing:-.02em; color:#191F28; }
+.dc-head small{ font-size:12px; font-weight:600; color:#8B95A1; text-align:right; }
+.dc-sec{ margin:10px 2px 2px; font-size:12.5px; font-weight:800; color:#6B7684; letter-spacing:.01em; }
+.dc-row{ display:flex; gap:8px; align-items:flex-start; padding:9px 2px; border-top:1px solid var(--line); font-size:13.5px; font-weight:600; color:#4E5968; line-height:1.45; }
+.dc-row .dc-l{ flex:1; min-width:0; }
+.dc-row .dc-t{ display:block; font-size:14px; font-weight:800; color:#191F28; }
+.dc-row .dc-s{ display:block; font-size:12px; font-weight:600; color:#8B95A1; margin-top:2px; }
+.dc-v{ flex:0 0 auto; max-width:56%; text-align:right; font-variant-numeric:tabular-nums; font-weight:800; color:#0F1E33; font-size:13.5px; line-height:1.4; }
+.dc-v small{ display:block; font-size:11.5px; font-weight:600; color:#8B95A1; margin-top:2px; }
+.dc-pill{ display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:800; border-radius:999px; padding:2px 8px; white-space:nowrap; }
+.dc-ok{ background:var(--green-bg); color:var(--green-fg); }
+.dc-warn{ background:var(--amber-bg); color:var(--amber-fg); }
+.dc-off{ background:var(--fill); color:#6B7684; }
+.dc-fail{ background:var(--red-bg); color:var(--red-fg); }
+.sim-badge{ display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:999px; background:var(--blue-bg); color:var(--blue-fg); font-size:11.5px; font-weight:800; white-space:nowrap; margin-left:6px; }
+.sim-note{ margin:8px 2px 0; font-size:12px; font-weight:600; color:#8B95A1; line-height:1.5; }
+.sim-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:8px; }
+.sim-f{ display:flex; flex-direction:column; gap:4px; background:var(--fill); border-radius:12px; padding:9px 10px; }
+.sim-f label{ font-size:12.5px; font-weight:700; color:#6B7684; }
+.sim-f input{ min-height:44px; border:1px solid var(--line); border-radius:10px; background:#fff; padding:0 10px; font-size:17px; font-weight:800; color:#191F28; text-align:right; font-variant-numeric:tabular-nums; width:100%; }
+.sim-out{ margin-top:10px; background:#0F1E33; color:#fff; border-radius:14px; padding:13px 14px 12px; }
+.sim-out .so-k{ font-size:12.5px; font-weight:600; color:#A9B7CC; }
+.sim-out .so-v{ font-size:26px; font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums; line-height:1.2; margin-top:2px; }
+.sim-out .so-v.pos{ color:#7FE0A8; } .sim-out .so-v.neg{ color:#FFB4A8; }
+.sim-out .so-r{ display:flex; justify-content:space-between; gap:8px; padding-top:8px; margin-top:8px; border-top:1px solid rgba(255,255,255,.14); font-size:13px; font-weight:600; color:#C7D3E6; }
+.sim-out .so-r b{ color:#fff; font-weight:800; }
+.sim-acts{ margin-top:8px; text-align:right; }
+.sim-reset{ min-height:44px; padding:0 14px; border:1px solid var(--line); background:#fff; border-radius:12px; font-size:13.5px; font-weight:800; color:#4E5968; }
+/* v26: 경영분석 월별 비교표 — 모바일에서도 카드형 대신 촘촘한 실제 표 유지 */
+.tbl-wrap.mini{ overflow-x:auto; }
+table.tbl.mini{ min-width:0; width:100%; display:table; font-size:13px; }
+table.tbl.mini thead{ display:table-header-group; }
+table.tbl.mini tbody{ display:table-row-group; }
+table.tbl.mini tr{ display:table-row; background:none; border:0; border-radius:0; padding:0; margin:0; }
+table.tbl.mini th{ display:table-cell; padding:7px 6px; font-size:12.5px; white-space:nowrap; }
+table.tbl.mini td{ display:table-cell; padding:7px 6px; border-top:1px solid var(--line); text-align:right; white-space:nowrap; font-size:13px; line-height:1.35; }
+table.tbl.mini td::before{ display:none; }
+table.tbl.mini td:first-child{ display:table-cell; text-align:left; font-size:13.5px; font-weight:800; padding:7px 6px; margin:0; border-bottom:0; border-top:1px solid var(--line); }
+table.tbl.mini tr.hi td{ background:#EEF4FB; }
+table.tbl.mini tr.tot td{ background:var(--fill); font-weight:800; }
 </style>
 </head>
 <body>
@@ -1343,7 +1446,7 @@ function kpiCard(label, valHtml, sub, dot){
 }
 function miniBars(items, opts){ // items: [{label, v, hi}]
   var max = 1; for(var i=0;i<items.length;i++) max = Math.max(max, items[i].v);
-  var h = '<div class="chart' + (items.length > 16 ? ' dense' : '') + '" role="img" aria-label="월별 막대그래프">';
+  var h = '<div class="chart' + (items.length > 10 ? ' dense' : '') + '" role="img" aria-label="월별 막대그래프">';
   for(var j=0;j<items.length;j++){
     var it = items[j], hh = Math.max(2, Math.round(it.v / max * 100));
     h += '<' + (it.act ? 'button type="button" data-act="' + it.act + '" data-v="' + esc(it.vact) + '"' : 'div') + ' class="col' + (it.hi?' hi':'') + '">' +
@@ -1603,17 +1706,73 @@ function monthForecast(){
   var conf = M.dec.conf;
   return {simple: Math.round(conf / 16 * 6 + conf), lo: 90, hi: 96};
 }
+/* v26: 경영진 전용 일일 브리핑 — 실제 라이브 데이터만으로 만든 4줄 요약 (2차 서류 제외) */
+function dashBrief(){
+  if(!M) return '';
+  var mo = UI.month, mv = monthView(mo), sg = mv.sg, es = mv.esa || zeroEsa();
+  var c = monthCmp(mo);
+  var isDec = (mo === '2026-12');
+  var lab = (mo === 'ALL') ? '2026년' : ((+mo.slice(5)) + '월');
+  function dl(){
+    if(c.kind === 'same') return '전월 동기간 대비 <b class="' + dcls(c.d) + '">' + esc(deltaCompact(c.d, c.pct)) + '</b>';
+    if(c.kind === 'full') return '전월 대비 <b class="' + dcls(c.d) + '">' + esc(deltaCompact(c.d, c.pct)) + '</b>';
+    return '<span class="flat">전월 비교 없음</span>';
+  }
+  var l1 = esc(lab) + ' 승인 확정 <b>' + fmtInt(sg.conf) + '건</b> · ' + dl();
+  var l2 = '계약달 누적 입금 <b>' + esc(compactAmt(es.paid)) + '원</b>' + (es.recovery != null ? ' (회수율 ' + es.recovery.toFixed(1) + '%)' : '');
+  var dc = SNAP.finance && SNAP.finance.decCollect;
+  if(isDec && dc && dc.chargedTotal != null){
+    l2 += ' · 입금 예정 <b>' + esc(compactAmt(num(dc.dec25 && dc.dec25.total))) + '원</b>(12/25) + <b>' + esc(compactAmt(num(dc.dec31 && dc.dec31.total))) + '원</b>(12/31)';
+  }
+  var l3;
+  if(isDec){
+    var sd = window.__stlDec || null, sm = sd && sd.summary ? sd.summary : null;
+    var stlTxt = sm ? (num(sm.remainPartners) + '곳 · ' + fmtInt(num(sm.remainCases)) + '건') : '확인 중';
+    l3 = '거래처 미정산 <b>' + esc(stlTxt) + '</b> · 약정서 미서명 <b>' + fmtInt((SNAP.unsigned || []).length) + '명</b> · 승인 상태 공란 <b>' + fmtInt(M.dec.wait) + '명</b>';
+  } else {
+    l3 = '약정서 미서명 <b>' + fmtInt((SNAP.unsigned || []).length) + '명</b> · 승인 상태 공란 <b>' + fmtInt(sg.wait) + '명</b>';
+  }
+  var l4 = '';
+  if(litOn()){
+    var rk = litRiskData();
+    l4 = '기각·취하·폐지 30일 <b>' + fmtInt(rk.closed30.length) + '건</b> · 승인 후 14일↑ 송무 미등재 <b>' + fmtInt(rk.un.length) + '건</b> · 보정 단계 <b>' + fmtInt(rk.bo.length) + '건</b>';
+  }
+  var tp = todayParts();
+  var h = '<section class="brief" id="homeBrief" aria-label="오늘의 브리핑">' +
+    '<div class="brief-h"><span class="brief-dot" aria-hidden="true"></span>오늘의 브리핑 <small>' + (tp ? (tp.mo + '월 ' + tp.d + '일 기준') : esc(lab)) + '</small></div>' +
+    '<ul class="brief-l">' +
+      '<li><span class="brief-k">실적</span><span>' + l1 + '</span></li>' +
+      '<li><span class="brief-k">자금</span><span>' + l2 + '</span></li>' +
+      '<li><span class="brief-k">우선 조치</span><span>' + l3 + '</span></li>' +
+      (l4 ? '<li><span class="brief-k">송무</span><span>' + l4 + '</span></li>' : '') +
+    '</ul>' +
+  '</section>';
+  return h;
+}
 function renderDash(){
   var h = '';
   if(UI.cmp) h += renderCompare();
   else h += dashHome();
-  h += '<div class="sec-h" id="dashDetail">상세 지표</div>';
-  if(!UI.cmp && UI.month === '2026-12') h += dashDecDetail();
-  if(!UI.cmp && UI.month !== '2026-12' && UI.month !== 'ALL') h += '<p class="note mt8">※ ' + (+UI.month.slice(5)) + '월은 확정 실적입니다 · 입금액·미수금 (잔금)은 이카운트 계약달 기준입니다.</p>';
-  h += dashMonthlyChart();
-  h += dashBreakeven();
-  if(LIVE.lit && SNAP.litigation && SNAP.litigation.total) h += dashLitCard();
-  else h += '<p class="note mt12">※ 송무팀 접수 현황 연결 대기 — 설정에서 연동 상태를 확인해 주세요.</p>';
+  if(UI.cmp){
+    h += '<div class="sec-h" id="dashDetail">상세 지표</div>';
+    if(UI.month === '2026-12') h += dashDecDetail();
+    if(UI.month !== '2026-12' && UI.month !== 'ALL') h += '<p class="note mt8">※ ' + (+UI.month.slice(5)) + '월은 확정 실적입니다 · 입금액·미수금 (잔금)은 이카운트 계약달 기준입니다.</p>';
+    h += dashMonthlyChart();
+    h += dashBreakeven();
+    if(LIVE.lit && SNAP.litigation && SNAP.litigation.total) h += dashLitCard();
+    else h += '<p class="note mt12">※ 송무팀 접수 현황 연결 대기 — 설정에서 연동 상태를 확인해 주세요.</p>';
+    return h;
+  }
+  /* v26: 홈 기본 화면은 핵심 요약만 — 일별 DB·월별 실적·손익분기·송무 요약은 기본 닫힌 ‘상세 지표 펼쳐보기’ 안으로 */
+  var dh = '';
+  if(UI.month === '2026-12') dh += dashDecDetail();
+  if(UI.month !== '2026-12' && UI.month !== 'ALL') dh += '<p class="note mt8">※ ' + (+UI.month.slice(5)) + '월은 확정 실적입니다 · 입금액·미수금 (잔금)은 이카운트 계약달 기준입니다.</p>';
+  dh += dashMonthlyChart();
+  dh += dashBreakeven();
+  if(LIVE.lit && SNAP.litigation && SNAP.litigation.total) dh += dashLitCard();
+  else dh += '<p class="note mt12">※ 송무팀 접수 현황 연결 대기 — 설정에서 연동 상태를 확인해 주세요.</p>';
+  h += '<details class="more dash-more" id="dashMore"><summary><span>상세 지표 펼쳐보기</span><small>일별 DB 유입 · 월별 실적 · 손익분기점 · 송무 사건 현황</small></summary>' +
+       '<div class="more-body" id="dashDetail">' + dh + '</div></details>';
   return h;
 }
 function dashHome(){
@@ -1635,6 +1794,7 @@ function dashHome(){
   h += '<p class="basis" id="homeBasis">' + esc(cmpBasisText(mo, c)) + '</p>';
   h += '<p class="basis basis-src" id="homeSource">승인기표 기준 (' + fmtInt(sg.conf) + '건 · ' + esc(compactAmt(sg.fee)) + ')' +
        ' · 입금·미수금은 이카운트 계약달 기준 (' + fmtInt(es.n) + '건 · ' + esc(compactAmt(es.fee)) + ')</p>';
+  h += dashBrief();
   h += '<section class="hk-grid" id="homeKpi">' +
     hkCard('신규 등록', fmtInt(sg.rows), '건', '승인기표 등록') +
     hkCard('계약금 합계', fmtInt(Math.round(num(sg.down)/10000)), '만', '확정 ' + fmtInt(sg.conf) + '건 기준') +
@@ -2119,6 +2279,17 @@ function partnerDeltaHtml(p){
               : (p.cmpKind === 'full' ? ('전월(' + (+p.cmpPrevMon.slice(5)) + '월) ' + base + '건') : '전월 비교 없음');
   return '<span class="p-delta ' + cls + '"><b>' + arrow + pctTxt + '</b> · ' + esc(baseTxt) + '</span>';
 }
+/* v26: 거래처 카드 슬림 헤더 — 전월 대비 증감 + 전월 건수 + 당월 취소만 한 줄로 */
+function partnerDeltaShort(p){
+  var base = p.cmpBase, d = (base == null) ? null : (p.conf - base);
+  var cls = (d == null || !d) ? 'na' : (d > 0 ? 'up' : 'down');
+  var pctTxt = (d != null && base) ? (' (' + (d > 0 ? '+' : '−') + Math.abs(d / base * 100).toFixed(0) + '%)') : '';
+  var txt = (d == null) ? '전월 비교 없음' : (d === 0 ? '변동 없음' : (deltaArrow(d) + pctTxt));
+  var baseTxt = (p.cmpKind === 'same') ? ('전월 동기간 ' + base + '건') : (p.cmpKind === 'full' ? ('전월 ' + base + '건') : '');
+  var h = '<span class="p-delta ' + cls + '"><b>' + esc(txt) + '</b>' + (baseTxt ? ' · ' + esc(baseTxt) : '') + '</span>';
+  if(p.cancel) h += '<span class="p-cxl">' + (P_STATE.mo === 'ALL' ? '취소 ' : '당월 취소 ') + p.cancel + '</span>';
+  return h;
+}
 function partnerBarsHtml(p, maxV){
   var mv0 = maxV > 0 ? maxV : 1;
   function row(lb, v, cls){
@@ -2217,14 +2388,16 @@ function renderPartnerList(){
   var html = '';
   for(var j=0;j<shown.length;j++){
     var p = shown[j], open = !!(UI.pOpen && UI.pOpen[p.nm]);
+    var w1 = p.conf > 0 ? Math.max(4, Math.round(p.conf / maxV * 100)) : 0;
     html += '<article class="pcard' + (open ? ' open' : '') + '" data-p="' + esc(p.nm) + '">' +
       '<button class="p-head" type="button" data-act="pToggle" data-p="' + esc(p.nm) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
         '<span class="p-top">' +
-          '<span class="p-l"><span class="p-name">' + esc(p.nm) + '</span>' + partnerDeltaHtml(p) + '</span>' +
+          '<span class="p-l"><span class="p-name">' + esc(p.nm) + '</span>' +
+            '<span class="p-meta">' + partnerDeltaShort(p) + '</span></span>' +
           '<span class="p-appr"><b>' + p.conf + '<span>건</span></b></span>' +
           '<span class="p-chev">' + CHEV_SVG + '</span>' +
         '</span>' +
-        partnerBarsHtml(p, maxV) +
+        '<span class="p-track" aria-hidden="true"><i style="width:' + w1 + '%"></i></span>' +
       '</button>' +
       (open ? partnerBody(p, isDec, P_STATE.mo) : '') +
     '</article>';
@@ -2935,10 +3108,24 @@ function finDecForecastHtml(){
   '</section>';
   return h;
 }
+/* v26: 12월 입금 기준 분리 — ① 입금일 12월 기준 실제 전체 입금액(통장 유입) vs ② 계약달 기준 12월 계약 고객 누적 입금액
+   · ①은 현재 getBootstrap 데이터에 입금일 기준 필드가 없어 값을 만들지 않고 ‘데이터 없음 · 분리 대기’로 표시한다. */
+function finDepositBasis(ctx){
+  var e12 = M.esa['2026-12'] || zeroEsa();
+  var sd = ymd((SNAP.meta && SNAP.meta.snapDate) || '');
+  return '<section class="fx-card" id="finDepositBasis" aria-label="12월 입금 기준 분리">' +
+    '<div class="fx-head"><h3>12월 입금 기준</h3><span>두 기준 분리 표시</span></div>' +
+    '<div class="fx-rows fx-split">' +
+      '<div class="fx-row" id="finDepActual"><span>① 12월 실제 전체 입금액<small>입금일(12월) 기준 · 실제 통장 유입</small></span><b class="pending">데이터 없음 · 분리 대기</b></div>' +
+      '<div class="fx-row" id="finDepContract"><span>② 12월 계약 고객 누적 입금액<small>이카운트 계약달 2026-12 · ' + fmtInt(num(e12.n)) + '건 · 기준 ' + esc(sd || '–') + '</small></span><b>' + esc(eokShort(num(e12.paid))) + '원</b></div>' +
+    '</div>' +
+    '<p class="fx-note" id="finDepositNote">※ ① 입금일 기준 실제 유입액은 이카운트 ESA001M <b>계약달</b> 집계만 연동된 현재 데이터에 없어 임의로 계산하지 않고 <b>분리 대기</b>로 표시합니다. ②는 계약달이 2026년 12월인 고객 ' + fmtInt(num(e12.n)) + '건의 지금까지 누적 입금액(계약금+분납)입니다.</p>' +
+  '</section>';
+}
 function finPeriodCard(ctx){
   var h = '<section class="fx-card" id="finPeriodCard" aria-label="' + esc(ctx.short) + ' 입금 현황">' +
     '<div class="fx-head"><h3>' + esc(ctx.short) + ' 입금 현황</h3><span>' + esc(finSourceTxt()) + '</span></div>' +
-    '<div class="fx-row fx-total"><span>' + esc(ctx.short) + ' 실제 입금액</span><b>' + esc(eokShort(ctx.paid)) + '원</b></div>' +
+    '<div class="fx-row fx-total"><span>' + esc(ctx.short) + ' 계약달 누적 입금액</span><b>' + esc(eokShort(ctx.paid)) + '원</b></div>' +
     '<p class="fx-note">※ 월말 자금 전망 카드는 2026년 12월 진행 중일 때만 표시합니다.</p>' +
   '</section>';
   return h;
@@ -2947,11 +3134,12 @@ function renderFin(){
   var f = SNAP.finance, ctx = finCtx();
   var h;
   if(ctx.isDec){
-    // 2026년 12월 — 히어로 요약 + 기존 지표 그대로
-    h = heroCard({ id:'finHero', lab: '12월 실입금 · 이카운트 계약달', big: esc(eokShort(ctx.paid)) + '<span class="u">원</span>',
-      sub: '회수율 <b>' + (ctx.recovery != null ? ctx.recovery.toFixed(1) + '%' : '–') + '</b> · ' + fmtInt(ctx.n) + '건 기준',
+    // 2026년 12월 — 히어로 요약 + 입금 기준 분리(계약달 누적 / 입금일 통장 유입)
+    h = heroCard({ id:'finHero', lab: '12월 계약 고객 누적 입금액', big: esc(eokShort(ctx.paid)) + '<span class="u">원</span>',
+      sub: '이카운트 계약달 12월 ' + fmtInt(ctx.n) + '건의 현재까지 누적 입금(계약금+분납) · 회수율 <b>' + (ctx.recovery != null ? ctx.recovery.toFixed(1) + '%' : '–') + '</b>',
       cols: [{k:'총 수임료', v: esc(compactAmt(ctx.eFee))}, {k:'미수금', v: esc(compactAmt(ctx.unpaid))}] });
     h += '<p class="basis" id="finSource">' + esc(finSourceTxt()) + ' · ' + fmtInt(ctx.n) + '건 · ' + esc(compactAmt(ctx.eFee)) + '</p>';
+    h += finDepositBasis(ctx);
     h += finDecForecastHtml();
     h += '<div class="sec-h">12월 입금 예정 · 자금 계획</div>';
     h += finDecKpis(f, true);
@@ -2994,6 +3182,142 @@ function mcIsDec(mo){ return mo === '2026-12'; }
 /* =====================================================================
    5. 사건현황
    ===================================================================== */
+/* ===== v26: 사건 리스크 관리 — 송무팀 접수 현황(스냅샷)·승인기표에 실제로 있는 필드만 계산 =====
+   · 없는 데이터(보정기한·2차 서류 제출 지연 등)는 만들지 않는다.
+   · 사용 필드: 사건 st(보정/접수/진행중/기각·취하·폐지) · jp(접수일) · p/q/pr(결정일·진행상황) · gjS(금지명령) · sm(송무 담당) ·
+     승인기표 st/ap/docs(12월·11월 확정 고객 매칭·서류 열) */
+function litYmdToDate(s){
+  var m = /(\d{2,4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})/.exec(String(s || ''));
+  if(!m) return null;
+  var y = +m[1]; if(y < 100) y += 2000;
+  var t = new Date(y, (+m[2]) - 1, +m[3]);
+  return isNaN(t.getTime()) ? null : t;
+}
+function litDaysAgo(s){
+  var d = litYmdToDate(s); if(!d) return null;
+  var t = litYmdToDate(TODAY); if(!t) return null;
+  return Math.round((t - d) / 86400000);
+}
+function litCloseDate(c){ return c.p || c.q || c.pr || ''; }
+function litRiskData(){
+  var cs = (SNAP && SNAP.litigation && SNAP.litigation.cases) || [];
+  var rows12 = (SNAP.sg && SNAP.sg.rows) || [], rows11 = (SNAP.sg && SNAP.sg.prevRows) || [];
+  var idx = {};
+  for(var i=0;i<cs.length;i++){ idx[cs[i].n + '|' + cs[i].l4] = cs[i]; }
+  /* 1) 보정 단계 */
+  var bo = cs.filter(function(c){ return c.st === '보정'; });
+  bo.sort(function(a,b){ return String(a.jp || '').localeCompare(String(b.jp || '')); });
+  /* 2) 접수 상태 30일↑ — 접수일만 있고 진행상황·개시·기각 기록이 없는 사건 */
+  var acc = cs.filter(function(c){ var a = litDaysAgo(c.jp); return c.st === '접수' && a != null && a >= 30; });
+  acc.sort(function(a,b){ return String(a.jp || '').localeCompare(String(b.jp || '')); });
+  /* 3) 기각·취하·폐지 — 결정일(p/q/pr) 기준 최근 30일 */
+  var closed = cs.filter(function(c){ return c.st === '기각' || c.st === '취하' || c.st === '폐지'; });
+  var closed30 = closed.filter(function(c){ var a = litDaysAgo(litCloseDate(c)); return a != null && a <= 30; });
+  closed30.sort(function(a,b){ var da = litDaysAgo(litCloseDate(a)), db = litDaysAgo(litCloseDate(b)); return (da == null ? 9999 : da) - (db == null ? 9999 : db); });
+  /* 4) 승인 후 14일↑ 송무 미등재 — 승인기표 확정(12월·11월) 중 송무팀 접수 현황에 같은 성명+뒤4자리가 없는 고객 */
+  var un = [], seen = {};
+  function scan(rows){
+    for(var r=0;r<rows.length;r++){
+      var x = rows[r]; if(x.st !== 'ok') continue;
+      var key = x.n + '|' + x.l4; if(seen[key]) continue;
+      if(idx[key]) continue;
+      var age = litDaysAgo(x.ap); if(age == null || age < 14) continue;
+      seen[key] = 1;
+      un.push({n:x.n, l4:x.l4, mgr:x.mgr, team:x.team, partner:x.partner, ap:x.ap, age:age});
+    }
+  }
+  scan(rows12); scan(rows11);
+  un.sort(function(a,b){ return b.age - a.age; });
+  /* 5) 금지명령 기각(gjS) */
+  var gjRej = cs.filter(function(c){ return c.gjS === '기각'; });
+  /* 6) 담당자별 보정 집중 — 송무 담당(sm)별 보정 건수 */
+  var smMap = {};
+  for(var j=0;j<cs.length;j++){
+    var c = cs[j]; if(!c.sm) continue;
+    var m = smMap[c.sm] || (smMap[c.sm] = {sm:c.sm, bo:0, prog:0, acc:0, total:0});
+    m.total++;
+    if(c.st === '보정') m.bo++; else if(c.st === '진행중') m.prog++; else if(c.st === '접수') m.acc++;
+  }
+  var smList = Object.keys(smMap).map(function(k){ return smMap[k]; });
+  smList.sort(function(a,b){ return (b.bo - a.bo) || (b.total - a.total); });
+  /* 7) 승인기표 서류 확인 필요 (12월 승인기표 ‘서류’ 열) */
+  var docMiss = [], docDelay = [];
+  for(var k2=0;k2<rows12.length;k2++){
+    var r2 = rows12[k2]; if(r2.st === 'cancel') continue;
+    var docs = r2.docs || '';
+    if(!docs && (r2.st === 'wait' || r2.st === 'ok')) docMiss.push(r2);
+    else if(/^신속1차$/.test(docs)) docDelay.push({r:r2, why:'신속 1차 트랙 — 서류 별도 확인'});
+    else if(!/완료/.test(docs)) docDelay.push({r:r2, why:docs});
+  }
+  return {bo:bo, acc:acc, closed:closed, closed30:closed30, un:un, gjRej:gjRej, smList:smList, docMiss:docMiss, docDelay:docDelay};
+}
+function litRiskCard(){
+  if(!litOn()) return '';
+  var d = litRiskData();
+  var h = '<section class="rk-card" id="litRisk" aria-label="사건 리스크 관리">' +
+    '<div class="rk-head"><h3>사건 리스크 관리</h3><small>송무팀 접수 현황 · 승인기표 실제 필드 기준<br>행을 누르면 해당 사건이 펼쳐집니다</small></div>';
+  function item(id, name, count, unit, sub, body, hot){
+    return '<details class="rk-item" id="rk_' + id + '"><summary><span class="rk-l"><span class="rk-name">' + esc(name) + '</span><span class="rk-sub">' + sub + '</span></span>' +
+      '<span class="rk-n' + (hot ? ' hot' : '') + '">' + fmtInt(count) + '<small>' + unit + '</small></span><span class="rk-arr" aria-hidden="true">▶</span></summary>' +
+      '<div class="rk-body">' + body + '</div></details>';
+  }
+  function rkRow(html){ return '<div class="rk-row">' + html + '</div>'; }
+  var MAX = 30;
+  function more(shown, total, note){
+    if(total > shown) return '<p class="rk-more">… ' + fmtInt(total - shown) + '건 더 있음 — ' + esc(note || '아래 송무 사건 현황에서 상태 필터로 좁혀 보세요') + '</p>';
+    return '';
+  }
+  /* 1 보정 단계 */
+  var a = d.bo, aS = a.slice(0, MAX);
+  var bodyA = '<div class="rk-list">' + aS.map(function(c){
+    return rkRow('<span class="nm">' + esc(c.n) + '</span> (' + esc(c.l4) + ') · ' + esc(c.mgr || '–') + (c.team ? ' ' + esc(c.team) : '') + ' · 송무 ' + esc(c.sm || '–') + ' · 접수 ' + esc(c.jp || '–') + ' · ' + litStPill(c.st) + '<br>' + esc(c.pr || '진행상황 기록 없음'));
+  }).join('') + '</div>' + more(aS.length, a.length, '아래 송무 사건 현황의 상태 필터 “보정·진행중”으로 전체를 볼 수 있습니다');
+  h += item('bo', '보정 단계', a.length, '건', '진행상황에 보정·연장 표기 · 접수일 오래된 순', bodyA, false);
+  /* 2 접수 상태 30일 이상 */
+  var b = d.acc, bS = b.slice(0, MAX);
+  var bodyB = '<div class="rk-list">' + bS.map(function(c){
+    var age = litDaysAgo(c.jp);
+    return rkRow('<span class="nm">' + esc(c.n) + '</span> (' + esc(c.l4) + ') · ' + esc(c.mgr || '–') + ' · 송무 ' + esc(c.sm || '–') + ' · 접수 ' + esc(c.jp || '–') + ' (' + age + '일 경과)<br>진행상황·개시·기각 기록 없음');
+  }).join('') + '</div>' + more(bS.length, b.length, '아래 송무 사건 현황의 상태 필터 “접수만”과 사무장 필터로 좁혀 보세요');
+  h += item('acc', '접수 상태 30일 이상', b.length, '건', '접수일 이후 진행상황·개시·기각 기록이 없는 사건', bodyB, false);
+  /* 3 기각·취하·폐지 (최근 30일) */
+  var c3 = d.closed30, cS = c3.slice(0, MAX);
+  var bodyC = '<div class="rk-list">' + cS.map(function(c){
+    var ag = litDaysAgo(litCloseDate(c));
+    var cdTxt = String(litCloseDate(c) || '');
+    var norm = function(s){ return String(s || '').replace(/\s+/g, ''); };
+    var showPr = c.pr && norm(c.pr) !== norm(c.p) && norm(c.pr) !== norm(c.q);
+    return rkRow('<span class="nm">' + esc(c.n) + '</span> (' + esc(c.l4) + ') · ' + litStPill(c.st) + ' · ' + esc(c.mgr || '–') + ' · 송무 ' + esc(c.sm || '–') + ' · ' + esc(cdTxt || '날짜 없음') + (ag != null ? ' (' + ag + '일 전)' : '') + (showPr ? '<br>' + esc(c.pr) : ''));
+  }).join('') + '</div>' + more(cS.length, c3.length, '아래 송무 사건 현황의 상태 필터 “기각·취하”에서 전체를 볼 수 있습니다');
+  h += item('closed', '기각·취하·폐지 (최근 30일)', c3.length, '건', '결정일 기준 최근 30일 · 전체 기각·취하·폐지 ' + fmtInt(d.closed.length) + '건', bodyC, true);
+  /* 4 승인 후 14일↑ 송무 미등재 */
+  var d4 = d.un, dS = d4.slice(0, MAX);
+  var bodyD = '<div class="rk-list">' + dS.map(function(x){
+    return rkRow('<span class="nm">' + esc(x.n) + '</span> (' + esc(x.l4) + ') · ' + esc(x.team || '') + ' ' + esc(x.mgr || '–') + ' · 승인 ' + esc(ymd(x.ap) || '–') + ' (' + x.age + '일 전) · ' + esc(x.partner || '거래처 없음') + '<br>송무팀 접수 현황에 같은 성명·뒤4자리 사건 없음');
+  }).join('') + '</div>' + more(dS.length, d4.length, '승인기표 11~12월 확정 고객과 송무팀 접수 현황(성명+뒤4자리)을 대조한 결과입니다');
+  h += item('un', '승인 후 14일↑ 송무 미등재', d4.length, '건', '승인기표 확정(11~12월)인데 송무팀 접수 현황에 없는 고객', bodyD, true);
+  /* 5 금지명령 기각 */
+  var e5 = d.gjRej, eS = e5.slice(0, MAX);
+  var bodyE = '<div class="rk-list">' + eS.map(function(c){
+    return rkRow('<span class="nm">' + esc(c.n) + '</span> (' + esc(c.l4) + ') · ' + esc(c.mgr || '–') + ' · 송무 ' + esc(c.sm || '–') + ' · 접수 ' + esc(c.jp || '–') + ' · ' + litStPill(c.st) + '<br>금지명령 ' + esc(c.gj || '–'));
+  }).join('') + '</div>' + more(eS.length, e5.length, '아래 송무 사건 현황의 상태 필터 “금지명령 기각”으로 전체를 볼 수 있습니다');
+  h += item('gj', '금지명령 기각', e5.length, '건', '금지명령 열에 기각·불허·반려 표기', bodyE, false);
+  /* 6 담당자별 보정 집중 */
+  var smTop = d.smList.slice(0, 3).map(function(x){ return x.sm + ' ' + x.bo + '건'; }).join(' · ');
+  var bodyF = '<div class="rk-list">' + d.smList.filter(function(x){ return x.bo > 0; }).map(function(x){
+    return rkRow('<b>' + esc(x.sm) + '</b> · 보정 <b>' + x.bo + '건</b> · 진행중 ' + x.prog + '건 · 접수 ' + x.acc + '건 · 전체 ' + fmtInt(x.total) + '건');
+  }).join('') + '</div><p class="rk-more">※ 송무 담당(sm) 기준 전체 사건 중 보정 단계 건수 · 보정 많은 순</p>';
+  h += item('sm', '담당자별 보정 집중', (d.smList[0] ? d.smList[0].bo : 0), '건', esc(smTop || '보정 단계 사건 없음'), bodyF, false);
+  /* 7 승인기표 서류 확인 필요 */
+  var docN = d.docMiss.length + d.docDelay.length;
+  var bodyG = '<div class="rk-list">' +
+    d.docMiss.map(function(r){ return rkRow('<span class="nm">' + esc(r.n) + '</span> (' + esc(r.l4) + ') · ' + esc(r.team || '') + ' ' + esc(r.mgr || '–') + ' · ' + (r.st === 'wait' ? '공란' : '확정') + ' · <span class="pill st-wait">서류 기록 없음</span>' + ((r.extra || r.note) ? '<br>' + esc([r.extra, r.note].filter(Boolean).join(' · ')) : '')); }).join('') +
+    d.docDelay.map(function(x){ return rkRow('<span class="nm">' + esc(x.r.n) + '</span> (' + esc(x.r.l4) + ') · ' + esc(x.r.team || '') + ' ' + esc(x.r.mgr || '–') + ' · ' + (x.r.st === 'wait' ? '공란' : '확정') + ' · 서류 메모: ' + esc(x.why)); }).join('') +
+    '</div><p class="rk-more">아래 <b>승인기표 ‘서류’ 열 기준</b> 목록과 같은 내용입니다.</p>';
+  h += item('serf', '승인기표 서류 확인 필요', docN, '명', '서류 기록 없음 ' + d.docMiss.length + ' · 서류 메모 확인 ' + d.docDelay.length, bodyG, false);
+  h += '</section>';
+  return h;
+}
 function renderDocs(){
   var d = SNAP.docs || {rows:[], connected:false};
   var ld = litSummaryData();
@@ -3004,6 +3328,7 @@ function renderDocs(){
   } else {
     h = heroCard({ id:'docsHero', lab: '사건현황', big: '송무 연결 대기', sub: SHOW_SECOND_DOCS ? '2차 서류 현황판 · 제출 누락·지연 고객' : '송무 접수 현황 연결 대기' });
   }
+  h += litRiskCard();   /* v26: 맨 위 핵심 요약 바로 아래 사건 리스크 관리 */
   h += litDocsCard();
   /* v26: 2차 서류 현황판 카드·제출 현황 표는 SHOW_SECOND_DOCS 일 때만 (아래 승인기표 ‘서류’ 열 기준 목록은 그대로 유지) */
   if(SHOW_SECOND_DOCS){
@@ -3039,7 +3364,7 @@ function renderDocs(){
     else if(/^신속1차$/.test(docs)) delayed.push({r:r, why:'신속 1차 트랙 — 서류 별도 확인'});
     else if(!/완료/.test(docs)) delayed.push({r:r, why:docs});
   });
-  h += '<div class="sec-h">승인기표 ‘서류’ 열 기준 — 누락·확인 필요 <small>' + (missing.length + delayed.length) + '명</small></div>';
+  h += '<div class="sec-h" id="serfSection">승인기표 ‘서류’ 열 기준 — 누락·확인 필요 <small>' + (missing.length + delayed.length) + '명</small></div>';
   if(!missing.length && !delayed.length) h += '<div class="card"><div class="empty">누락된 고객이 없습니다.</div></div>';
   if(missing.length){
     h += '<div class="c-list">';
@@ -3077,6 +3402,93 @@ function anomaliesForDisplay(){
     return !/2차\s*서류|현황판/.test(t);
   });
 }
+/* ===== v26: 데이터 정합성 점검 — 승인기표 · 이카운트 · 송무 사건관리 실제 데이터만 대조 (없는 항목은 확인 불가) ===== */
+function dataCheckCard(){
+  if(!SNAP || !M) return '';
+  var e12 = M.esa['2026-12'] || zeroEsa();
+  var okCust = M.cust.filter(function(c){ return c.st === 'ok'; });
+  var noE = 0, notDec = 0;
+  for(var i=0;i<okCust.length;i++){ var c = okCust[i]; if(!c.e) noE++; else if(!c.inEcount) notDec++; }
+  var litIdx = {}, cs = (SNAP.litigation && SNAP.litigation.cases) || [];
+  for(var j=0;j<cs.length;j++) litIdx[cs[j].n + '|' + cs[j].l4] = 1;
+  var litMiss = 0, litMiss14 = 0;
+  for(var k=0;k<okCust.length;k++){ var cc = okCust[k]; if(!litIdx[cc.n + '|' + cc.l4]){ litMiss++; var ag = litDaysAgo(cc.r.ap); if(ag != null && ag >= 14) litMiss14++; } }
+  var rk = litOn() ? litRiskData() : null;
+  var lit = SNAP.litigation || {};
+  var stl = STL.data || window.__stlDec || null;
+  var sm = (stl && stl.summary) || {};
+  var sd = ymd((SNAP.meta && SNAP.meta.snapDate) || '');
+  var fetched = LIVE.fetchedAt || '–';
+  function pill(cls, txt){ return '<span class="dc-pill ' + cls + '">' + txt + '</span>'; }
+  function row(title, sub, val){ return '<div class="dc-row"><span class="dc-l"><span class="dc-t">' + title + '</span><span class="dc-s">' + sub + '</span></span><span class="dc-v">' + val + '</span></div>'; }
+  var sgErr = (LIVE.errors || []).join(' · ');
+  var sgPill = LIVE.sg ? pill('dc-ok', '연동 정상 · 실시간') : (sgErr && !/로컬 스냅샷/.test(sgErr) ? pill('dc-fail', '연동 실패 · 스냅샷 대체') : pill('dc-off', '스냅샷 기준'));
+  var litPill = LIVE.lit ? pill('dc-ok', '연동 정상 · ' + num(lit.connected) + '/6 탭') : ((lit.errors && lit.errors.length) ? pill('dc-fail', '연동 실패') : pill('dc-off', '연결 대기'));
+  var stlPill = (stl && stl.hasSheet) ? pill('dc-ok', '연동 정상') : pill('dc-warn', '시트 없음 · 0건 아님');
+  var litTime = lit.fetchedAt ? (lit.fetchedAt + (lit.fromCache ? ' (캐시)' : '')) : '–';
+  var h = '<section class="dc-card" id="dataCheck" aria-label="데이터 정합성 점검">' +
+    '<div class="dc-head"><h3>데이터 정합성 점검</h3><small>승인기표 · 이카운트 · 송무 사건관리<br>실제 내려온 필드만 대조</small></div>' +
+    '<div class="dc-sec">연동 상태 · 마지막 갱신</div>' +
+    row('승인기표 (12월·11월·일별DB·취소환수)', '마지막 읽기 ' + esc(fetched) + (LIVE.cached ? ' (1시간 캐시)' : '') + ' · 내장 스냅샷 ' + esc((SNAP.meta && SNAP.meta.generated) || '–'), sgPill) +
+    row('이카운트 ESA001M (계약달 집계)', '기준일 ' + esc(sd || '–') + ' · 마지막 갱신 ' + esc(sd || '–') + ' (내장 스냅샷)', pill('dc-off', '스냅샷 · 실시간 연동 없음')) +
+    row('송무팀 접수 현황 (6개 탭)', '마지막 갱신 ' + esc(litTime) + ' · 전체 ' + fmtInt(num(lit.total)) + '건' + ((lit.errors && lit.errors.length) ? ' · 오류 ' + esc(lit.errors.join(' / ')) : ''), litPill) +
+    row('정산완료 탭 (거래처 정산)', '기준 ' + esc((stl && stl.at) || '–') + ' · ' + fmtInt(num(sm.totalPartners)) + '곳 · ' + fmtInt(num(sm.totalCases)) + '건', stlPill) +
+    '<div class="dc-sec">대조 결과</div>' +
+    row('승인기표 확정 ↔ 이카운트 계약달', '기준이 달라(승인월 vs 계약달) 직접 일치 비교 아님 · 확정 중 이카운트 미등록 ' + fmtInt(noE) + '명 · 계약달 미반영 ' + fmtInt(notDec) + '명', fmtInt(M.dec.conf) + '명 <small>vs 계약달 ' + fmtInt(num(e12.n)) + '명</small>') +
+    row('승인기표 확정 ↔ 송무팀 접수 현황', '확정 ' + fmtInt(okCust.length) + '명 중 성명+뒤4자리 매칭 ' + fmtInt(okCust.length - litMiss) + '명 · 승인 14일↑ 미등재 ' + fmtInt(litMiss14) + '명', '미등재 ' + fmtInt(litMiss) + '명') +
+    row('승인기표 ‘서류’ 열', '서류 기록 없음 ' + (rk ? rk.docMiss.length : '–') + ' · 서류 메모 확인 ' + (rk ? rk.docDelay.length : '–') + ' (사건현황 목록과 동일)', rk ? (fmtInt(rk.docMiss.length + rk.docDelay.length) + '명') : '확인 불가') +
+    row('거래처 정산 (정산완료 탭)', '지급완료 ' + fmtInt(num(sm.doneCases)) + '건 · 미정산 ' + fmtInt(num(sm.remainCases)) + '건 · 거래처 없는 건 ' + fmtInt(num(sm.noPartnerCases)) + '건 제외', fmtInt(num(sm.totalConf)) + '건 <small>확정 기준</small>') +
+    row('입금일 기준 실제 전체 입금액', '이카운트 ESA001M 계약달 집계만 연동 — 입금일 기준 통장 유입 필드 없음', pill('dc-off', '확인 불가 · 데이터 없음')) +
+    row('보정기한(마감일) 임박', '송무팀 시트에 보정기한 필드 없음(진행상황이 자유 텍스트)', pill('dc-off', '확인 불가 · 필드 없음')) +
+  '</section>';
+  return h;
+}
+/* ===== v26: 경영 시뮬레이션 — 화면 안에서만 계산하는 가상 값 (저장·시트 반영 없음) ===== */
+var SIM = {cases:null, unit:null, fixed:null, cut:null};
+function simDefaults(){
+  var t = beTiers();
+  return {cases: M.dec.conf, unit: Math.round(t.unit / 10000), fixed: Math.round(t.base / 10000), cut: 0};
+}
+function simVals(){
+  var d = simDefaults();
+  return {
+    cases: (SIM.cases == null ? d.cases : SIM.cases),
+    unit: (SIM.unit == null ? d.unit : SIM.unit),
+    fixed: (SIM.fixed == null ? d.fixed : SIM.fixed),
+    cut: (SIM.cut == null ? d.cut : SIM.cut)
+  };
+}
+function simCalcHtml(){
+  var v = simVals();
+  var netFixed = Math.max(0, num(v.fixed) - num(v.cut));
+  var profit = num(v.cases) * num(v.unit) - netFixed; /* 만 원 */
+  var bep = (num(v.unit) > 0) ? Math.ceil(netFixed / num(v.unit)) : null;
+  var cls = profit > 0 ? 'pos' : (profit < 0 ? 'neg' : '');
+  var pTxt = (profit > 0 ? '+' : (profit < 0 ? '−' : '')) + fmtInt(Math.abs(Math.round(profit))) + '만 원';
+  return '<div class="sim-out" id="simOut">' +
+    '<div class="so-k">예상 영업이익 (월)</div><div class="so-v ' + cls + '" id="simProfit">' + pTxt + '</div>' +
+    '<div class="so-r"><span>손익분기 건수 (BEP)</span><b id="simBep">' + (bep != null ? fmtInt(bep) + '건' : '–') + '</b></div>' +
+    '<div class="so-r"><span>월 순고정비 (절감 반영)</span><b id="simNetFixed">' + fmtInt(netFixed) + '만 원</b></div>' +
+    '<div class="so-r"><span>월 공헌이익 (건수 × 건당)</span><b id="simContrib">' + fmtInt(Math.round(num(v.cases) * num(v.unit))) + '만 원</b></div>' +
+  '</div>';
+}
+function simSectionHtml(){
+  var v = simVals(), t = beTiers();
+  return '<details class="more sim" id="simSection"><summary>경영 시뮬레이션 <span class="sim-badge">가상 시뮬레이션 (실제 데이터와 분리)</span></summary>' +
+    '<div class="card pad">' +
+      '<p class="note" style="margin-top:0">※ 실제 시트·데이터와 분리된 가상 계산입니다. 입력값은 저장되지 않으며 화면을 새로 열면 초기값으로 돌아갑니다.</p>' +
+      '<div class="sim-grid">' +
+        '<div class="sim-f"><label for="simCases">월 계약 건수 (건)</label><input id="simCases" type="number" inputmode="numeric" min="0" step="1" value="' + num(v.cases) + '"></div>' +
+        '<div class="sim-f"><label for="simUnit">건당 공헌이익 (만 원)</label><input id="simUnit" type="number" inputmode="numeric" min="0" step="1" value="' + num(v.unit) + '"></div>' +
+        '<div class="sim-f"><label for="simFixed">인건비·고정비 (만 원)</label><input id="simFixed" type="number" inputmode="numeric" min="0" step="10" value="' + num(v.fixed) + '"></div>' +
+        '<div class="sim-f"><label for="simCut">운영비 절감액 (만 원)</label><input id="simCut" type="number" inputmode="numeric" min="0" step="10" value="' + num(v.cut) + '"></div>' +
+      '</div>' +
+      '<div id="simOutWrap">' + simCalcHtml() + '</div>' +
+      '<div class="sim-acts"><button type="button" class="sim-reset" data-act="simReset">초기화</button></div>' +
+      '<p class="sim-note">기본값: 월 계약 건수 = 12월 승인 확정 ' + fmtInt(M.dec.conf) + '건 · 건당 공헌이익 ' + fmtInt(Math.round(t.unit / 10000)) + '만 원(수당 후) · 고정비 ' + fmtInt(Math.round(t.base / 10000)) + '만 원(기본 고정비). BEP = ⌈(고정비 − 절감액) ÷ 건당 공헌이익⌉ 올림. 기존 화면의 ‘기본 고정비만 36건’은 시트 기준값입니다.</p>' +
+    '</div>' +
+  '</details>';
+}
 function renderAnalysis(){
   var avg = M.dec.conf / 16, simple = Math.round(avg * 6 + M.dec.conf), bt = beTiers();
   function sg2(n){ return (n >= 0 ? '+' : '') + n; }
@@ -3096,29 +3508,49 @@ function renderAnalysis(){
 
   if(UI.cmp) h += renderCompare();
 
-  // 이상 징후 요약 (v26: SHOW_SECOND_DOCS=false 이면 2차 서류 현황판 관련 항목 제외)
-  var list = anomaliesForDisplay(), c = {'긴급':0,'오류':0,'주의':0,'확인':0};
-  list.forEach(function(a){ c[a.sev]++; });
-  h += '<div class="sec-h">이상 징후 요약 <small>긴급 ' + c['긴급'] + ' · 오류 ' + c['오류'] + ' · 주의 ' + c['주의'] + ' · 확인 ' + c['확인'] + '</small></div>';
-  h += '<div class="card pad"><ul>';
-  list.forEach(function(a){
-    h += '<li style="display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px"><span class="' + sevClass(a.sev) + '" style="flex:0 0 auto">' + esc(a.sev) + '</span><span><b>' + esc(a.title) + '</b><br><span class="sub" style="font-weight:600">' + esc(a.detail) + '</span></span></li>';
-  });
-  h += '</ul></div>';
-
-  // 2026년 월별 표
-  h += '<div class="sec-h">2026년 월별 실적 <small>승인기표 확정 · 이카운트 입금/회수율 · 선택 월 강조</small></div>';
-  h += '<div class="tbl-wrap"><table class="tbl" id="tblYear"><thead><tr><th>월</th><th>승인 확정</th><th>전월 대비</th><th>수임료</th><th>입금액</th><th>회수율</th><th>미수금</th></tr></thead><tbody>';
-  var prevConf = null, tConf=0, tFee=0, tPaid=0, tBal=0;
-  for(var i=0;i<MONTHS.length;i++){
-    var k = MONTHS[i], sm = M.sgMonthly[k] || zeroSg(), em = M.esa[k] || zeroEsa();
-    var d = prevConf == null ? null : (sm.conf - prevConf);
-    prevConf = sm.conf; tConf += sm.conf; tFee += sm.fee; tPaid += em.paid; tBal += em.bal;
-    h += '<tr class="' + (k === UI.month ? 'hi' : '') + '"><td>' + (+k.slice(5)) + '월</td><td>' + sm.conf + '</td><td class="' + (d==null?'':(d>=0?'up':'down')) + '">' + (d==null?'–':(d>0?'+':'') + d) + '</td><td>' + manShort(sm.fee) + ' 원</td><td>' + manShort(em.paid) + ' 원</td><td>' + (em.recovery != null ? em.recovery.toFixed(1) + '%' : '–') + '</td><td>' + manShort(em.bal) + ' 원</td></tr>';
+  // v26: 이상 징후 요약 — 긴급 / 주의 / 참고 3등급 · 기본은 TOP 3만, 나머지는 ‘전체 N건 펼쳐보기’(기본 닫힘)
+  //      (SHOW_SECOND_DOCS=false 이면 2차 서류 현황판 관련 항목은 anomaliesForDisplay()에서 제외)
+  var list = anomaliesForDisplay();
+  function anGrade(a){ return (a.sev === '긴급' || a.sev === '오류') ? '긴급' : (a.sev === '주의' ? '주의' : '참고'); }
+  var gc = {'긴급':0, '주의':0, '참고':0};
+  list.forEach(function(a){ gc[anGrade(a)]++; });
+  var gOrd = {'긴급':0, '주의':1, '참고':2};
+  var ordered = list.map(function(a, i){ return {a:a, g:anGrade(a), i:i}; }).sort(function(x, y){ return (gOrd[x.g] - gOrd[y.g]) || (x.i - y.i); });
+  function anItem(x){
+    return '<div class="an-item"><span class="' + sevClass(x.g) + '" style="flex:0 0 auto">' + esc(x.g) + '</span><span><span class="an-t">' + esc(x.a.title) + '</span><br><span class="an-d">' + esc(x.a.detail) + '</span></span></div>';
   }
-  h += '<tr class="tot"><td>2026 합계</td><td>' + tConf + '</td><td>–</td><td>' + manShort(tFee) + ' 원</td><td>' + manShort(tPaid) + ' 원</td><td>' + pct(tPaid, tFee) + '</td><td>' + manShort(tBal) + ' 원</td></tr>';
+  h += '<div class="sec-h" id="anomHead">이상 징후 요약 <small>긴급 ' + gc['긴급'] + ' · 주의 ' + gc['주의'] + ' · 참고 ' + gc['참고'] + '</small></div>';
+  h += '<div class="card pad" id="anomCard"><div id="anomTop">';
+  ordered.slice(0, 3).forEach(function(x){ h += anItem(x); });
+  h += '</div>';
+  if(ordered.length > 3){
+    h += '<details class="more an-more" id="anomMore"><summary>전체 ' + ordered.length + '건 펼쳐보기</summary><div class="an-rest" id="anomRest">';
+    ordered.slice(3).forEach(function(x){ h += anItem(x); });
+    h += '</div></details>';
+  }
+  h += '</div>';
+
+  // 2026년 월별 실적 — 그래프 + 컴팩트 비교표 (월 / 확정 건수 / 수임료 / 전월 대비)
+  h += '<div class="sec-h">2026년 월별 실적 <small>승인기표 확정 · 막대를 누르면 그 달로 전환</small></div>';
+  var chItems = [];
+  for(var ci=0; ci<MONTHS.length; ci++){
+    var ck0 = MONTHS[ci], sm0 = M.sgMonthly[ck0] || {};
+    chItems.push({label: String(+ck0.slice(5)), v: sm0.conf != null ? sm0.conf : 0, hi: (ck0 === UI.month), act:'pickMonth', vact:ck0});
+  }
+  h += '<div class="card pad an-chart" id="anChart">' + miniBars(chItems, {legend:'<span>가로축 = 월(1~12월) · 승인기표 확정 기준 · 12월은 ' + TODAY + ' 기준 진행 중 ' + M.dec.conf + '건</span>'}) + '</div>';
+  h += '<div class="tbl-wrap mini"><table class="tbl mini" id="tblYear"><thead><tr><th>월</th><th>확정 건수</th><th>수임료</th><th>전월 대비</th></tr></thead><tbody>';
+  var prevConf = null, tConf = 0, tFee = 0;
+  for(var i=0;i<MONTHS.length;i++){
+    var k = MONTHS[i], sm = M.sgMonthly[k] || zeroSg();
+    var d = prevConf == null ? null : (sm.conf - prevConf);
+    prevConf = sm.conf; tConf += sm.conf; tFee += sm.fee;
+    h += '<tr class="' + (k === UI.month ? 'hi' : '') + '"><td>' + (+k.slice(5)) + '월</td><td>' + sm.conf + '건</td><td>' + manShort(sm.fee) + ' 원</td><td class="' + (d==null?'':(d>=0?'up':'down')) + '">' + (d==null?'–':(d>0?'+':'') + d + '건') + '</td></tr>';
+  }
+  h += '<tr class="tot"><td>2026 합계</td><td>' + tConf + '건</td><td>' + manShort(tFee) + ' 원</td><td>–</td></tr>';
   h += '</tbody></table></div>';
 
+  h += dataCheckCard();
+  h += simSectionHtml();
   return h;
 }
 
@@ -3163,6 +3595,13 @@ document.addEventListener('click', function(ev){
   else if(act === 'stlSaveDone'){ stlSave('done'); }
   else if(act === 'stlSavePartial'){ stlSave('partial'); }
   else if(act === 'stlSaveUndo'){ stlSave('undo'); }
+  else if(act === 'simReset'){
+    SIM = {cases:null, unit:null, fixed:null, cut:null};
+    var sdef = simDefaults();
+    var setV = function(id, v){ var e = document.getElementById(id); if(e) e.value = v; };
+    setV('simCases', sdef.cases); setV('simUnit', sdef.unit); setV('simFixed', sdef.fixed); setV('simCut', sdef.cut);
+    var swo = document.getElementById('simOutWrap'); if(swo) swo.innerHTML = simCalcHtml();
+  }
   else if(act === 'refresh'){ refreshData(); }
   else if(act === 'lock'){ lockApp(); }
 });
@@ -3189,6 +3628,16 @@ document.addEventListener('input', function(ev){
   if(t.id === 'cq'){ UI.q = t.value.trim(); clearTimeout(window.__qT); window.__qT = setTimeout(function(){ var pos = t.selectionStart; renderPanel(); var q = $('#cq'); if(q){ q.focus(); try{ q.setSelectionRange(pos, pos); }catch(e){} } }, 220); }
   if(t.id === 'litQ'){ UI.litQ = t.value; renderLitBox(); return; }
   if(t.id === 'cxq'){ UI.cxq = t.value; renderCancelBox(); return; }
+  if(t.id === 'simCases' || t.id === 'simUnit' || t.id === 'simFixed' || t.id === 'simCut'){
+    /* v26: 경영 시뮬레이션 — 화면 안 메모리(SIM)에서만 계산, 저장·캐시 없음 */
+    var sv1 = document.getElementById('simCases'), sv2 = document.getElementById('simUnit'), sv3 = document.getElementById('simFixed'), sv4 = document.getElementById('simCut');
+    SIM.cases = Math.max(0, num(sv1 ? sv1.value : 0));
+    SIM.unit = Math.max(0, num(sv2 ? sv2.value : 0));
+    SIM.fixed = Math.max(0, num(sv3 ? sv3.value : 0));
+    SIM.cut = Math.max(0, num(sv4 ? sv4.value : 0));
+    var sw = document.getElementById('simOutWrap'); if(sw) sw.innerHTML = simCalcHtml();
+    return;
+  }
 });
 document.addEventListener('keydown', function(ev){
   if(ev.key === 'Escape' && !$('#modal').hidden) closeModal();
@@ -3339,10 +3788,13 @@ function applyBoot(boot){
 }
 var REFRESHING = false;
 function refreshBtnState(btn, busy){
-  if(!btn) return;
-  btn.disabled = !!busy;
-  btn.classList.toggle('spin', !!busy);
-  btn.setAttribute('aria-busy', busy ? 'true' : 'false');
+  /* v26: 헤더·푸터 새로고침 버튼 모두 disabled/aria-busy 동기화 (중복 호출은 REFRESHING 플래그로도 차단) */
+  var bs = $$('[data-act="refresh"]');
+  for(var i=0;i<bs.length;i++){
+    bs[i].disabled = !!busy;
+    bs[i].classList.toggle('spin', !!busy);
+    bs[i].setAttribute('aria-busy', busy ? 'true' : 'false');
+  }
 }
 function refreshData(){
   if(window.__LOCAL__){ toast('로컬 미리보기는 스냅샷 고정입니다'); return; }
