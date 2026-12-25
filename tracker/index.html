@@ -207,15 +207,7 @@
     flex: none; width: 18px; height: 18px; border-radius: 50%; background: #F97316; color: #fff;
     font-size: 10.5px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px;
   }
-  .mode-cta {
-    display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin-top: 11px;
-    height: 48px; border-radius: 13px; border: 0; cursor: pointer;
-    background: linear-gradient(135deg, #9A3412, #C2410C); color: #fff;
-    font-size: 15px; font-weight: 800; letter-spacing: -.01em;
-    box-shadow: 0 8px 16px rgba(154, 52, 18, .22);
-  }
-  .mode-cta:active { transform: scale(.99); }
-  .mode-note { margin: 8px 0 0; font-size: 11px; font-weight: 600; color: #B45309; line-height: 1.45; letter-spacing: -.01em; }
+  .mode-note { margin: 10px 0 0; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, .7); border: 1px dashed rgba(154, 52, 18, .3); font-size: 12px; font-weight: 800; color: #9A3412; line-height: 1.45; letter-spacing: -.01em; text-align: center; }
 
   /* ===== 카드 공통 ===== */
   .card { background: var(--card); border-radius: 20px; padding: 15px 16px 14px; border: 1px solid rgba(15, 23, 42, .06); box-shadow: 0 4px 14px rgba(15, 23, 42, .05); }
@@ -239,6 +231,7 @@
   .now-text { margin: 4px 0 0; font-size: 17px; font-weight: 800; line-height: 1.45; color: var(--ink); letter-spacing: -.025em; }
   .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
   .tile { background: #F8FAFC; border: 1px solid #EEF2F6; border-radius: 14px; padding: 10px 11px; min-width: 0; }
+  .tile.wide { grid-column: 1 / -1; }
   .tile-label { margin: 0; display: flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: -.01em; }
   .tile-val { margin: 4px 0 0; font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.45; letter-spacing: -.015em; }
   .dates-title { margin: 12px 0 0; font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: -.01em; }
@@ -325,7 +318,7 @@
   /* ===== 하단 고정 빠른 버튼 ===== */
   .quick-bar {
     position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 50;
-    width: 100%; max-width: 430px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    width: 100%; max-width: 430px; display: grid; grid-template-columns: 1fr; gap: 8px;
     padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
     background: rgba(255, 255, 255, .95); border-top: 1px solid var(--line);
     -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
@@ -467,8 +460,7 @@
         </div>
         <p class="mode-sub" id="mode-sub"></p>
         <ul class="todo-list" id="todo-list" hidden></ul>
-        <button type="button" class="mode-cta" id="mode-cta" hidden>📄 필요 서류 제출하기</button>
-        <p class="mode-note" id="mode-note" hidden>이미 제출하셨다면 따로 하실 필요가 없어요.</p>
+        <p class="mode-note" id="mode-note" hidden>담당자 안내 후 전달</p>
       </section>
 
       <!-- 보정 · 채권자집회 진행 일정 -->
@@ -498,12 +490,16 @@
             <p class="tile-label">🎒 내가 준비할 것</p>
             <p class="tile-val" id="prepare"></p>
           </div>
-          <div class="tile">
+          <div class="tile wide">
             <p class="tile-label">🏛️ 법원 · 사건번호</p>
             <p class="tile-val" id="tile-court"></p>
           </div>
           <div class="tile">
-            <p class="tile-label">👤 담당팀 · 담당자</p>
+            <p class="tile-label">⚖️ 담당 법무사</p>
+            <p class="tile-val" id="tile-lawyer"></p>
+          </div>
+          <div class="tile">
+            <p class="tile-label">👤 담당 사무장</p>
             <p class="tile-val" id="tile-mgr"></p>
           </div>
         </div>
@@ -575,8 +571,7 @@
 
   <!-- 하단 고정 빠른 버튼 -->
   <nav class="quick-bar" id="quick-bar" aria-label="빠른 버튼" hidden>
-    <button type="button" class="qbtn primary" id="btn-submit">📄 서류 제출하기</button>
-    <button type="button" class="qbtn ghost" id="btn-contact">💬 담당자 문의</button>
+    <button type="button" class="qbtn primary" id="btn-contact">💬 담당자 문의</button>
   </nav>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -587,7 +582,6 @@
   'use strict';
 
   var API_URL = 'https://script.google.com/macros/s/AKfycbw0wM2IxJStosnc-0NbpDFFjFraJ0_QgvGkYWAawp-oKh3RAhYnBi_5DGxKgtFXe2NVFg/exec';
-  var DOCS_URL = 'https://duswldi8928-prog.github.io/thellaw-ops/docs/?lock=1';
   var TEL_URL = 'tel:0269537972';
 
   var STEP_LABEL = { 1: '상담·계약', 2: '2차 서류', 3: '부채증명서', 4: '법원 접수', 5: '개시결정', 6: '인가결정' };
@@ -603,24 +597,24 @@
         ['계약금을 냈는데 다음은 뭐예요?', '담당자가 2차 서류 안내를 보내드려요. 안내대로 준비해 주시면 다음 단계로 넘어가요.'],
         ['서류가 너무 많은데 어디서부터 해야 하나요?', '제출 페이지에 순서대로 나와 있어요. 하나씩 사진만 찍어 올리면 돼요.']
       ],
-      talk: '홍길동 님, 상담·계약이 완료되었어요. 다음 단계는 2차 서류 준비예요. 안내 링크를 확인해 주세요.'
+      talk: '홍길동 님, 상담·계약이 완료되었어요. 다음 단계는 2차 서류 준비예요. 담당자가 안내드리는 내용을 확인해 주세요.'
     },
     2: {
       name: '2차 서류 준비',
-      actionText: '2차 서류가 아직 접수되지 않았어요. 안내받은 서류를 사진으로 찍어 제출해 주세요.',
+      actionText: '2차 서류가 아직 접수되지 않았어요. 안내받은 서류를 사진으로 찍어 담당자에게 보내 주세요.',
       todos: [
         '담당자가 보낸 2차 서류 안내(문자·알림톡) 확인하기',
         '안내받은 서류를 사진으로 찍어 준비하기',
-        '아래 ‘필요 서류 제출하기’ 버튼으로 올리기'
+        '담당자에게 안내받은 방법으로 제출하기'
       ],
-      now: '2차 서류를 사무소에 내는 단계예요. 아직 안 내셨다면 아래 버튼으로 지금 바로 제출할 수 있어요.',
+      now: '2차 서류를 사무소에 내는 단계예요. 아직 안 내셨다면 담당자에게 안내받은 방법으로 제출해 주세요.',
       eta: '보통 1~2일',
       prepare: '신분증, 소득·재산 확인 서류 등 안내받은 서류',
       faq: [
-        ['서류를 어떻게 보내나요?', '간편 제출 페이지에서 사진만 찍어 올리면 돼요. 종이 우편이나 방문은 필요 없어요.'],
+        ['서류를 어떻게 보내나요?', '담당자가 안내드리는 방법으로 사진만 찍어 보내 주시면 돼요. 헷갈리시면 담당자에게 물어보세요.'],
         ['없는 서류가 있어도 괜찮나요?', '있는 것부터 먼저 내 주세요. 빠진 서류는 담당자가 하나씩 알려드려요.']
       ],
-      talk: '홍길동 님, 아직 2차 서류가 접수되지 않았어요. 안내 링크에서 사진만 찍어 간편하게 제출해 주세요.'
+      talk: '홍길동 님, 아직 2차 서류가 접수되지 않았어요. 안내받은 서류를 사진으로 찍어 담당자에게 보내 주세요.'
     },
     3: {
       name: '부채증명서 발급',
@@ -689,20 +683,20 @@
   /* 법원 보정 진행 중 */
   var VARIANT_CORRECTION = {
     name: '법원 보정 진행 중',
-    actionText: '법원 보정 절차가 진행 중이에요. 담당자가 안내한 보정 서류가 있다면 아래에서 제출해 주세요.',
+    actionText: '법원 보정 절차가 진행 중이에요. 담당자가 안내한 보정 서류가 있다면 담당자에게 알려 주세요.',
     todos: [
       '담당자가 보낸 보정 안내(문자·알림톡) 확인하기',
       '안내받은 보정 서류를 사진으로 찍어 준비하기',
-      '아래 ‘필요 서류 제출하기’ 버튼으로 제출하기'
+      '담당자에게 안내받은 방법으로 제출하기'
     ],
-    now: '법원에서 서류를 보충해 달라고 알려왔어요(보정). 담당자가 안내한 보정 서류가 있다면 아래 버튼으로 제출해 주세요.',
+    now: '법원에서 서류를 보충해 달라고 알려왔어요(보정). 담당자가 안내한 보정 서류가 있다면 담당자에게 알려 주세요.',
     eta: '보통 2~4주 (법원 보정 기간)',
     prepare: '담당자가 안내한 보정 서류 (이미 제출하셨다면 따로 준비하실 것은 없어요)',
     faq: [
       ['보정이 뭐예요?', '법원이 신청서를 살펴보고 “이 부분은 서류가 더 필요해요”라고 알려주는 절차예요. 안내된 서류를 내면 심사가 이어져요.'],
       ['이미 제출했는데 또 해야 하나요?', '이미 제출하셨다면 따로 하실 필요가 없어요. 담당자가 제출 여부를 확인하고 있어요.']
     ],
-    talk: '홍길동 님, 법원 보정 절차가 진행 중이에요. 담당자가 안내한 보정 서류가 있다면 안내 링크에서 제출해 주세요.'
+    talk: '홍길동 님, 법원 보정 절차가 진행 중이에요. 담당자가 안내한 보정 서류가 있다면 담당자에게 알려 주세요.'
   };
 
   /* 금지명령 기각 → 중립 안내 (거짓 '정상 진행' 금지) */
@@ -865,7 +859,7 @@
     var off = function (d) { return isoAddDays(today, d); };
     return {
       ok: true, found: true, demo: true, name: '홍길동', kindLabel: '개인회생',
-      court: '서울', caseNo: '서울 2026개회000000', team: '1팀', manager: '김경화',
+      court: '서울', caseNo: '서울 2026개회000000', lawyer: '김더엘', manager: '박더엘',
       dates: { '1': off(-40), '2': off(-35), '4': off(-25), '5': off(-10), '6': off(0) },
       gumjiDate: off(-18), meetingDateNext: off(15), meetingDatePast: off(-3),
       fetchedAt: today + ' 09:00', today: today, npsKey: 'demo'
@@ -921,7 +915,7 @@
       ok: true, found: true, demo: true, mode: 'demo',
       name: base.name, kindLabel: '개인회생', court: base.court,
       caseNo: (step >= 4) ? base.caseNo : '',
-      team: base.team, manager: base.manager,
+      lawyer: base.lawyer || '', manager: base.manager || '',
       step: step, state: state, exceptionKind: '', statusText: statusText,
       lastDoneStep: step === 1 ? 1 : (step - 1),
       needAction: (step === 2),
@@ -1003,8 +997,8 @@
         list.appendChild(li);
       }
       list.hidden = todos.length === 0;
-      $('mode-cta').hidden = false;
       $('mode-note').hidden = false;
+      $('mode-note').textContent = '담당자 안내 후 전달';
       $('mode-sub').textContent = '';
     } else if (mode === 'neutral') {
       $('mode-icon').textContent = '⚖️';
@@ -1013,7 +1007,6 @@
       $('mode-sub').textContent = '';
       $('todo-list').hidden = true;
       $('todo-list').innerHTML = '';
-      $('mode-cta').hidden = true;
       $('mode-note').hidden = true;
     } else {
       $('mode-icon').textContent = '✅';
@@ -1024,7 +1017,6 @@
       $('mode-sub').textContent = sub;
       $('todo-list').hidden = true;
       $('todo-list').innerHTML = '';
-      $('mode-cta').hidden = true;
       $('mode-note').hidden = true;
     }
     card.classList.remove('pop');
@@ -1165,10 +1157,8 @@
     $('eta').textContent = c.eta || '';
     $('prepare').textContent = c.prepare || '';
     $('tile-court').textContent = (preCourt || !d.caseNo) ? (exception || state === 'check' ? '법원 접수 후 안내' : '접수 전') : d.caseNo;
-    var mgrTxt = '';
-    if (d.team) mgrTxt += d.team;
-    if (d.manager) mgrTxt += (mgrTxt ? ' · ' : '') + d.manager + ' 사무장';
-    $('tile-mgr').textContent = mgrTxt || '담당자 안내 예정';
+    $('tile-lawyer').textContent = d.lawyer ? (d.lawyer + ' 법무사') : '담당자 안내 예정';
+    $('tile-mgr').textContent = d.manager ? (d.manager + ' 사무장') : '담당자 안내 예정';
 
     // 단계별 날짜 칩
     var drow = $('dates-row');
@@ -1255,12 +1245,6 @@
     });
   }
 
-  function goDocs() {
-    if (APP.mode === 'demo') { showToast('예시 화면이에요 · 실제 서비스에서는 2차 서류 간편 제출 페이지로 이동해요'); return; }
-    window.location.href = DOCS_URL;
-  }
-  $('mode-cta').addEventListener('click', goDocs);
-  $('btn-submit').addEventListener('click', goDocs);
   $('btn-contact').addEventListener('click', function () {
     if (APP.mode === 'demo') { showToast('예시 화면이에요 · 실제 서비스에서는 담당자에게 바로 전화가 연결돼요'); return; }
     window.location.href = TEL_URL;
