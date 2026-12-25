@@ -194,6 +194,10 @@ button{font-family:inherit}
 .btn-primary{min-height:52px; border-radius:14px; border:0; background:var(--navy); color:#fff; font-size:15.5px; font-weight:800; cursor:pointer}
 .btn-secondary{min-height:46px; border-radius:14px; border:1px solid var(--line); background:#fff; color:var(--sub); font-size:14.5px; font-weight:700; cursor:pointer}
 
+.modal-nav{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 2px 10px}
+.mnav-btn{min-height:38px; padding:0 14px; border-radius:10px; border:1px solid var(--line); background:#fff; color:var(--navy); font-size:13.5px; font-weight:700; cursor:pointer}
+.mnav-btn:disabled{opacity:.38; cursor:default}
+.mnav-page{font-size:13px; font-weight:700; color:var(--sub); font-variant-numeric:tabular-nums}
 .toast{position:fixed; left:50%; bottom:calc(26px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:60; max-width:86vw; background:rgba(15,30,58,.94); color:#fff; font-size:13px; font-weight:600; padding:11px 16px; border-radius:12px; line-height:1.5; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,.3)}
 </style>
 </head>
@@ -255,9 +259,9 @@ button{font-family:inherit}
     </header>
 
     <main class="main">
-      <section class="summary" aria-label="이번 달 요약">
+      <section class="summary" aria-label="전체 요약">
         <button type="button" class="sum sum-ok" data-f="ok" aria-pressed="false">
-          <span class="sum-lab"><i aria-hidden="true"></i><span id="sumOkLab">12월 기표</span></span>
+          <span class="sum-lab"><i aria-hidden="true"></i><span id="sumOkLab">누적 기표</span></span>
           <span class="sum-num"><b id="nOk">0</b><small>건</small></span>
         </button>
         <button type="button" class="sum sum-wait" data-f="wait" aria-pressed="false">
@@ -265,7 +269,7 @@ button{font-family:inherit}
           <span class="sum-num"><b id="nWait">0</b><small>건</small></span>
         </button>
         <button type="button" class="sum sum-cancel" data-f="cancel" aria-pressed="false">
-          <span class="sum-lab"><i aria-hidden="true"></i><span>당월 취소</span></span>
+          <span class="sum-lab"><i aria-hidden="true"></i><span>취소</span></span>
           <span class="sum-num"><b id="nCancel">0</b><small>건</small></span>
         </button>
       </section>
@@ -274,7 +278,7 @@ button{font-family:inherit}
         <button type="button" class="chip active" data-f="all" aria-pressed="true">전체 <span class="cn" id="cAll">0</span></button>
         <button type="button" class="chip" data-f="ok" aria-pressed="false">기표 완료 <span class="cn" id="cOk">0</span></button>
         <button type="button" class="chip" data-f="wait" aria-pressed="false">승인 대기 <span class="cn" id="cWait">0</span></button>
-        <button type="button" class="chip" data-f="cancel" aria-pressed="false">당월 취소 <span class="cn" id="cCancel">0</span></button>
+        <button type="button" class="chip" data-f="cancel" aria-pressed="false">취소 <span class="cn" id="cCancel">0</span></button>
       </div>
 
       <div class="search">
@@ -321,6 +325,11 @@ button{font-family:inherit}
       </div>
       <button type="button" class="modal-x" id="mClose" aria-label="닫기">✕</button>
     </div>
+    <div class="modal-nav" id="mNav" hidden>
+      <button type="button" class="mnav-btn" id="mPrev" aria-label="이전 쪽">‹ 이전</button>
+      <span class="mnav-page" id="mPage"></span>
+      <button type="button" class="mnav-btn" id="mNext" aria-label="다음 쪽">다음 ›</button>
+    </div>
     <div class="modal-img"><img id="mImg" alt="정산서 이미지 미리보기"></div>
     <div class="modal-tip">아이폰에서는 이미지를 <b>길게 눌러 ‘사진에 저장’</b> 하거나, 아래 <b>이미지 공유 / 저장</b> 버튼으로 카톡·텔레그램에 바로 보낼 수 있어요.</div>
     <div class="modal-acts">
@@ -335,7 +344,7 @@ button{font-family:inherit}
   'use strict';
 
   var API_URL = 'https://script.google.com/macros/s/AKfycbyJ7lIGsyKmQEn5A2wJApOYRHVn8bEyN5TktGfQyJyFMpQUYOv6rMFliIT9u6wQlppU/exec';
-  var S = { data:null, filter:'all', q:'', demo:false, sheet:null };
+  var S = { data:null, filter:'all', q:'', demo:false, sheet:null, stAll:null };
   var SCREENS = ['scrLoad','scrGate','scrInvalid','scrError','scrMain'];
 
   function $(id){ return document.getElementById(id); }
@@ -449,10 +458,11 @@ button{font-family:inherit}
   function render(){
     var d = S.data, s = d.summary || {}, rows = d.rows || [];
     $('hName').textContent = d.displayName || '';
-    $('hMonth').textContent = monthLabelKo(d.month) + ' 기준';
+    var yrTxt = String(d.year || String(d.month || '').slice(0, 4) || '');
+    $('hMonth').textContent = yrTxt + '년 전체 기준';
     $('hUpd').textContent = updLabel(d.updatedAt);
     $('demoBadge').hidden = !S.demo;
-    $('sumOkLab').textContent = monthNo(d.month) + '월 기표';
+    $('sumOkLab').textContent = '누적 기표';
     $('nOk').textContent = num(s.approved);
     $('nWait').textContent = num(s.waiting);
     $('nCancel').textContent = num(s.canceled);
@@ -602,7 +612,7 @@ button{font-family:inherit}
     var cols = [
       ['기표 완료', '총 ' + d.approved + '건'],
       ['승인 대기', d.waiting + '건'],
-      ['당월 취소', d.canceled + '건']
+      ['취소', d.canceled + '건']
     ];
     for (var ci=0; ci<3; ci++){
       var cx = cx0 + colW*ci + colW/2;
@@ -615,7 +625,7 @@ button{font-family:inherit}
 
     /* 명단 제목 */
     ctx.fillStyle = NAVY; font(800, 30, null, -0.5); T('고객 현황', PAD, Y_SEC);
-    ctx.fillStyle = FAINT; font(600, 23, null, 0); T('총 ' + n + '명', PAD + CW, Y_SEC, 'right');
+    ctx.fillStyle = FAINT; font(600, 23, null, 0); T(d.listNote || ('총 ' + n + '명'), PAD + CW, Y_SEC, 'right');
 
     /* 표 — 번호 | 성명 | 승인일 | 상태 | 정산 */
     var C_NO = PAD + 46, C_NM = PAD + 118, C_AP = PAD + 428, C_ST = PAD + 632, C_SET = PAD + 830;
@@ -635,7 +645,8 @@ button{font-family:inherit}
     for (var j=0; j<n; j++){
       var ry = Y_BODY + j*RH, r = rows[j], kk = stKey(r.status);
       ctx.fillStyle = '#EAEEF4'; ctx.fillRect(PAD, ry + RH - 1, CW, 1);
-      ctx.fillStyle = FAINT; font(600, 24, null, 0); T((j+1 < 10 ? '0' : '') + (j+1), C_NO, ry + 46, 'center');
+      var rno = (d.start || 0) + j + 1;
+      ctx.fillStyle = FAINT; font(600, 24, null, 0); T((rno < 10 ? '0' : '') + rno, C_NO, ry + 46, 'center');
       ctx.fillStyle = INK; font(700, 29, null, 0.5); T(r.name, C_NM, ry + 47, 'left');
       var dtx = r.approvedDate ? dotDate(r.approvedDate) : (r.status === '승인 대기' ? '대기 중' : '—');
       ctx.fillStyle = '#4E5968'; font(600, 26, null, 0); T(dtx, C_AP, ry + 46, 'center');
@@ -676,25 +687,52 @@ button{font-family:inherit}
     } catch(e){ return null; }
   }
 
+  /* =====================================================================
+     정산서 이미지 — 2026년 전체 (고객이 많으면 24명씩 여러 쪽 · 페이지당 PNG 1장)
+     ===================================================================== */
+  var ST_PAGE_ROWS = 24;
+  function stYear(d){ return String((d && d.year) || String((d && d.month) || '').slice(0, 4) || ''); }
+
+  function stShowPage(idx){
+    var d = S.data; if (!d) return;
+    var all = S.stAll || [];
+    var total = Math.max(1, Math.ceil(all.length / ST_PAGE_ROWS));
+    if (idx < 0) idx = 0;
+    if (idx > total - 1) idx = total - 1;
+    var from = idx * ST_PAGE_ROWS;
+    var yr = stYear(d);
+    var dd = {
+      nm: d.displayName || '',
+      monthTitle: yr + '년 정산 명세서',
+      issued: todayKo(),
+      approved: (d.summary && d.summary.approved) || 0,
+      waiting: (d.summary && d.summary.waiting) || 0,
+      canceled: (d.summary && d.summary.canceled) || 0,
+      settled: (d.summary && d.summary.settled) || 0,
+      rows: all.slice(from, from + ST_PAGE_ROWS),
+      start: from,
+      listNote: '총 ' + all.length + '명' + (total > 1 ? (' · ' + (idx + 1) + '/' + total + '쪽') : '')
+    };
+    var out = renderStatement(dd);
+    var fname = '더엘_정산서_' + String(d.displayName || '').replace(/[\\/:*?"<>|\s]/g, '') + '_' + yr.replace(/[^0-9]/g, '') + (total > 1 ? ('_' + (idx + 1)) : '') + '.png';
+    S.sheet = { dataUrl: out.dataUrl, w: out.w, h: out.h, logicalW: out.logicalW, logicalH: out.logicalH, texts: out.texts, fileName: fname, file: toFile(out.dataUrl, fname), idx: idx, total: total };
+    $('mImg').src = out.dataUrl;
+    $('mSub').textContent = (d.displayName || '') + ' · ' + yr + '년 전체 · 총 ' + all.length + '명';
+    var nav = $('mNav');
+    if (nav) {
+      nav.hidden = total <= 1;
+      $('mPage').textContent = (idx + 1) + ' / ' + total;
+      $('mPrev').disabled = (idx <= 0);
+      $('mNext').disabled = (idx >= total - 1);
+    }
+  }
+
   function openStatement(){
     var d = S.data; if (!d) return;
     var draw = function(){
       try {
-        var dd = {
-          nm: d.displayName || '', month: d.month || '',
-          monthTitle: monthNo(d.month) + '월 정산 명세서',
-          issued: todayKo(),
-          approved: (d.summary && d.summary.approved) || 0,
-          waiting: (d.summary && d.summary.waiting) || 0,
-          canceled: (d.summary && d.summary.canceled) || 0,
-          settled: (d.summary && d.summary.settled) || 0,
-          rows: d.rows || []
-        };
-        var out = renderStatement(dd);
-        var fname = '더엘_정산서_' + String(d.displayName || '').replace(/[\\/:*?"<>|\s]/g, '') + '_' + String(d.month || '').replace(/[^0-9-]/g, '') + '.png';
-        S.sheet = { dataUrl: out.dataUrl, w: out.w, h: out.h, logicalW: out.logicalW, logicalH: out.logicalH, texts: out.texts, fileName: fname, file: toFile(out.dataUrl, fname) };
-        $('mImg').src = out.dataUrl;
-        $('mSub').textContent = (d.displayName || '') + ' · ' + monthLabelKo(d.month) + ' · 총 ' + ((d.rows || []).length) + '명';
+        S.stAll = (d.rows || []).slice();
+        stShowPage(0);
         $('ovl').hidden = false;
         document.body.classList.add('no-scroll');
       } catch(e){ toast('정산서 이미지를 만들지 못했습니다'); }
@@ -714,21 +752,24 @@ button{font-family:inherit}
   function closeModal(){
     $('ovl').hidden = true;
     try { $('mImg').removeAttribute('src'); } catch(e){}
-    S.sheet = null;
+    S.sheet = null; S.stAll = null;
     document.body.classList.remove('no-scroll');
   }
 
   $('btnStmt').addEventListener('click', openStatement);
   $('mClose').addEventListener('click', closeModal);
   $('mClose2').addEventListener('click', closeModal);
+  $('mPrev').addEventListener('click', function(){ stShowPage(((S.sheet && S.sheet.idx) || 0) - 1); });
+  $('mNext').addEventListener('click', function(){ stShowPage(((S.sheet && S.sheet.idx) || 0) + 1); });
   $('ovl').addEventListener('click', function(ev){ if (ev.target === this) closeModal(); });
   document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape' && !$('ovl').hidden) closeModal(); });
 
   $('mShare').addEventListener('click', function(){
     var s = S.sheet; if (!s) return;
+    var yr = S.data ? stYear(S.data) : '';
     try {
       if (s.file && navigator.share && navigator.canShare && navigator.canShare({ files:[s.file] })) {
-        navigator.share({ files:[s.file], title:'더엘 정산 명세서', text: monthLabelKo(S.data && S.data.month) + ' 정산 명세서' }).catch(function(){});
+        navigator.share({ files:[s.file], title:'더엘 정산 명세서', text: yr + '년 정산 명세서' + (s.total > 1 ? (' (' + (s.idx + 1) + '/' + s.total + ')') : '') }).catch(function(){});
         return;
       }
     } catch(e){}
