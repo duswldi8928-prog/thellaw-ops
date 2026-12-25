@@ -822,6 +822,13 @@ var AUTH_TOKEN = '';
 var TOKEN_KEY = 'thellaw_ops_v2_token';
 var KEEP_KEY = 'thellaw_ops_v2_keep';
 var LOCK = {digits:'', busy:false, msg:''};
+/* v25: 앱 오픈 체감 속도 개선 — 마지막 정상 boot 응답을 localStorage 에 캐시(stale-while-revalidate)
+   · PIN 은 절대 저장 안 함 · KEEP_KEY==='1' 이고 저장된 토큰이 있을 때만 저장 · 12시간 지나면 무시
+   · 잠금/토큰 만료/유지 해제 시 즉시 삭제 */
+var BOOT_CACHE_KEY = 'thellaw_ops_v2_boot_cache';
+var BOOT_CACHE_VER = 'v25';
+var BOOT_CACHE_TTL = 12 * 3600 * 1000;
+var SYNCING = false;
 
 var MONTHS = ['2026-01','2026-02','2026-03','2026-04','2026-05','2026-06','2026-07','2026-08','2026-09','2026-10','2026-11','2026-12'];
 var TEAM_ORDER = ['1팀','2팀','3팀'];
@@ -868,6 +875,18 @@ function dayOf(s){ // 'YYYY-MM-DD' or 'M/D' → day number
   var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s); if(m) return +m[3];
   m = /^(\d{1,2})\/(\d{1,2})$/.exec(s); if(m) return +m[2];
   return 0;
+}
+/* v25: 일별 DB 유입 — 실제 DB가 1건 이상 들어온 마지막 일자를 자동 계산 (22일 하드코딩 제거)
+   · 아직 0건인 미래 날짜(예: 12/28~31)는 제외하고, 데이터가 아예 없으면 시트에 적힌 마지막 날짜로 대체 */
+function dbLastDay(arr){
+  var mx = 0, last = 0;
+  for(var i=0;i<(arr||[]).length;i++){
+    var d = +String(arr[i].date || '').slice(-2);
+    if(!d) continue;
+    if(d > last) last = d;
+    if(num(arr[i].total) > 0 && d > mx) mx = d;
+  }
+  return mx || last || 0;
 }
 function daysBetween(fromM, fromD, toIso){ // 12/15 → (toIso - date) 일수
   if(!fromM) return null;
@@ -939,14 +958,15 @@ function sgStats(rows){
   o.net = o.conf - o.cancel;
   return o;
 }
-function novSameStats(prev){
+function novSameStats(prev, cut){
+  cut = cut || 0;
   var o = {conf:0, wait:0, cancel:0, rows:0, byPartner:{}};
   for(var i=0;i<prev.length;i++){
     var r = prev[i]; var pn = r.partner || '거래처 없음';
     if(!o.byPartner[pn]) o.byPartner[pn] = {conf:0, cancel:0, wait:0};
-    if(r.st === 'ok' && dayOf(r.ap) && dayOf(r.ap) <= 22){ o.conf++; o.byPartner[pn].conf++; }
-    else if(r.st === 'cancel' && dayOf(r.ddd) && dayOf(r.ddd) <= 22){ o.cancel++; o.byPartner[pn].cancel++; }
-    else if(r.st === 'wait' && dayOf(r.ddd) && dayOf(r.ddd) <= 22){ o.wait++; o.byPartner[pn].wait++; }
+    if(r.st === 'ok' && dayOf(r.ap) && dayOf(r.ap) <= cut){ o.conf++; o.byPartner[pn].conf++; }
+    else if(r.st === 'cancel' && dayOf(r.ddd) && dayOf(r.ddd) <= cut){ o.cancel++; o.byPartner[pn].cancel++; }
+    else if(r.st === 'wait' && dayOf(r.ddd) && dayOf(r.ddd) <= cut){ o.wait++; o.byPartner[pn].wait++; }
   }
   o.rows = o.conf + o.cancel + o.wait;
   return o;
@@ -965,7 +985,9 @@ function buildModel(s){
   var m = {};
   m.dec = sgStats(s.sg.rows);
   m.nov = sgStats(s.sg.prevRows);
-  m.novSame = novSameStats(s.sg.prevRows);
+  /* v25: 동기간 비교 컷오프 = 12월 일별 DB에 실제 유입이 있던 마지막 일자 (예: 12/24 → 12/1~24 vs 11/1~24) */
+  var dbCut = dbLastDay(s.db.dec || []);
+  m.novSame = novSameStats(s.sg.prevRows, dbCut);
   m.sgMonthly = JSON.parse(JSON.stringify(s.sg.monthly || {}));
   // 12월(현재) 승인기표 월별 집계도 라이브 rows 로 대체
   var byP = {}; for(var pn in m.dec.byPartner){ byP[pn] = {conf:m.dec.byPartner[pn].conf, cancel:m.dec.byPartner[pn].cancel, wait:m.dec.byPartner[pn].wait}; }
@@ -975,8 +997,9 @@ function buildModel(s){
   function dbTot(days){ var t=0, by={}; for(var i=0;i<days.length;i++){ t += days[i].total; for(var k in days[i].byMgr){ by[k] = (by[k]||0) + days[i].byMgr[k]; } } return {total:t, byMgr:by, days:days.length}; }
   m.db = {
     dec: dbTot(s.db.dec || []), nov: dbTot(s.db.nov || []),
-    dec22: dbTot((s.db.dec||[]).filter(function(d){ return +d.date.slice(-2) <= 22; })),
-    nov22: dbTot((s.db.nov||[]).filter(function(d){ return +d.date.slice(-2) <= 22; }))
+    cutDay: dbCut,
+    decSame: dbTot((s.db.dec||[]).filter(function(d){ return +d.date.slice(-2) <= dbCut; })),
+    novSame: dbTot((s.db.nov||[]).filter(function(d){ return +d.date.slice(-2) <= dbCut; }))
   };
   // 고객 (12월 승인기표)
   m.cust = (s.sg.rows || []).map(function(r){ return buildCust(r, s); });
@@ -1089,8 +1112,10 @@ function renderFoot(){
   var el = $('#foot'); if(!el) return;
   var hm = hhmmOf(LIVE.fetchedAt);
   var txt = LIVE.fetchedAt ? ('마지막 갱신 ' + (hm || LIVE.fetchedAt)) : ('스냅샷 기준 ' + ((SNAP && SNAP.meta && SNAP.meta.snapDate) || ''));
+  if(SYNCING) txt += ' · 동기화 중…';
   el.innerHTML = '<button type="button" class="ql" data-act="refresh" aria-label="새로고침" title="승인기표·2차 서류·송무 시트를 새로 읽습니다"><span class="ql-ic">↻</span>' + esc(txt) + '</button>';
 }
+function setSyncing(on){ SYNCING = !!on; var f = $('#foot'); if(f) renderFoot(); }
 var ICON_CAL = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
 var ICON_CHEV = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 function todayParts(){
@@ -1647,19 +1672,28 @@ function dashHome(){
   }
   return h;
 }
+function dbSameHead(){
+  var cut = M.db.cutDay || 0;
+  var p = M.db.novSame.total ? ((M.db.decSame.total - M.db.novSame.total) / M.db.novSame.total * 100) : null;
+  return '12/1~' + cut + ' ' + M.db.decSame.total + '건 vs 11/1~' + cut + ' ' + M.db.novSame.total + '건 (' + (p == null ? '–' : ((p>0?'+':'') + p.toFixed(1) + '%')) + ') · 11월 전체 ' + M.db.nov.total + '건';
+}
+function dbDayItems(){
+  var cut = M.db.cutDay || 0, items = [];
+  (SNAP.db.dec || []).filter(function(x){ return +x.date.slice(-2) <= cut; }).forEach(function(x){ items.push({label: String(+x.date.slice(-2)), v: x.total}); });
+  return items;
+}
 function dashDecDetail(){
-  var db22 = ((M.db.dec22.total - M.db.nov22.total) / M.db.nov22.total * 100);
-  var h = '<div class="sec-h">일별 DB 유입 <small>12/1~22 ' + M.db.dec22.total + '건 vs 11/1~22 ' + M.db.nov22.total + '건 (' + (db22>0?'+':'') + db22.toFixed(1) + '%) · 11월 전체 ' + M.db.nov.total + '건</small></div>';
-  var items = [];
-  (SNAP.db.dec || []).filter(function(x){ return +x.date.slice(-2) <= 22; }).forEach(function(x){ items.push({label: String(+x.date.slice(-2)), v: x.total}); });
-  h += '<div class="card pad">' + miniBars(items, {legend:'<span>가로축 = 12월 일자(1~22일) · 합계 ' + M.db.dec22.total + '건</span>'}) +
-       '<p class="note mt8">DB → 승인 확정 전환율: 12월 <b>' + pct(M.dec.conf, M.db.dec22.total) + '</b> (' + M.dec.conf + '/' + M.db.dec22.total + ') vs 11월 동기간 <b>' + pct(M.novSame.conf, M.db.nov22.total) + '</b> (' + M.novSame.conf + '/' + M.db.nov22.total + ')</p>' +
+  var cut = M.db.cutDay || 0;
+  var h = '<div class="sec-h">일별 DB 유입 <small>' + dbSameHead() + '</small></div>';
+  var items = dbDayItems();
+  h += '<div class="card pad">' + miniBars(items, {legend:'<span>가로축 = 12월 일자(1~' + cut + '일) · 합계 ' + M.db.decSame.total + '건</span>'}) +
+       '<p class="note mt8">DB → 승인 확정 전환율: 12월 <b>' + pct(M.dec.conf, M.db.decSame.total) + '</b> (' + M.dec.conf + '/' + M.db.decSame.total + ') vs 11월 동기간 <b>' + pct(M.novSame.conf, M.db.novSame.total) + '</b> (' + M.novSame.conf + '/' + M.db.novSame.total + ')</p>' +
        '<details class="more"><summary>사무장별 DB · 참고</summary><div class="more-body"><p class="note">※ 거래처별 DB 유입 수는 시트에 없습니다 — 일별DB는 사무장별 열만 기록(사무장별 DB: ' + mgrDbLine() + ').</p></div></details></div>';
   return h;
 }
 function dashDec(){
   var d = M.dec, e = M.esa['2026-12'];
-  var db22 = ((M.db.dec22.total - M.db.nov22.total) / M.db.nov22.total * 100);
+  var cut = M.db.cutDay || 0;
   var h = '';
   h += '<section><div class="kpi-grid">' +
     kpiCard('승인 확정', d.conf + '<span class="unit">건</span>',
@@ -1673,16 +1707,15 @@ function dashDec(){
   '</div></section>';
 
   // DB 유입
-  h += '<div class="sec-h">일별 DB 유입 <small>12/1~22 ' + M.db.dec22.total + '건 vs 11/1~22 ' + M.db.nov22.total + '건 (' + (db22>0?'+':'') + db22.toFixed(1) + '%) · 11월 전체 ' + M.db.nov.total + '건</small></div>';
-  var items = [];
-  (SNAP.db.dec || []).filter(function(x){ return +x.date.slice(-2) <= 22; }).forEach(function(x){ items.push({label: String(+x.date.slice(-2)), v: x.total}); });
-  h += '<div class="card pad">' + miniBars(items, {legend:'<span>가로축 = 12월 일자(1~22일) · 합계 ' + M.db.dec22.total + '건</span>'}) +
-       '<p class="note mt8">DB → 승인 확정 전환율: 12월 <b>' + pct(M.dec.conf, M.db.dec22.total) + '</b> (' + M.dec.conf + '/' + M.db.dec22.total + ') vs 11월 동기간 <b>' + pct(M.novSame.conf, M.db.nov22.total) + '</b> (' + M.novSame.conf + '/' + M.db.nov22.total + ')</p>' +
+  h += '<div class="sec-h">일별 DB 유입 <small>' + dbSameHead() + '</small></div>';
+  var items = dbDayItems();
+  h += '<div class="card pad">' + miniBars(items, {legend:'<span>가로축 = 12월 일자(1~' + cut + '일) · 합계 ' + M.db.decSame.total + '건</span>'}) +
+       '<p class="note mt8">DB → 승인 확정 전환율: 12월 <b>' + pct(M.dec.conf, M.db.decSame.total) + '</b> (' + M.dec.conf + '/' + M.db.decSame.total + ') vs 11월 동기간 <b>' + pct(M.novSame.conf, M.db.novSame.total) + '</b> (' + M.novSame.conf + '/' + M.db.novSame.total + ')</p>' +
        '<details class="more"><summary>사무장별 DB · 참고</summary><div class="more-body"><p class="note">※ 거래처별 DB 유입 수는 시트에 없습니다 — 일별DB는 사무장별 열만 기록(사무장별 DB: ' + mgrDbLine() + ').</p></div></details></div>';
   return h;
 }
 function mgrDbLine(){
-  var by = M.db.dec22.byMgr, s = [];
+  var by = M.db.decSame.byMgr, s = [];
   for(var i=0;i<MGRS.length;i++){ if(by[MGRS[i]] != null) s.push(MGRS[i] + ' ' + by[MGRS[i]]); }
   return s.join(' · ');
 }
@@ -2368,7 +2401,7 @@ function renderPartner(){
 
   h += '<details class="more"><summary>집계 기준 · 한계</summary><div class="more-body">' +
     '<p class="note">추정 수당 = 확정 건수 × ' + manShort(PARTNER_FEE) + ' 원 (거래처 수당 120~130만 원 중간값) · 추정 수익 = 확정 수임료 − 추정 수당.</p>' +
-    '<p class="note">※ <b>거래처별 DB 유입량·DB 계약률</b>은 시트에 거래처 구분이 없어 집계 불가(정직 표기) — 일별DB는 사무장별 열만 기록. 전체 DB→확정 전환율은 12월 ' + pct(M.dec.conf, M.db.dec22.total) + ' (경영 대시보드 참고).</p>' +
+    '<p class="note">※ <b>거래처별 DB 유입량·DB 계약률</b>은 시트에 거래처 구분이 없어 집계 불가(정직 표기) — 일별DB는 사무장별 열만 기록. 전체 DB→확정 전환율은 12월 ' + pct(M.dec.conf, M.db.decSame.total) + ' (12/1~' + M.db.cutDay + ' DB 기준 · 경영 대시보드 참고).</p>' +
   '</div></details>';
   return h;
 }
@@ -3143,9 +3176,37 @@ function getToken(){ try{ return localStorage.getItem(TOKEN_KEY) || AUTH_TOKEN |
 function keepPref(){ try{ return localStorage.getItem(KEEP_KEY) !== '0'; }catch(e){ return true; } }
 function saveToken(tk, keep){
   AUTH_TOKEN = tk;
-  try{ if(keep){ localStorage.setItem(TOKEN_KEY, tk); localStorage.setItem(KEEP_KEY, '1'); } else { localStorage.removeItem(TOKEN_KEY); localStorage.setItem(KEEP_KEY, '0'); } }catch(e){}
+  try{
+    if(keep){ localStorage.setItem(TOKEN_KEY, tk); localStorage.setItem(KEEP_KEY, '1'); }
+    else { localStorage.removeItem(TOKEN_KEY); localStorage.setItem(KEEP_KEY, '0'); bootCacheClear(); }
+  }catch(e){}
 }
-function clearToken(){ AUTH_TOKEN = ''; try{ localStorage.removeItem(TOKEN_KEY); }catch(e){} }
+function clearToken(){ AUTH_TOKEN = ''; try{ localStorage.removeItem(TOKEN_KEY); }catch(e){} bootCacheClear(); }
+/* v25: boot 응답 캐시 — 저장된 토큰(KEEP_KEY==='1')이 있을 때만 · PIN 미포함 */
+function bootCacheAllowed(){
+  try{ return localStorage.getItem(KEEP_KEY) === '1' && !!localStorage.getItem(TOKEN_KEY); }catch(e){ return false; }
+}
+function bootCacheClear(){ try{ localStorage.removeItem(BOOT_CACHE_KEY); }catch(e){} }
+function bootCacheRead(){
+  try{
+    if(!bootCacheAllowed()){ bootCacheClear(); return null; }
+    var raw = localStorage.getItem(BOOT_CACHE_KEY); if(!raw) return null;
+    var o = JSON.parse(raw);
+    if(!o || o.v !== BOOT_CACHE_VER || !o.savedAt || !o.boot || o.boot.ok !== true || o.boot.locked) return null;
+    if(Date.now() - (+o.savedAt) > BOOT_CACHE_TTL){ bootCacheClear(); return null; }
+    return o;
+  }catch(e){ return null; }
+}
+function bootCacheWrite(boot){
+  try{
+    if(!boot || boot.ok !== true || boot.locked) return;
+    if(!bootCacheAllowed()){ bootCacheClear(); return; }
+    localStorage.setItem(BOOT_CACHE_KEY, JSON.stringify({v:BOOT_CACHE_VER, savedAt:Date.now(), boot:boot}));
+  }catch(e){
+    /* QuotaExceededError 등 — 캐시 없이도 앱은 정상 동작하도록 조용히 무시 */
+    try{ localStorage.removeItem(BOOT_CACHE_KEY); }catch(e2){}
+  }
+}
 function lockPaint(){
   var dots = document.querySelectorAll('#lockDots i');
   for(var i=0;i<dots.length;i++) dots[i].classList.toggle('on', i < LOCK.digits.length);
@@ -3265,6 +3326,7 @@ function refreshData(){
     if(!boot || !boot.ok){ REFRESHING = false; refreshBtnState(btn, false); toast(boot && boot.error ? boot.error : '불러오기 실패'); return; }
     REFRESHING = false;
     applyBoot(boot);
+    bootCacheWrite(boot);
     renderAll();
     var hm = hhmmOf(LIVE.fetchedAt);
     toast('새로 읽었습니다' + (hm ? ' · ' + hm + ' 기준' : ''));
@@ -3273,7 +3335,36 @@ function refreshData(){
 function showDenied(msg){
   document.body.innerHTML = '<div class="denied"><h2>접근 권한이 없습니다</h2><p class="note">' + esc(msg || '') + '</p></div>';
 }
-function bootWithToken(tk){
+/* v25: 백그라운드 재렌더 시 스크롤·입력 중인 검색어를 이어서 유지 */
+function captureViewState(){
+  var st = {y: 0, inputs: [], act: null};
+  try{
+    st.y = window.pageYOffset || (document.documentElement && document.documentElement.scrollTop) || 0;
+    var ins = $$('#main input, #main textarea');
+    for(var i=0;i<ins.length;i++){ if(ins[i].id) st.inputs.push({id: ins[i].id, v: ins[i].value}); }
+    var ae = document.activeElement;
+    if(ae && ae.id && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')){
+      st.act = {id: ae.id, s: (ae.selectionStart != null ? ae.selectionStart : null), e: (ae.selectionEnd != null ? ae.selectionEnd : null)};
+    }
+  }catch(e){}
+  return st;
+}
+function restoreViewState(st){
+  if(!st) return;
+  try{
+    for(var i=0;i<st.inputs.length;i++){
+      var el = document.getElementById(st.inputs[i].id);
+      if(el && st.inputs[i].v && el.value !== st.inputs[i].v) el.value = st.inputs[i].v;
+    }
+    if(st.act){
+      var a = document.getElementById(st.act.id);
+      if(a){ a.focus(); if(st.act.s != null){ try{ a.setSelectionRange(st.act.s, st.act.e != null ? st.act.e : st.act.s); }catch(e1){} } }
+    }
+    window.scrollTo(0, st.y);
+  }catch(e){}
+}
+function bootWithToken(tk, opts){
+  opts = opts || {};
   AUTH_TOKEN = tk;
   if(window.__LOCAL__){
     document.body.classList.remove('locking');
@@ -3281,12 +3372,24 @@ function bootWithToken(tk){
     return;
   }
   gasCall('getBootstrap', [false, tk]).then(function(boot){
-    if(!boot){ showDenied('서버 응답이 없습니다.'); return; }
+    setSyncing(false);
+    if(!boot){
+      if(opts.bg && SNAP) return;   /* 캐시 화면 유지 */
+      showDenied('서버 응답이 없습니다.'); return;
+    }
     if(boot.locked){ clearToken(); showLock('시간이 지나 잠겼습니다. 비밀번호를 다시 입력해 주세요'); return; }
-    if(!boot.ok){ showDenied(boot.error || '접근 권한이 없습니다'); return; }
+    if(!boot.ok){ bootCacheClear(); showDenied(boot.error || '접근 권한이 없습니다'); return; }
+    bootCacheWrite(boot);
+    var same = false;
+    if(opts.bg){ try{ same = !!BOOT && JSON.stringify(boot) === JSON.stringify(BOOT); }catch(eS){} }
+    if(same) return;   /* 데이터 변화 없음 → 화면·스크롤·입력 그대로 유지 */
+    var vs = opts.bg ? captureViewState() : null;
     applyBoot(boot);
     renderAll();   /* v11: 초기 로딩에서 listTasks() 호출 제거 — 첫 화면만 바로 그림 */
+    if(vs) restoreViewState(vs);
   }).catch(function(e){
+    setSyncing(false);
+    if(opts.bg && SNAP){ toast('동기화 실패 — 저장된 화면을 유지합니다'); return; }
     $('#app').innerHTML = '<div class="denied"><h2>불러오지 못했습니다</h2><p class="note">' + esc(e && e.message ? e.message : String(e)) + '</p></div>';
   });
 }
@@ -3301,6 +3404,19 @@ function bootApp(){
   }
   var tk = getToken();
   if(!tk){ showLock(''); return; }
+  AUTH_TOKEN = tk;
+  var cached = bootCacheRead();
+  if(cached){
+    /* v25: 저장된 최근 화면을 먼저 즉시 그림 → 뒤에서 조용히 최신 데이터로 동기화 */
+    try{
+      document.body.classList.remove('locking');
+      applyBoot(cached.boot);
+      SYNCING = true;
+      renderAll();
+      bootWithToken(tk, {bg:true});
+      return;
+    }catch(eC){ SYNCING = false; }
+  }
   bootWithToken(tk);
 }
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootApp); else bootApp();
