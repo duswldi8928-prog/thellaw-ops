@@ -151,6 +151,10 @@ table.tbl td.down{color:var(--red-fg);font-weight:800}
 .chart .bnum{font-size:14.5px;font-weight:800;color:var(--sub);margin-bottom:3px;white-space:nowrap}
 .chart .xlab{font-size:14.5px;font-weight:700;color:var(--faint);margin-top:5px;white-space:nowrap}
 .chart .col.hi .xlab{color:var(--accent);font-weight:800}
+/* v25: 일별 DB 유입(1~24일 등 16개 초과)처럼 촘촘한 막대는 숫자 라벨을 작게 해 겹침 방지 */
+.chart.dense{gap:2px}
+.chart.dense .bnum,.chart.dense .xlab{font-size:10.5px}
+.chart.dense .xlab{margin-top:4px}
 
 /* chips */
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -1330,7 +1334,7 @@ function kpiCard(label, valHtml, sub, dot){
 }
 function miniBars(items, opts){ // items: [{label, v, hi}]
   var max = 1; for(var i=0;i<items.length;i++) max = Math.max(max, items[i].v);
-  var h = '<div class="chart" role="img" aria-label="월별 막대그래프">';
+  var h = '<div class="chart' + (items.length > 16 ? ' dense' : '') + '" role="img" aria-label="월별 막대그래프">';
   for(var j=0;j<items.length;j++){
     var it = items[j], hh = Math.max(2, Math.round(it.v / max * 100));
     h += '<' + (it.act ? 'button type="button" data-act="' + it.act + '" data-v="' + esc(it.vact) + '"' : 'div') + ' class="col' + (it.hi?' hi':'') + '">' +
