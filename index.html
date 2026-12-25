@@ -144,12 +144,14 @@ table.tbl td.up{color:var(--green-fg);font-weight:800}
 table.tbl td.down{color:var(--red-fg);font-weight:800}
 
 /* bars chart */
-.chart{display:flex;align-items:flex-end;gap:3px;height:158px;padding:10px 2px 0}
+.chart{display:flex;align-items:stretch;gap:3px;height:158px;padding:10px 2px 0}
 .chart .col{flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0;cursor:pointer;background:none;border:0;padding:0}
-.chart .barv{width:100%;max-width:34px;background:var(--bar);border-radius:6px 6px 0 0;min-height:3px;transition:background .15s}
+/* v27: 막대 높이 오류 수정 — 숫자·월 라벨과 분리된 전용 플롯 영역(.barwrap) 기준으로 height:% 를 계산해 0 기준 실제 비례 높이로 그린다 */
+.chart .barwrap{position:relative;flex:1 1 0;width:100%;min-height:0}
+.chart .barv{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:34px;background:var(--bar);border-radius:6px 6px 0 0;min-height:3px;transition:background .15s}
 .chart .col.hi .barv{background:var(--bar-hi)}
-.chart .bnum{font-size:14.5px;font-weight:800;color:var(--sub);margin-bottom:3px;white-space:nowrap}
-.chart .xlab{font-size:14.5px;font-weight:700;color:var(--faint);margin-top:5px;white-space:nowrap}
+.chart .bnum{flex:0 0 auto;font-size:14.5px;font-weight:800;color:var(--sub);margin-bottom:3px;white-space:nowrap;line-height:1.2}
+.chart .xlab{flex:0 0 auto;font-size:14.5px;font-weight:700;color:var(--faint);margin-top:5px;white-space:nowrap;line-height:1.2}
 .chart .col.hi .xlab{color:var(--accent);font-weight:800}
 /* v25: 일별 DB 유입(1~24일 등 16개 초과)처럼 촘촘한 막대는 숫자 라벨을 작게 해 겹침 방지 */
 .chart.dense{gap:2px}
@@ -569,6 +571,7 @@ body{background:var(--bg);color:var(--text)}
 .ck-r.bad{color:#B42318}
 .ck-r.ok{color:#191F28}
 .ck-arr{color:#C0C6CE;font-size:20px;font-weight:700;line-height:1;margin-left:3px}
+.ck-sub{font-size:12px;font-weight:700;color:#9AA3AF;margin-left:5px;letter-spacing:-.01em}
 
 /* 유력 가망 고객 (접힘 요약) */
 .cs{margin-top:18px;background:#fff;border:1px solid #E8EBEF;border-radius:16px;overflow:hidden}
@@ -685,7 +688,10 @@ body, button, input, select, textarea{ font-family:"Pretendard Variable", Preten
 .hero-cols{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 8px; padding-top:12px; }
 .hero-cols.c3{ grid-template-columns:repeat(3,minmax(0,1fr)); }
 .hero-cols > div{ min-width:0; }
+/* v27: 홈 히어로 3값 — 라벨이 두 줄로 접혀도 값(2.79억 · 7,329만 · 1.56억)이 같은 높이에 정렬되도록 라벨 높이를 2줄 기준으로 맞춘다 */
+#homeHero .hero-k{ min-height:2.6em; }
 .hero-k{ font-size:12.5px; font-weight:600; color:#9FB0C8; line-height:1.3; }
+.hero-tag{ display:inline-block; font-size:10.5px; font-weight:700; color:#C7D3E6; letter-spacing:0; white-space:nowrap; }
 .hero-v{ margin-top:3px; font-size:20px; font-weight:800; color:#fff; letter-spacing:-.02em; font-variant-numeric:tabular-nums; line-height:1.15; white-space:nowrap; }
 .hero-v .u{ font-size:.55em; font-weight:600; margin-left:2px; color:#C7D3E6; }
 .basis{ margin:6px 3px 0; font-size:12.5px; font-weight:600; color:#8B95A1; line-height:1.45; }
@@ -852,6 +858,7 @@ body, button, input, select, textarea{ font-family:"Pretendard Variable", Preten
 .brief-k{ flex:0 0 52px; font-size:12.5px; font-weight:800; color:#6B7684; padding-top:1px; }
 .brief-l b{ color:#191F28; font-weight:800; }
 .brief-l b.up{ color:#157A4A; } .brief-l b.down{ color:#B42318; }
+.brief-sub{ font-size:12px; font-weight:600; color:#8B95A1; }
 .dc-card{ margin-top:10px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:13px 14px 8px; }
 .dc-head{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:0 2px 8px; }
 .dc-head h3{ margin:0; font-size:17px; font-weight:800; letter-spacing:-.02em; color:#191F28; }
@@ -933,10 +940,10 @@ var LOCK = {digits:'', busy:false, msg:''};
    · PIN 은 절대 저장 안 함 · KEEP_KEY==='1' 이고 저장된 토큰이 있을 때만 저장 · 12시간 지나면 무시
    · 잠금/토큰 만료/유지 해제 시 즉시 삭제 */
 var BOOT_CACHE_KEY = 'thellaw_ops_v2_boot_cache';
-var BOOT_CACHE_VER = 'v26';
+var BOOT_CACHE_VER = 'v27';
 var BOOT_CACHE_TTL = 12 * 3600 * 1000;
 var SYNCING = false;
-/* v26: 2차 서류 현황판(더엘_2차서류_현황판) 연동 표시·경고 스위치 — 2026-12-25 연지님 "아직 안 쓰고 어쩌면 안 쓸 수도 있어 그냥 연동 꺼도 될 듯" → false
+/* v26: 2차 서류 현황판(더엘_2차서류_현황판) 연동 표시·경고 스위치 — 2026-12-25 사용자 "아직 안 쓰고 어쩌면 안 쓸 수도 있어 그냥 연동 꺼도 될 듯" → false
    · false 이면: 홈 '경영진 확인 필요'의 2차 서류 행 · 설정 '연동 상태'의 2차 서류 현황판 행 · 사건현황의 2차 서류 카드/제출 현황 표 ·
      고객 타임라인의 현황판 기록/문구 · 경영분석 이상 징후 중 2차 서류 항목을 모두 숨긴다.
    · 승인기표 '서류' 열 기준 누락·확인 필요 목록은 승인기표 데이터라 그대로 유지한다.
@@ -947,7 +954,8 @@ var MONTHS = ['2026-01','2026-02','2026-03','2026-04','2026-05','2026-06','2026-
 var TEAM_ORDER = ['1팀','2팀','3팀'];
 var MGRS = ['김경화','권미정','이남열','이정민','원명희','최지유'];
 var MGR_TEAM = {'김경화':'1팀','권미정':'1팀','이남열':'2팀','이정민':'2팀','원명희':'3팀','최지유':'3팀'};
-var TODAY = '2026-12-23';
+/* v27: 기준일(TODAY)은 스냅샷에 박힌 날짜가 아니라 서버 meta.today(서울 오늘) — 부트 전 기본값도 오늘(서울)로 계산 */
+var TODAY = (function(){ try{ return new Date(Date.now() + 9*3600*1000).toISOString().slice(0,10); }catch(e){ return '2026-12-25'; } })();
 var PARTNER_FEE = 1250000; // 거래처 수당 추정 건당 (120~130만)
 var P_STATE = {list:[], isDec:false, mo:''}; // 거래처 아코디언 카드 캐시
 var STL = {data:null, month:'2026-12', filter:'open', busy:'', loading:false, modal:null}; // v18: 7 거래처 정산 — 월별 · 일부 지급(중간정산) · 건수 기준
@@ -1002,12 +1010,29 @@ function dbLastDay(arr){
   return mx || last || 0;
 }
 function daysBetween(fromM, fromD, toIso){ // 12/15 → (toIso - date) 일수
-  if(!fromM) return null;
+  if(!fromM || !fromD) return null;
   var t = new Date(toIso + 'T00:00:00');
   var y = t.getFullYear();
   var f = new Date(y, fromM-1, fromD, 0, 0, 0);
   if(f > t) f = new Date(y-1, fromM-1, fromD);
   return Math.round((t - f) / 86400000);
+}
+/* v27: 약정서 미서명 경과일 — 발송일(M/D)부터 TODAY(meta.today)까지 달력일 D+N일. 발송일이 없으면 null */
+function unsignedDays(req){
+  if(!req) return null;
+  var p = String(req).split('/');
+  if(p.length < 2 || !p[0] || !p[1]) return null;
+  return daysBetween(+p[0], +p[1], TODAY);
+}
+function dPlusTxt(req){
+  var d = unsignedDays(req);
+  if(d == null) return '발송일 미기재';
+  return 'D+' + (d < 0 ? 0 : d) + '일';
+}
+function unsigStat(){
+  var list = (SNAP && SNAP.unsigned) || [], mx = null, noReq = 0;
+  for(var i=0;i<list.length;i++){ var d = unsignedDays(list[i].req); if(d == null) noReq++; else if(mx == null || d > mx) mx = d; }
+  return {count:list.length, maxDays:mx, noReq:noReq, maxTxt:(mx != null ? 'D+' + mx + '일' : (list.length ? '발송일 미기재' : ''))};
 }
 function monthLabel(k){ if(k==='ALL') return '전체 합계 (2026년)'; return '2026년 ' + (+k.slice(5)) + '월'; }
 function hhmmOf(s){ var m=/(\d{1,2}):(\d{2})/.exec(String(s||'')); if(!m) return ''; var h=+m[1]; return (h<10?'0':'')+h+':'+m[2]; }
@@ -1451,7 +1476,7 @@ function miniBars(items, opts){ // items: [{label, v, hi}]
     var it = items[j], hh = Math.max(2, Math.round(it.v / max * 100));
     h += '<' + (it.act ? 'button type="button" data-act="' + it.act + '" data-v="' + esc(it.vact) + '"' : 'div') + ' class="col' + (it.hi?' hi':'') + '">' +
           (it.showNum === false ? '' : '<span class="bnum">' + esc(it.v) + '</span>') +
-          '<div class="barv" style="height:' + hh + '%"></div>' +
+          '<div class="barwrap"><div class="barv" style="height:' + hh + '%"></div></div>' +
           '<span class="xlab">' + esc(it.label) + '</span>' +
          '</' + (it.act ? 'button' : 'div') + '>';
   }
@@ -1673,12 +1698,31 @@ function monthCmp(mo){
   if(mv.prevSg) return {kind:'full', cur:mv.sg.conf, prev:mv.prevSg.conf, d:mv.sg.conf-mv.prevSg.conf, pct:(mv.prevSg.conf ? (mv.sg.conf-mv.prevSg.conf)/mv.prevSg.conf*100 : null), prevMon:prevKey};
   return {kind:'none', prevMon:prevKey};
 }
+/* v27: 승인 확정(승인기표 상태 '확정')과 승인일 기준(1~오늘 컷오프) 카운트의 차이 1건 등 — 승인일 공란·다른 달·컷오프 이후 원인을 그대로 보여 준다 */
+function apCutDiff(mo, cut){
+  var rows = (SNAP.sg && SNAP.sg.rows) || [], ok = 0, inCut = 0, out = [];
+  for(var i=0;i<rows.length;i++){
+    var r = rows[i]; if(r.st !== 'ok') continue; ok++;
+    var a = r.ap || '';
+    if(a && a.slice(0,7) === mo && dayOf(a) <= cut){ inCut++; continue; }
+    var why = !a ? '승인일 공란' : (a.slice(0,7) !== mo ? '승인일 ' + ymd(a) + ' (' + (+a.slice(5,7)) + '월)' : '승인일 ' + ymd(a) + ' (' + cut + '일 이후)');
+    out.push({n:r.n, l4:r.l4, ap:a, why:why});
+  }
+  return {ok:ok, inCut:inCut, rows:out};
+}
+function apDiffTxt(df){
+  if(!df || !df.rows.length) return '';
+  return df.rows.length + '건 차이: ' + df.rows.map(function(r){ return r.n + '(' + r.l4 + ') ' + r.why; }).join(', ');
+}
 function cmpBasisText(mo, c){
   if(mo === 'ALL') return '2026년 1~12월 합계 · 전월 비교 없음';
   if(c.kind === 'same'){
     var pm = +c.prevMon.slice(5);
     var prevAll = (M.sgMonthly[c.prevMon] || {}).conf;
-    return '승인일 기준 ' + (+mo.slice(5)) + '/1~' + c.cut + '일 ' + fmtInt(c.cur) + '건 vs ' + pm + '/1~' + c.cut + '일 ' + fmtInt(c.prev) + '건 · ' + pm + '월 전체 ' + fmtInt(prevAll || 0) + '건';
+    var s = '승인일 기준 ' + (+mo.slice(5)) + '/1~' + c.cut + '일 ' + fmtInt(c.cur) + '건 vs ' + pm + '/1~' + c.cut + '일 ' + fmtInt(c.prev) + '건 · ' + pm + '월 전체 ' + fmtInt(prevAll || 0) + '건';
+    var df = apCutDiff(mo, c.cut);
+    if(df.rows.length) s += ' · 확정 ' + fmtInt(df.ok) + '건과 ' + apDiffTxt(df);
+    return s;
   }
   if(c.kind === 'full') return '전월(' + (+c.prevMon.slice(5)) + '월) 전체 ' + fmtInt(c.prev) + '건 대비 · 승인기표 확정 기준';
   if(!c.prevMon) return '전월(2025년 12월) 데이터가 없어 비교하지 않습니다';
@@ -1693,7 +1737,7 @@ function heroCard(o){
     h += '<div class="hero-hr"></div><div class="hero-cols c' + o.cols.length + '">';
     for(var i=0;i<o.cols.length;i++){
       var c = o.cols[i];
-      h += '<div><div class="hero-k">' + esc(c.k) + '</div><div class="hero-v">' + c.v + (c.u ? '<span class="u">' + esc(c.u) + '</span>' : '') + '</div></div>';
+      h += '<div><div class="hero-k">' + esc(c.k) + (c.tag ? ' <span class="hero-tag">(' + esc(c.tag) + ')</span>' : '') + '</div><div class="hero-v">' + c.v + (c.u ? '<span class="u">' + esc(c.u) + '</span>' : '') + '</div></div>';
     }
     h += '</div>';
   }
@@ -1724,13 +1768,13 @@ function dashBrief(){
   if(isDec && dc && dc.chargedTotal != null){
     l2 += ' · 입금 예정 <b>' + esc(compactAmt(num(dc.dec25 && dc.dec25.total))) + '원</b>(12/25) + <b>' + esc(compactAmt(num(dc.dec31 && dc.dec31.total))) + '원</b>(12/31)';
   }
-  var l3;
+  var l3, us = unsigStat(), usTxt = '약정서 미서명 <b>' + fmtInt(us.count) + '명</b>' + (us.count ? ' <span class="brief-sub">(최장 ' + esc(us.maxTxt) + ')</span>' : '');
   if(isDec){
     var sd = window.__stlDec || null, sm = sd && sd.summary ? sd.summary : null;
     var stlTxt = sm ? (num(sm.remainPartners) + '곳 · ' + fmtInt(num(sm.remainCases)) + '건') : '확인 중';
-    l3 = '거래처 미정산 <b>' + esc(stlTxt) + '</b> · 약정서 미서명 <b>' + fmtInt((SNAP.unsigned || []).length) + '명</b> · 승인 상태 공란 <b>' + fmtInt(M.dec.wait) + '명</b>';
+    l3 = '거래처 미정산 <b>' + esc(stlTxt) + '</b> · ' + usTxt + ' · 승인 상태 공란 <b>' + fmtInt(M.dec.wait) + '명</b>';
   } else {
-    l3 = '약정서 미서명 <b>' + fmtInt((SNAP.unsigned || []).length) + '명</b> · 승인 상태 공란 <b>' + fmtInt(sg.wait) + '명</b>';
+    l3 = usTxt + ' · 승인 상태 공란 <b>' + fmtInt(sg.wait) + '명</b>';
   }
   var l4 = '';
   if(litOn()){
@@ -1787,9 +1831,9 @@ function dashHome(){
   else if(!isAll) sub = '<span class="flat">전월 비교 없음</span>';
   var h = heroCard({ id:'homeHero', lab: lab, big: fmtInt(sg.conf) + '<span class="u">건</span>', sub: sub,
     cols: [
-      {k:'총 수임료', v: esc(compactAmt(sg.fee))},
-      {k:'실제 입금액', v: esc(compactAmt(es.paid))},
-      {k:'미수금', v: esc(compactAmt(es.bal))}
+      {k:'총 수임료', tag: fmtInt(sg.conf) + '건', v: esc(compactAmt(sg.fee))},
+      {k:'계약 고객 누적 입금', tag: fmtInt(es.n) + '건', v: esc(compactAmt(es.paid))},
+      {k:'미수금', tag: fmtInt(es.n) + '건', v: esc(compactAmt(es.bal))}
     ] });
   h += '<p class="basis" id="homeBasis">' + esc(cmpBasisText(mo, c)) + '</p>';
   h += '<p class="basis basis-src" id="homeSource">승인기표 기준 (' + fmtInt(sg.conf) + '건 · ' + esc(compactAmt(sg.fee)) + ')' +
@@ -1823,7 +1867,7 @@ function dashHome(){
       '<div class="ck-h">경영진 확인 필요</div>' +
       '<div class="ck-list">' +
         '<button type="button" class="ck-row" data-act="goto" data-tab="settle"><span class="ck-l">거래처 미정산</span><span class="ck-r' + stlCls + '">' + esc(stlTxt) + '<span class="ck-arr">›</span></span></button>' +
-        '<button type="button" class="ck-row" data-act="goto" data-tab="cust" data-cf="unsigned"><span class="ck-l">약정서 미서명</span><span class="ck-r' + (nUnsig > 0 ? ' warn' : ' ok') + '">' + fmtInt(nUnsig) + '명<span class="ck-arr">›</span></span></button>' +
+        '<button type="button" class="ck-row" data-act="goto" data-tab="cust" data-cf="unsigned"><span class="ck-l">약정서 미서명</span><span class="ck-r' + (nUnsig > 0 ? ' warn' : ' ok') + '">' + fmtInt(nUnsig) + '명' + (nUnsig ? '<small class="ck-sub">최장 ' + esc(unsigStat().maxTxt) + '</small>' : '') + '<span class="ck-arr">›</span></span></button>' +
         '<button type="button" class="ck-row" data-act="goto" data-tab="cust" data-cf="wait"><span class="ck-l">승인 상태 공란</span><span class="ck-r' + (nWait > 0 ? ' warn' : ' ok') + '">' + fmtInt(nWait) + '명<span class="ck-arr">›</span></span></button>' +
         (SHOW_SECOND_DOCS ? '<button type="button" class="ck-row" data-act="goto" data-tab="docs"><span class="ck-l">2차 서류 데이터</span>' + docsRight + '</button>' : '') +
       '</div>' +
@@ -1940,7 +1984,9 @@ function beTiers(){
   var taxMin = base + extra + vmin, taxMax = base + extra + vmax;
   var allMin = taxMin + reserve, allMax = taxMax + reserve;
   function up(n){ return Math.ceil(n / unit); }
-  return {base:base, baseCnt:be.count, unit:unit, reserve:reserve, extra:extra, extraLabel:(ex.label||'4대보험·광고·잡비'), vmin:vmin, vmax:vmax, vatLabel:(vat.label||'부가세 월할'),
+  /* v27: 기본 손익분기 = 최초 흑자 건수 = ⌈기본 고정비 ÷ 건당 수입⌉ = ⌈6,700만 ÷ 185만⌉ = 37건 (36이면 40만 원 적자) */
+  var baseCnt = up(base);
+  return {base:base, baseCnt:baseCnt, unit:unit, reserve:reserve, extra:extra, extraLabel:(ex.label||'4대보험·광고·잡비'), vmin:vmin, vmax:vmax, vatLabel:(vat.label||'부가세 월할'),
           taxMin:taxMin, taxMax:taxMax, taxCntMin:up(taxMin), taxCntMax:up(taxMax),
           allMin:allMin, allMax:allMax, allCntMin:up(allMin), allCntMax:up(allMax)};
 }
@@ -1948,23 +1994,23 @@ function beDetailHtml(){
   var f = SNAP.finance.fixedCost, be = SNAP.finance.breakeven, t = beTiers();
   var parts = f.items.map(function(x){ return esc(x.label) + ' ' + manShort(x.amt); }).join(' + ');
   return '<p class="note">' + esc(f.note) + '</p>' +
-    '<p class="note"><b>① 기본 고정비</b> ' + manShort(t.base) + ' 원 = ' + parts + ' → ÷ 건당 수입(수당 후) 약 ' + manShort(t.unit) + ' 원 = <b>' + t.baseCnt + '건</b></p>' +
+    '<p class="note"><b>① 기본 고정비</b> ' + manShort(t.base) + ' 원 = ' + parts + ' → ÷ 건당 수입(수당 후) 약 ' + manShort(t.unit) + ' 원 = ' + (t.base/t.unit).toFixed(1) + '건 → 올림 <b>' + t.baseCnt + '건</b> (' + t.baseCnt + '건↑ 흑자 · ' + (t.baseCnt-1) + '건이면 ' + fmtInt(Math.round((t.base - (t.baseCnt-1)*t.unit)/10000)) + '만 원 적자)</p>' +
     '<p class="note"><b>② 세금·기타경비 포함</b> + ' + esc(t.extraLabel) + ' 약 ' + manShort(t.extra) + ' 원 + ' + esc(t.vatLabel) + ' ' + manShort(t.vmin) + '~' + manShort(t.vmax) + ' 원 = 약 ' + manShort(t.taxMin) + '~' + manShort(t.taxMax) + ' 원 → <b>' + t.taxCntMin + '~' + t.taxCntMax + '건</b> (종소세·퇴직연금·환수 별도)</p>' +
     '<p class="note"><b>③ 예비비·잉여자금 포함</b> + ' + manShort(t.reserve) + ' 원 = 약 ' + manShort(t.allMin) + '~' + manShort(t.allMax) + ' 원 → <b>' + t.allCntMin + '~' + t.allCntMax + '건</b> (현장 마지노선 ' + be.fieldLine + '~65건과 일치)</p>' +
-    '<p class="note">' + esc(be.note) + '</p>';
+    '<p class="note">수학적 손익분기 월 ' + t.baseCnt + '건 (기본 고정비 ÷ 건당 수입, 올림) · 현장 마지노선 ' + be.fieldLine + '~65건 (현장 기준 80건 이하 주의)</p>';
 }
 function dashBreakeven(){
   var d = M.dec, f = SNAP.finance.fixedCost, be = SNAP.finance.breakeven, t = beTiers();
   var items = f.items.map(function(x){ return '<li style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid var(--line);font-size:15px;font-weight:700"><span>' + esc(x.label) + '</span><span>' + manShort(x.amt) + ' 원</span></li>'; }).join('');
   function sg(n){ return (n >= 0 ? '+' : '') + n; }
   var overLo = d.conf - t.taxCntMax, overHi = d.conf - t.taxCntMin;
-  return '<div class="sec-h">손익분기점 <small>기본 고정비 약 ' + manShort(f.total) + ' 원 · 기본 ' + be.count + '건</small></div>' +
+  return '<div class="sec-h">손익분기점 <small>기본 고정비 약 ' + manShort(f.total) + ' 원 · 기본 ' + t.baseCnt + '건</small></div>' +
    '<div class="card pad">' +
     '<div class="kpi-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">' +
-      kpiCard('기본 고정비', eokShort(f.total) + '<span class="unit">원</span>', '고정비 <b>' + f.items.length + '개 항목</b> · 기본 손익분기 <b>' + be.count + '건</b> (건당 ' + manShort(t.unit) + ')', 'dot-amber') +
+      kpiCard('기본 고정비', eokShort(f.total) + '<span class="unit">원</span>', '고정비 <b>' + f.items.length + '개 항목</b> · 기본 손익분기 <b>' + t.baseCnt + '건</b> (건당 ' + manShort(t.unit) + ')', 'dot-amber') +
       kpiCard('이번 달 확정 vs 손익분기', d.conf + '<span class="unit">건 / ' + t.taxCntMin + '~' + t.taxCntMax + '건</span>', '세금·경비 포함 기준 <b>' + sg(overLo) + '~' + sg(overHi) + '건</b> · 현장 마지노선 ' + be.fieldLine + '~65건', 'dot-green') +
     '</div>' +
-    '<p class="note mt8">세금·경비 포함 손익분기 <b>' + t.taxCntMin + '~' + t.taxCntMax + '건</b> · 잉여자금 2,500만 포함 <b>' + t.allCntMin + '~' + t.allCntMax + '건</b> (기본 고정비만 기준 ' + be.count + '건)</p>' +
+    '<p class="note mt8">세금·경비 포함 손익분기 <b>' + t.taxCntMin + '~' + t.taxCntMax + '건</b> · 잉여자금 2,500만 포함 <b>' + t.allCntMin + '~' + t.allCntMax + '건</b> (기본 고정비만 기준 ' + t.baseCnt + '건)</p>' +
     '<ul class="mt12">' + items + '</ul>' +
     '<details class="more"><summary>고정비 산정 기준 · 3단계 손익분기</summary><div class="more-body">' + beDetailHtml() +
       '<p class="note">9~11월 평균 101건 기준: 수당후 약 1억 8,280만 − 고정비 6,700만 − 4대보험·광고·잡비 약 850만 − 부가세 월할 750~900만 = <b>종소세·환수 전 약 9,830~9,980만 원</b></p>' +
@@ -2041,16 +2087,19 @@ function delayOf(c){
   if(c.st === 'cancel'){
     var extra = (c.r.extra || c.r.special || '');
     var n = daysBetween(parseInt((c.r.ddd||'').split('/')[0],10)||null, parseInt((c.r.ddd||'').split('/')[1],10)||null, TODAY);
-    return {reason:'취소 — ' + (extra || c.r.special || '사유 확인 필요'), dept:'회계팀', days:(n!=null && n>=0 ? n : null)};
+    var cn = (n!=null && n>=0 ? n : null);
+    return {reason:'취소 — ' + (extra || c.r.special || '사유 확인 필요'), dept:'회계팀', days:cn, daysTxt:(cn!=null ? cn + '일 경과' : '')};
   }
   if(c.unsig){
-    var parts = c.unsig.req.split('/');
-    return {reason:'약정서 미서명 (' + c.unsig.req + ' 발송)', dept:'서류팀 · 법무사 ' + c.unsig.lawyer, days: daysBetween(+parts[0], +parts[1], TODAY)};
+    /* v27: 발송일 기준 오늘(TODAY)까지 달력일 D+N일 — 발송일이 없으면 발송일 미기재 */
+    var u = c.unsig, ud = unsignedDays(u.req);
+    return {reason:'약정서 미서명 (' + (u.req ? u.req + ' 발송' : '발송일 미기재') + ')', dept:'서류팀 · 법무사 ' + u.lawyer, days:ud, unsig:true, daysTxt:(ud == null ? '' : 'D+' + ud + '일')};
   }
   if(c.st === 'wait'){
     var why = blankReason(c);
     var p2 = (c.r.ddd||'').split('/');
-    return {reason:'승인기표 공란 — ' + why, dept:'담당 사무장 ' + (c.mgr || '–'), days: (p2.length===2 ? daysBetween(+p2[0], +p2[1], TODAY) : null)};
+    var wn = (p2.length===2 ? daysBetween(+p2[0], +p2[1], TODAY) : null);
+    return {reason:'승인기표 공란 — ' + why, dept:'담당 사무장 ' + (c.mgr || '–'), days:wn, daysTxt:(wn!=null ? wn + '일 경과' : '')};
   }
   if(c.st === 'ok' && !c.e) return {reason:'이카운트 미등록 (승인기표에는 확정)', dept:'회계팀', days:null};
   if(c.st === 'ok' && c.e && !c.inEcount) return {reason:'이카운트 계약달 미반영', dept:'회계팀', days:null};
@@ -2099,7 +2148,7 @@ function renderCust(){
       '<div class="c-meta">' + esc([c.team, c.mgr, c.ty, c.r.partner].filter(Boolean).join(' · ')) + '</div>' +
       '<div class="c-money"><span>수임료 <b>' + won(c.fee) + '</b></span><span>입금 <b>' + won(c.paid) + '</b></span><span>잔액 <b>' + won(c.bal) + '</b></span></div>' +
       (c.lit ? litCustBlock(c.lit) : '') +
-      (dl ? '<div class="c-delay' + (c.unsig || c.st === 'cancel' ? ' red' : '') + '">' + esc(dl.reason) + ' · ' + esc(dl.dept) + (dl.days!=null ? ' · ' + dl.days + '일 경과' : '') + '</div>' : '') +
+      (dl ? '<div class="c-delay' + (c.unsig || c.st === 'cancel' ? ' red' : '') + '">' + esc(dl.reason) + ' · ' + esc(dl.dept) + (dl.daysTxt ? ' · ' + esc(dl.daysTxt) : '') + '</div>' : '') +
     '</button>';
   }
   h += '</div>';
@@ -2113,7 +2162,7 @@ function custTimeline(c){
   st.push(c.r.down ? {k:'계약금', state:'done', text: won(c.r.down) + (c.r.ddd ? ' · ' + c.r.ddd + ' 납부' : '')}
                    : {k:'계약금', state:'wait', text: (c.r.docs ? '서류 완료 · ' : '') + '계약금 기록 없음 (확인 필요)'});
   // 2 약정서
-  if(c.unsig) st.push({k:'약정서', state:'wait', text:'서명 대기 · ' + c.unsig.req + ' 발송 (' + (daysBetween(+c.unsig.req.split('/')[0], +c.unsig.req.split('/')[1], TODAY)) + '일 경과) · ' + c.unsig.memo});
+  if(c.unsig) st.push({k:'약정서', state:'wait', text:'서명 대기 · ' + (c.unsig.req ? c.unsig.req + ' 발송 (' + dPlusTxt(c.unsig.req) + ' · 달력일 기준)' : '발송일 미기재') + ' · ' + c.unsig.memo});
   else if(e && e.ag) st.push({k:'약정서', state: /완료/.test(e.ag) ? 'done' : 'wait', text:e.ag});
   else st.push({k:'약정서', state:'off', text:'확인 필요 (이카운트 미등록)'});
   // 3 채권사 목록
@@ -2169,7 +2218,7 @@ function openCustModal(c){
     '</div>';
   if(c.feeFix) h += '<div class="err-box">' + esc(c.fxNote || '수임료 보정 적용') + '</div>';
   if(c.lit) h += litCustDetail(c.lit);
-  if(dl) h += '<div class="card pad mt12" style="background:var(--amber-bg);border-color:transparent"><div class="b" style="color:var(--amber-fg);font-size:15.5px">지연 사유 · ' + esc(dl.reason) + '</div><div class="small2" style="color:var(--amber-fg);font-weight:700;margin-top:2px">담당 ' + esc(dl.dept) + (dl.days!=null ? ' · ' + dl.days + '일 경과' : '') + '</div></div>';
+  if(dl) h += '<div class="card pad mt12" style="background:var(--amber-bg);border-color:transparent"><div class="b" style="color:var(--amber-fg);font-size:15.5px">지연 사유 · ' + esc(dl.reason) + '</div><div class="small2" style="color:var(--amber-fg);font-weight:700;margin-top:2px">담당 ' + esc(dl.dept) + (dl.daysTxt ? ' · ' + esc(dl.daysTxt) : '') + '</div></div>';
   h += '<div class="sec-h" style="font-size:18px;margin-top:16px">8단계 타임라인</div><div class="tl">';
   for(var i=0;i<tls.length;i++){
     h += '<div class="tl-item"><div class="tl-dot ' + tls[i].state + '">' + icons[tls[i].state] + '</div><div><div class="tl-k"><span class="tl-step">' + (i+1) + '</span>' + esc(tls[i].k) + '</div><div class="tl-v">' + esc(tls[i].text) + '</div></div></div>';
@@ -3007,8 +3056,8 @@ function finUpcoming(){
 }
 function finFixed(){
   var f = SNAP.finance, fc = f.fixedCost, t = beTiers();
-  var h = '<div class="sec-h">월 고정비 · 손익분기점 <small>기본 약 ' + manShort(fc.total) + ' 원 · ' + f.breakeven.count + '건 / 세금·경비 포함 ' + t.taxCntMin + '~' + t.taxCntMax + '건 / 잉여자금 포함 ' + t.allCntMin + '~' + t.allCntMax + '건</small></div>';
-  h += '<div class="card pad"><p class="note">세금·경비 포함 손익분기 <b>' + t.taxCntMin + '~' + t.taxCntMax + '건</b> · 잉여자금 2,500만 포함 <b>' + t.allCntMin + '~' + t.allCntMax + '건</b> (기본 고정비만 기준 ' + f.breakeven.count + '건)</p>' +
+  var h = '<div class="sec-h">월 고정비 · 손익분기점 <small>기본 약 ' + manShort(fc.total) + ' 원 · ' + t.baseCnt + '건 / 세금·경비 포함 ' + t.taxCntMin + '~' + t.taxCntMax + '건 / 잉여자금 포함 ' + t.allCntMin + '~' + t.allCntMax + '건</small></div>';
+  h += '<div class="card pad"><p class="note">세금·경비 포함 손익분기 <b>' + t.taxCntMin + '~' + t.taxCntMax + '건</b> · 잉여자금 2,500만 포함 <b>' + t.allCntMin + '~' + t.allCntMax + '건</b> (기본 고정비만 기준 ' + t.baseCnt + '건)</p>' +
     '<ul>' + fc.items.map(function(x){ return '<li style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:15px;font-weight:700"><span>' + esc(x.label) + '</span><span>' + manShort(x.amt) + ' 원</span></li>'; }).join('') + '</ul>' +
     '<details class="more"><summary>고정비 산정 기준 · 3단계 손익분기</summary><div class="more-body">' + beDetailHtml() +
       '<p class="note">추가 월 비용: ' + esc(f.extraMonthly.label) + ' 약 ' + manShort(f.extraMonthly.amt) + ' 원 · ' + esc(f.vatMonthly.label) + ' 월 ' + manShort(f.vatMonthly.min) + '~' + manShort(f.vatMonthly.max) + ' 원</p>' +
@@ -3374,7 +3423,7 @@ function renderDocs(){
         '<div class="c-head"><span class="c-name">' + esc(r.n) + '</span><span class="c-l4">(' + esc(r.l4) + ')</span>' + stPill(r.st) + '<span class="pill st-wait">서류 기록 없음</span></div>' +
         '<div class="c-meta">' + esc([r.team, r.mgr, r.ty, r.partner].filter(Boolean).join(' · ')) + '</div>' +
         '<div class="c-money"><span>수임료 <b>' + won(r.fee) + '</b></span><span>계약금 <b>' + (r.down ? won(r.down) : '미납/미확인') + '</b></span><span>' + (r.ddd ? '계약금일 ' + esc(r.ddd) : '') + '</span></div>' +
-        (c && c.unsig ? '<div class="c-delay red">약정서 미서명 · ' + esc(c.unsig.req) + ' 발송</div>' : '') +
+        (c && c.unsig ? '<div class="c-delay red">약정서 미서명 · ' + esc(c.unsig.req ? c.unsig.req + ' 발송 · ' + dPlusTxt(c.unsig.req) : '발송일 미기재') + '</div>' : '') +
       '</button>';
     });
     h += '</div>';
@@ -3393,14 +3442,33 @@ function custByKey(n, l4){ for(var i=0;i<M.cust.length;i++){ if(M.cust[i].n===n 
 /* =====================================================================
    6. 경영분석
    ===================================================================== */
+/* v27: 해결 완료된 이상 징후 코드 — 2026-12-25 이카운트 수임료 수정 완료로 FEE_MISMATCH 제외 (원본 SNAP.anomalies·Code.gs 는 그대로) */
+var RESOLVED_ANOMALIES = ['FEE_MISMATCH'];
+/* v27: 약정서 미서명 경과일은 스냅샷 문구(12/23 기준)를 쓰지 않고 발송일·오늘(TODAY)로 달력일 D+N일을 다시 계산 */
+function unsignedAnomFresh(a){
+  var nm = String(a.code || '').slice(9);
+  var list = (SNAP && SNAP.unsigned) || [], u = null;
+  for(var i=0;i<list.length;i++){ if(list[i].n === nm){ u = list[i]; break; } }
+  if(!u) return a;
+  var d = unsignedDays(u.req);
+  var dayTxt = (d == null ? '발송일 미기재' : 'D+' + (d < 0 ? 0 : d) + '일');
+  var b = {}; for(var k in a) b[k] = a[k];
+  b.title = (a.who || nm) + ' 약정서 미서명 · ' + dayTxt;
+  b.detail = (u.memo || '') + ' · ' + (u.req ? '발송 ' + u.req + ' (' + dayTxt + ')' : '발송일 미기재');
+  return b;
+}
 /* v26: 이상 징후 요약 목록 — 2차 서류 현황판 연동을 끄면 그 관련 항목은 빼고 보여 준다 */
 function anomaliesForDisplay(){
-  var list = (SNAP && SNAP.anomalies) || [];
-  if(SHOW_SECOND_DOCS) return list;
-  return list.filter(function(a){
-    var t = String((a && a.code) || '') + ' ' + String((a && a.title) || '') + ' ' + String((a && a.detail) || '');
-    return !/2차\s*서류|현황판/.test(t);
-  });
+  var list = (SNAP && SNAP.anomalies) || [], out = [];
+  for(var i=0;i<list.length;i++){
+    var a = list[i]; if(!a) continue;
+    if(RESOLVED_ANOMALIES.indexOf(String(a.code || '')) >= 0) continue;
+    var t = String(a.code || '') + ' ' + String(a.title || '') + ' ' + String(a.detail || '');
+    if(!SHOW_SECOND_DOCS && /2차\s*서류|현황판/.test(t)) continue;
+    if(String(a.code || '').indexOf('UNSIGNED:') === 0) a = unsignedAnomFresh(a);
+    out.push(a);
+  }
+  return out;
 }
 /* ===== v26: 데이터 정합성 점검 — 승인기표 · 이카운트 · 송무 사건관리 실제 데이터만 대조 (없는 항목은 확인 불가) ===== */
 function dataCheckCard(){
@@ -3435,6 +3503,14 @@ function dataCheckCard(){
     row('정산완료 탭 (거래처 정산)', '기준 ' + esc((stl && stl.at) || '–') + ' · ' + fmtInt(num(sm.totalPartners)) + '곳 · ' + fmtInt(num(sm.totalCases)) + '건', stlPill) +
     '<div class="dc-sec">대조 결과</div>' +
     row('승인기표 확정 ↔ 이카운트 계약달', '기준이 달라(승인월 vs 계약달) 직접 일치 비교 아님 · 확정 중 이카운트 미등록 ' + fmtInt(noE) + '명 · 계약달 미반영 ' + fmtInt(notDec) + '명', fmtInt(M.dec.conf) + '명 <small>vs 계약달 ' + fmtInt(num(e12.n)) + '명</small>') +
+    (function(){
+      /* v27: 승인 확정 83건 vs 승인일 기준 82건 — 차이 원인(승인일 공란 고객)을 행에 그대로 표시 */
+      var cmo = String(TODAY || '').slice(0,7), cm = monthCmp(cmo), df = (cm.kind === 'same') ? apCutDiff(cmo, cm.cut) : null;
+      if(!df) return '';
+      return row('승인 확정 ↔ 승인일 기준 (' + (+cmo.slice(5)) + '/1~' + cm.cut + '일)',
+        '확정 ' + fmtInt(df.ok) + '건 · 승인일 ' + cm.cut + '일 이내 ' + fmtInt(df.inCut) + '건' + (df.rows.length ? ' · ' + esc(apDiffTxt(df)) : ' · 차이 없음'),
+        fmtInt(df.ok) + '명 <small>vs ' + fmtInt(df.inCut) + '명</small>');
+    })() +
     row('승인기표 확정 ↔ 송무팀 접수 현황', '확정 ' + fmtInt(okCust.length) + '명 중 성명+뒤4자리 매칭 ' + fmtInt(okCust.length - litMiss) + '명 · 승인 14일↑ 미등재 ' + fmtInt(litMiss14) + '명', '미등재 ' + fmtInt(litMiss) + '명') +
     row('승인기표 ‘서류’ 열', '서류 기록 없음 ' + (rk ? rk.docMiss.length : '–') + ' · 서류 메모 확인 ' + (rk ? rk.docDelay.length : '–') + ' (사건현황 목록과 동일)', rk ? (fmtInt(rk.docMiss.length + rk.docDelay.length) + '명') : '확인 불가') +
     row('거래처 정산 (정산완료 탭)', '지급완료 ' + fmtInt(num(sm.doneCases)) + '건 · 미정산 ' + fmtInt(num(sm.remainCases)) + '건 · 거래처 없는 건 ' + fmtInt(num(sm.noPartnerCases)) + '건 제외', fmtInt(num(sm.totalConf)) + '건 <small>확정 기준</small>') +
@@ -3485,7 +3561,7 @@ function simSectionHtml(){
       '</div>' +
       '<div id="simOutWrap">' + simCalcHtml() + '</div>' +
       '<div class="sim-acts"><button type="button" class="sim-reset" data-act="simReset">초기화</button></div>' +
-      '<p class="sim-note">기본값: 월 계약 건수 = 12월 승인 확정 ' + fmtInt(M.dec.conf) + '건 · 건당 공헌이익 ' + fmtInt(Math.round(t.unit / 10000)) + '만 원(수당 후) · 고정비 ' + fmtInt(Math.round(t.base / 10000)) + '만 원(기본 고정비). BEP = ⌈(고정비 − 절감액) ÷ 건당 공헌이익⌉ 올림. 기존 화면의 ‘기본 고정비만 36건’은 시트 기준값입니다.</p>' +
+      '<p class="sim-note">기본값: 월 계약 건수 = 12월 승인 확정 ' + fmtInt(M.dec.conf) + '건 · 건당 공헌이익 ' + fmtInt(Math.round(t.unit / 10000)) + '만 원(수당 후) · 고정비 ' + fmtInt(Math.round(t.base / 10000)) + '만 원(기본 고정비). BEP = ⌈(고정비 − 절감액) ÷ 건당 공헌이익⌉ 올림. 기본값(절감 0) 기준 ⌈' + fmtInt(Math.round(t.base / 10000)) + '만 ÷ ' + fmtInt(Math.round(t.unit / 10000)) + '만⌉ = ' + t.baseCnt + '건.</p>' +
     '</div>' +
   '</details>';
 }
@@ -3504,7 +3580,7 @@ function renderAnalysis(){
     kpiCard('현장 기준선', '80<span class="unit">건 이상</span>', '80건 이하로 내려가면 안 된다는 현장 기준 · 세금·경비 포함 손익분기 <b>' + bt.taxCntMin + '~' + bt.taxCntMax + '건</b>', 'dot-navy') +
     kpiCard('손익분기 대비', sg2(simple - bt.taxCntMax) + '~' + sg2(simple - bt.taxCntMin) + '<span class="unit">건</span>', '단순 페이스 ' + simple + '건 − 세금·경비 포함 손익분기 ' + bt.taxCntMin + '~' + bt.taxCntMax + '건 · 잉여자금 포함 ' + bt.allCntMin + '~' + bt.allCntMax + '건 기준 <b>' + sg2(simple - bt.allCntMax) + '~' + sg2(simple - bt.allCntMin) + '건</b>', 'dot-green') +
   '</div>';
-  h += '<p class="note mt8">※ 월말 예상은 12월 진행분 기준 (과거 월은 확정 실적) · 손익분기 = 세금·경비 포함 <b>' + bt.taxCntMin + '~' + bt.taxCntMax + '건</b> (잉여자금 2,500만 포함 ' + bt.allCntMin + '~' + bt.allCntMax + '건 · 기본 고정비만 ' + SNAP.finance.breakeven.count + '건)</p>';
+  h += '<p class="note mt8">※ 월말 예상은 12월 진행분 기준 (과거 월은 확정 실적) · 손익분기 = 세금·경비 포함 <b>' + bt.taxCntMin + '~' + bt.taxCntMax + '건</b> (잉여자금 2,500만 포함 ' + bt.allCntMin + '~' + bt.allCntMax + '건 · 기본 고정비만 ' + bt.baseCnt + '건)</p>';
 
   if(UI.cmp) h += renderCompare();
 
@@ -3528,6 +3604,7 @@ function renderAnalysis(){
     ordered.slice(3).forEach(function(x){ h += anItem(x); });
     h += '</div></details>';
   }
+  if(list.some(function(a){ return String(a.code || '').indexOf('UNSIGNED:') === 0; })) h += '<p class="note mt8" id="anomUnsignedNote">※ 약정서 미서명 D+N일 = 발송일부터 오늘(' + esc(TODAY) + ')까지 달력일 기준 자동 계산 · 발송일이 없으면 발송일 미기재</p>';
   h += '</div>';
 
   // 2026년 월별 실적 — 그래프 + 컴팩트 비교표 (월 / 확정 건수 / 수임료 / 전월 대비)
