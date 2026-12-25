@@ -18,8 +18,8 @@
     --emerald: #10B981;
     --emerald-soft: #34D399;
     --ink: #0F172A;
-    --muted: #64748B;
-    --faint: #94A3B8;
+    --muted: #475569;
+    --faint: #64748B;
     --line: rgba(15, 23, 42, .08);
     --ground: #F2F5F9;
     --card: #FFFFFF;
@@ -67,7 +67,7 @@
     color: var(--gold-deep); font-size: 10.5px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap;
   }
   h1.title { margin: 9px 0 0; font-size: 22px; font-weight: 900; letter-spacing: -.03em; color: var(--ink); line-height: 1.25; }
-  .top-sub { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); font-weight: 500; letter-spacing: -.01em; }
+  .top-sub { margin: 3px 0 0; font-size: 13.5px; color: var(--muted); font-weight: 600; letter-spacing: -.01em; }
 
   .content { padding: 13px 16px 0; display: flex; flex-direction: column; gap: 12px; }
 
@@ -99,14 +99,14 @@
   }
   .hero-status {
     margin: 9px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px;
-    font-size: 13px; font-weight: 600; color: #CBD5E1; letter-spacing: -.01em; position: relative; z-index: 1;
+    font-size: 14px; font-weight: 700; color: #E2E8F0; letter-spacing: -.01em; position: relative; z-index: 1;
   }
   .hero-status .num { font-size: 25px; font-weight: 900; color: var(--gold); letter-spacing: -.02em; line-height: 1.15; }
-  .hero-status .sep { color: #64748B; }
+  .hero-status .sep { color: #94A3B8; }
   .hero-status .st { font-size: 16.5px; font-weight: 800; color: #fff; letter-spacing: -.02em; }
-  .case-no { margin: 3px 0 0; font-size: 11.5px; color: var(--faint); letter-spacing: -.01em; position: relative; z-index: 1; }
+  .case-no { margin: 3px 0 0; font-size: 12.5px; color: #CBD5E1; letter-spacing: -.01em; position: relative; z-index: 1; }
 
-  .stepper { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); position: relative; z-index: 1; }
+  .stepper { list-style: none; margin: 14px -12px 0; padding: 0; display: grid; grid-template-columns: 1.08fr .9fr 1.08fr .9fr 1fr 1fr; position: relative; z-index: 1; }
   .stepper li { position: relative; display: flex; justify-content: center; }
   .stepper li:not(:last-child)::before {
     content: ""; position: absolute; top: 15px; left: calc(50% + 14px); width: calc(100% - 28px); height: 2px;
@@ -120,7 +120,7 @@
   .hero.readonly .step-dot { cursor: default; }
   .dot {
     width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    font-size: 12px; font-weight: 800; color: var(--faint);
+    font-size: 13px; font-weight: 800; color: #CBD5E1;
     background: rgba(255, 255, 255, .06); border: 1.5px solid rgba(255, 255, 255, .2);
     transition: all .3s; position: relative; z-index: 1;
   }
@@ -133,46 +133,46 @@
     0%, 100% { box-shadow: 0 0 0 4px rgba(245, 196, 81, .22); }
     50% { box-shadow: 0 0 0 7px rgba(245, 196, 81, .08); }
   }
-  .step-label { font-size: 10px; font-weight: 700; color: var(--faint); letter-spacing: -.04em; line-height: 1.2; text-align: center; word-break: keep-all; }
+  .step-label { font-size: 12.5px; font-weight: 800; color: #CBD5E1; letter-spacing: -.05em; line-height: 1.25; text-align: center; white-space: nowrap; }
   .step-dot.done .step-label { color: #A7F3D0; }
-  .step-dot.active .step-label { color: #fff; font-weight: 800; }
+  .step-dot.active .step-label { color: #fff; font-weight: 900; }
 
   .hero-note {
     margin: 11px 0 0; position: relative; z-index: 1;
     display: flex; align-items: flex-start; gap: 5px;
-    font-size: 10.5px; font-weight: 600; color: #94A3B8; letter-spacing: -.01em; line-height: 1.45;
+    font-size: 12.5px; font-weight: 600; color: #CBD5E1; letter-spacing: -.01em; line-height: 1.45;
   }
 
   .hero-badges { margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px; position: relative; z-index: 1; }
   .gumji-badge {
-    display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px;
-    border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 11px;
+    border-radius: 999px; font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap;
     border: 1px solid transparent;
   }
   .gumji-badge[data-status="done"] { background: rgba(16, 185, 129, .16); border-color: rgba(52, 211, 153, .4); color: #A7F3D0; }
   .gumji-badge[data-status="progress"] { background: rgba(245, 196, 81, .16); border-color: rgba(245, 196, 81, .42); color: #FDE68A; }
-  .gumji-badge[data-status="notice"] { background: rgba(148, 163, 184, .16); border-color: rgba(148, 163, 184, .4); color: #CBD5E1; }
-  .gumji-badge[data-status="none"] { background: rgba(148, 163, 184, .12); border-color: rgba(148, 163, 184, .28); color: #94A3B8; }
+  .gumji-badge[data-status="notice"] { background: rgba(148, 163, 184, .16); border-color: rgba(148, 163, 184, .4); color: #E2E8F0; }
+  .gumji-badge[data-status="none"] { background: rgba(148, 163, 184, .12); border-color: rgba(148, 163, 184, .28); color: #CBD5E1; }
   .gumji-badge em { font-style: normal; opacity: .85; font-weight: 700; }
 
   .hero-dates { margin: 10px 0 0; padding-top: 9px; border-top: 1px solid rgba(255, 255, 255, .1); position: relative; z-index: 1; display: flex; flex-direction: column; gap: 3px; }
-  .hero-date-line { margin: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 11px; color: #94A3B8; letter-spacing: -.01em; }
-  .hero-date-line b { font-size: 12px; font-weight: 800; color: #E2E8F0; letter-spacing: -.01em; }
+  .hero-date-line { margin: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 12.5px; color: #CBD5E1; letter-spacing: -.01em; }
+  .hero-date-line b { font-size: 13.5px; font-weight: 800; color: #F8FAFC; letter-spacing: -.01em; }
 
   /* ===== 체험용 단계 칩 ===== */
   .demo-card { background: #fff; border: 1px dashed #E2B949; border-radius: 16px; padding: 11px 12px 12px; }
   .demo-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-  .demo-title { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--gold-deep); letter-spacing: -.01em; }
-  .demo-hint { font-size: 10.5px; color: #B45309; font-weight: 600; white-space: nowrap; }
+  .demo-title { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--gold-deep); letter-spacing: -.01em; }
+  .demo-hint { font-size: 11.5px; color: #B45309; font-weight: 700; white-space: nowrap; }
   .chips { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
   .chip {
     height: 36px; border-radius: 11px; border: 1px solid #E2E8F0; background: #F8FAFC;
-    color: #475569; font-weight: 800; font-size: 13px; cursor: pointer; transition: all .18s;
+    color: #334155; font-weight: 800; font-size: 14px; cursor: pointer; transition: all .18s;
   }
   .chip:hover { border-color: #CBD5E1; }
   .chip.active { background: var(--navy); border-color: var(--navy); color: var(--gold); box-shadow: 0 4px 10px rgba(15, 23, 42, .2); }
 
-  /* ===== 2모드 카드: 고객님 확인이 필요합니다 / 지금은 기다려 주세요 / 담당자 안내 ===== */
+  /* ===== 2모드 카드: 고객 확인 필요(초간결 2블록) / 지금은 기다려 주세요 / 담당자 안내 ===== */
   .mode-card { border-radius: 18px; padding: 15px 14px 14px; border: 1px solid transparent; }
   .mode-card.pop { animation: bannerIn .38s ease; }
   @keyframes bannerIn { from { opacity: .35; transform: translateY(4px); } to { opacity: 1; transform: none; } }
@@ -185,65 +185,61 @@
   .mode-card[data-mode="action"] .mode-icon { background: #FED7AA; }
   .mode-card[data-mode="neutral"] .mode-icon { background: #DBEAFE; }
   .mode-body { flex: 1; min-width: 0; }
-  .mode-title { margin: 0; font-size: 17px; font-weight: 900; line-height: 1.35; letter-spacing: -.025em; }
+  .mode-title { margin: 0; font-size: 18px; font-weight: 900; line-height: 1.35; letter-spacing: -.025em; }
   .mode-card[data-mode="wait"] .mode-title { color: #065F46; }
   .mode-card[data-mode="action"] .mode-title { color: #9A3412; }
   .mode-card[data-mode="neutral"] .mode-title { color: #1E3A8A; }
-  .mode-text { margin: 4px 0 0; font-size: 13px; font-weight: 700; line-height: 1.5; letter-spacing: -.015em; }
+  .mode-text { margin: 4px 0 0; font-size: 14.5px; font-weight: 700; line-height: 1.5; letter-spacing: -.015em; }
   .mode-card[data-mode="wait"] .mode-text { color: #047857; }
-  .mode-card[data-mode="action"] .mode-text { color: #9A3412; }
+  .mode-card[data-mode="action"] .mode-text { color: #9A3412; font-weight: 600; }
   .mode-card[data-mode="neutral"] .mode-text { color: #1D4ED8; }
-  .mode-sub { margin: 8px 0 0; font-size: 12px; font-weight: 600; line-height: 1.5; letter-spacing: -.01em; }
+  .mode-sub { margin: 8px 0 0; font-size: 13.5px; font-weight: 600; line-height: 1.5; letter-spacing: -.01em; }
   .mode-card[data-mode="wait"] .mode-sub { color: #047857; }
   .mode-card[data-mode="action"] .mode-sub { color: #92400E; }
   .mode-card[data-mode="neutral"] .mode-sub { color: #1D4ED8; }
-  .todo-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-  .todo-list li {
-    display: flex; align-items: flex-start; gap: 7px; padding: 9px 10px; border-radius: 12px;
-    background: rgba(255, 255, 255, .78); border: 1px solid rgba(154, 52, 18, .12);
-    font-size: 12.5px; font-weight: 700; color: #7C2D12; line-height: 1.45; letter-spacing: -.01em;
-  }
-  .todo-list li .todo-num {
-    flex: none; width: 18px; height: 18px; border-radius: 50%; background: #F97316; color: #fff;
-    font-size: 10.5px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px;
-  }
-  .mode-note { margin: 10px 0 0; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, .7); border: 1px dashed rgba(154, 52, 18, .3); font-size: 12px; font-weight: 800; color: #9A3412; line-height: 1.45; letter-spacing: -.01em; text-align: center; }
+  /* 고객 조치 카드의 초간결 2블록 (구분선 아래 안내) */
+  .act-blocks { margin-top: 12px; }
+  .act-sep { height: 1px; background: rgba(154, 52, 18, .2); }
+  .act-block { padding: 12px 1px 11px; }
+  .act-block:last-child { padding-bottom: 1px; }
+  .act-head { margin: 0; font-size: 15.5px; font-weight: 800; color: #7C2D12; letter-spacing: -.02em; line-height: 1.4; }
+  .act-desc { margin: 4px 0 0; font-size: 14.5px; font-weight: 600; color: #7C2D12; letter-spacing: -.015em; line-height: 1.5; }
 
   /* ===== 카드 공통 ===== */
   .card { background: var(--card); border-radius: 20px; padding: 15px 16px 14px; border: 1px solid rgba(15, 23, 42, .06); box-shadow: 0 4px 14px rgba(15, 23, 42, .05); }
-  .card-head { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 800; color: var(--ink); letter-spacing: -.015em; }
+  .card-head { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 14.5px; font-weight: 800; color: var(--ink); letter-spacing: -.015em; }
 
   /* ===== 보정 · 채권자집회 일정 ===== */
   .sched-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0 9px; border-top: 1px solid #EEF2F6; }
   .sched-row:first-of-type { margin-top: 8px; }
-  .sched-label { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; color: #334155; letter-spacing: -.01em; }
+  .sched-label { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 800; color: #334155; letter-spacing: -.01em; }
   .sched-label i { font-style: normal; width: 22px; height: 22px; border-radius: 7px; background: #F1F5F9; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
-  .sched-val { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--ink); text-align: right; letter-spacing: -.015em; line-height: 1.4; }
+  .sched-val { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--ink); text-align: right; letter-spacing: -.015em; line-height: 1.4; }
   .sched-val.pending { color: var(--faint); font-weight: 700; }
-  .sched-val small { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 1px; }
-  .sched-tag { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; margin-left: 5px; vertical-align: 1px; }
+  .sched-val small { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 1px; }
+  .sched-tag { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 999px; font-size: 11.5px; font-weight: 800; margin-left: 5px; vertical-align: 1px; }
   .sched-tag.active { background: #FFEDD5; color: #9A3412; }
   .sched-tag.done { background: #D1FAE5; color: #065F46; }
 
   /* ===== 이번 단계 핵심 카드 ===== */
-  .kicker { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px; border-radius: 999px; background: #FEF3C7; color: var(--gold-deep); font-size: 11.5px; font-weight: 800; letter-spacing: -.01em; }
-  .card-label { margin: 12px 0 0; font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: -.01em; }
-  .now-text { margin: 4px 0 0; font-size: 17px; font-weight: 800; line-height: 1.45; color: var(--ink); letter-spacing: -.025em; }
+  .kicker { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border-radius: 999px; background: #FEF3C7; color: var(--gold-deep); font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; }
+  .card-label { margin: 12px 0 0; font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: -.01em; }
+  .now-text { margin: 4px 0 0; font-size: 18px; font-weight: 800; line-height: 1.45; color: var(--ink); letter-spacing: -.025em; }
   .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
   .tile { background: #F8FAFC; border: 1px solid #EEF2F6; border-radius: 14px; padding: 10px 11px; min-width: 0; }
   .tile.wide { grid-column: 1 / -1; }
-  .tile-label { margin: 0; display: flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: -.01em; }
-  .tile-val { margin: 4px 0 0; font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.45; letter-spacing: -.015em; }
-  .dates-title { margin: 12px 0 0; font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: -.01em; }
+  .tile-label { margin: 0; display: flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 800; color: var(--muted); letter-spacing: -.01em; }
+  .tile-val { margin: 4px 0 0; font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.45; letter-spacing: -.015em; }
+  .dates-title { margin: 12px 0 0; font-size: 12.5px; font-weight: 800; color: var(--muted); letter-spacing: -.01em; }
   .date-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
-  .date-chip { display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 10px; border-radius: 999px; background: #F0FDF4; border: 1px solid #BBF7D0; color: #166534; font-size: 11.5px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
+  .date-chip { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 10px; border-radius: 999px; background: #F0FDF4; border: 1px solid #BBF7D0; color: #166534; font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
   .date-chip b { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: #10B981; color: #fff; font-size: 10px; font-weight: 900; }
   .date-chip em { font-style: normal; color: #047857; font-weight: 800; }
   .faq-list { margin-top: 10px; }
   .faq { border-top: 1px solid #EEF2F6; }
   .faq summary {
     list-style: none; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
-    padding: 11px 0; cursor: pointer; font-size: 13.5px; font-weight: 800; color: var(--ink);
+    padding: 11px 0; cursor: pointer; font-size: 15px; font-weight: 800; color: var(--ink);
     letter-spacing: -.02em; line-height: 1.45;
   }
   .faq summary::-webkit-details-marker { display: none; }
@@ -251,69 +247,37 @@
   .faq summary .qmark { color: #B7791F; margin-right: 4px; }
   .faq summary::after { content: "+"; flex: none; font-size: 16px; font-weight: 700; color: #B7791F; line-height: 1.2; }
   .faq[open] summary::after { content: "−"; }
-  .faq-a { margin: 0 0 11px; padding: 10px 12px; background: #F8FAFC; border-radius: 10px; font-size: 12.5px; color: #475569; line-height: 1.55; letter-spacing: -.01em; }
-
-  /* ===== 알림톡 미리보기 ===== */
-  .talk-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .talk-title { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--ink); letter-spacing: -.015em; display: flex; align-items: center; gap: 5px; }
-  .talk-badge { flex: none; font-size: 10.5px; font-weight: 800; color: #1D4ED8; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
-  .kakao-stage { margin-top: 10px; background: #B2C7D9; border-radius: 16px; padding: 11px 10px 12px; }
-  .kakao-profile { display: flex; align-items: center; gap: 6px; }
-  .kakao-avatar { width: 22px; height: 22px; border-radius: 7px; background: #FEE500; color: var(--navy); font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
-  .kakao-name { font-size: 11.5px; font-weight: 800; color: #fff; text-shadow: 0 1px 1px rgba(0, 0, 0, .12); letter-spacing: -.01em; }
-  .kakao-tag { font-size: 9px; font-weight: 800; color: #fff; background: rgba(15, 23, 42, .25); border-radius: 4px; padding: 1px 4px; }
-  .kakao-row { display: flex; align-items: flex-end; gap: 5px; margin-top: 5px; padding-left: 4px; }
-  .kakao-bubble {
-    max-width: 86%; background: #FEE500; color: #191919; border-radius: 3px 14px 14px 14px;
-    padding: 10px 12px; font-size: 13px; font-weight: 500; line-height: 1.55; letter-spacing: -.01em;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, .08);
-  }
-  .kakao-time { font-size: 9.5px; color: #fff; opacity: .92; white-space: nowrap; }
-  .talk-note { margin: 8px 2px 0; font-size: 11px; color: var(--faint); letter-spacing: -.01em; line-height: 1.45; }
-
-  /* ===== 담당자 응대 의견 (내부 1~10점) ===== */
-  .nps-head { display: flex; flex-direction: column; gap: 3px; }
-  .nps-kicker { display: inline-flex; align-self: flex-start; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; background: #FEF9C3; color: #854D0E; font-size: 10.5px; font-weight: 800; letter-spacing: -.01em; }
-  .nps-title { margin: 3px 0 0; font-size: 17px; font-weight: 900; color: var(--ink); letter-spacing: -.03em; line-height: 1.3; }
-  .nps-sub { margin: 0; font-size: 12.5px; color: var(--muted); font-weight: 500; letter-spacing: -.01em; }
-  .score-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 12px; }
-  .score-btn { height: 44px; border-radius: 12px; border: 1.5px solid #E2E8F0; background: #fff; color: #334155; font-size: 15px; font-weight: 800; cursor: pointer; transition: all .15s; }
-  .score-btn:hover { border-color: var(--gold); background: #FFFBEB; }
-  .score-btn.active { background: var(--navy); border-color: var(--navy); color: var(--gold); box-shadow: 0 6px 14px rgba(15, 23, 42, .22); transform: translateY(-1px); }
-  .score-scale { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; color: var(--faint); font-weight: 600; }
-  .nps-done { margin-top: 12px; border-radius: 14px; padding: 12px 13px; background: #ECFDF5; border: 1px solid #A7F3D0; animation: bannerIn .3s ease; }
-  .nps-done-tag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; background: rgba(255, 255, 255, .78); color: #047857; font-size: 10.5px; font-weight: 800; margin-bottom: 6px; }
-  .nps-done-text { margin: 0; font-size: 14px; font-weight: 800; color: #065F46; letter-spacing: -.02em; line-height: 1.45; }
+  .faq-a { margin: 0 0 11px; padding: 10px 12px; background: #F8FAFC; border-radius: 10px; font-size: 13.5px; color: #334155; line-height: 1.55; letter-spacing: -.01em; }
 
   /* ===== 로그인 / 로딩 / 오류 ===== */
   .login-card { background: var(--card); border-radius: 22px; padding: 20px 17px 17px; border: 1px solid rgba(15, 23, 42, .06); box-shadow: 0 8px 22px rgba(15, 23, 42, .07); }
   .login-icon { width: 52px; height: 52px; border-radius: 16px; background: linear-gradient(150deg, #0F172A 0%, #1E3A5F 100%); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 12px; box-shadow: inset 0 0 0 1px rgba(245,196,81,.35); }
   .login-title { margin: 0; font-size: 19px; font-weight: 900; letter-spacing: -.03em; line-height: 1.35; color: var(--ink); }
-  .login-sub { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); font-weight: 600; line-height: 1.55; letter-spacing: -.01em; }
+  .login-sub { margin: 6px 0 0; font-size: 13.5px; color: var(--muted); font-weight: 600; line-height: 1.55; letter-spacing: -.01em; }
   .field { margin-top: 14px; }
-  .field label { display: block; font-size: 12.5px; font-weight: 800; color: #334155; letter-spacing: -.01em; margin-bottom: 6px; }
+  .field label { display: block; font-size: 13.5px; font-weight: 800; color: #334155; letter-spacing: -.01em; margin-bottom: 6px; }
   .field input { width: 100%; height: 52px; border-radius: 14px; border: 1.5px solid #CBD5E1; background: #fff; padding: 0 14px; font-family: inherit; font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -.01em; outline: none; -webkit-appearance: none; }
   .field input:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(245,196,81,.18); }
-  .field input::placeholder { color: #94A3B8; font-weight: 500; }
+  .field input::placeholder { color: #64748B; font-weight: 500; }
   .lookup-btn { display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; margin-top: 16px; border-radius: 14px; border: 0; background: linear-gradient(135deg, #0F172A, #1E293B); color: #fff; font-family: inherit; font-size: 16px; font-weight: 800; letter-spacing: -.01em; cursor: pointer; box-shadow: 0 8px 16px rgba(15,23,42,.2); text-decoration: none; }
   .lookup-btn:active { transform: scale(.99); }
   .lookup-btn:disabled { opacity: .6; cursor: default; }
   .login-err { margin: 10px 0 0; font-size: 12.5px; font-weight: 700; color: #B91C1C; background: #FEF2F2; border: 1px solid #FECACA; border-radius: 10px; padding: 9px 11px; line-height: 1.5; }
-  .login-note { margin: 12px 0 0; font-size: 11.5px; color: var(--faint); line-height: 1.5; text-align: center; }
-  .demo-link { display: block; margin: 14px auto 0; text-align: center; font-size: 12.5px; font-weight: 800; color: #475569; text-decoration: underline; text-underline-offset: 3px; }
+  .login-note { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; text-align: center; }
+  .demo-link { display: block; margin: 14px auto 0; text-align: center; font-size: 13.5px; font-weight: 800; color: #475569; text-decoration: underline; text-underline-offset: 3px; }
   .loading-box { text-align: center; padding: 26px 8px 22px; }
   .loading-spinner { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #E2E8F0; border-top-color: var(--gold); margin: 4px auto 14px; animation: spinSpin .8s linear infinite; }
   @keyframes spinSpin { to { transform: rotate(360deg); } }
   .loading-text { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }
-  .loading-sub { margin: 4px 0 0; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .loading-sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); font-weight: 600; }
   .error-icon { width: 52px; height: 52px; border-radius: 16px; background: #F1F5F9; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 12px; }
-  .error-text { margin: 8px 0 0; font-size: 13px; color: #475569; font-weight: 600; line-height: 1.55; }
+  .error-text { margin: 8px 0 0; font-size: 14px; color: #475569; font-weight: 600; line-height: 1.55; }
   .back-link { margin: 4px 0 0; text-align: center; }
   .back-link a { display: inline-block; padding: 8px 10px; font-size: 12.5px; font-weight: 800; color: #475569; text-decoration: underline; text-underline-offset: 3px; }
 
   /* ===== 푸터 ===== */
-  .foot { padding: 16px 6px 4px; text-align: center; font-size: 11px; color: var(--faint); line-height: 1.6; letter-spacing: -.01em; }
-  .foot strong { color: #64748B; font-weight: 700; }
+  .foot { padding: 16px 6px 4px; text-align: center; font-size: 12px; color: var(--faint); line-height: 1.6; letter-spacing: -.01em; }
+  .foot strong { color: #475569; font-weight: 700; }
 
   /* ===== 하단 고정 빠른 버튼 ===== */
   .quick-bar {
@@ -428,8 +392,8 @@
         </div>
 
         <div class="hero-dates">
-          <p class="hero-date-line"><span>마지막 사건 변동일</span><b id="last-change">—</b></p>
-          <p class="hero-date-line"><span>데이터 갱신 시각</span><b id="fetched-at">—</b></p>
+          <p class="hero-date-line"><span>최근 사건 진행일</span><b id="last-change">—</b></p>
+          <p class="hero-date-line"><span>정보 업데이트 시간</span><b id="fetched-at">—</b></p>
         </div>
       </section>
 
@@ -449,7 +413,7 @@
         </div>
       </section>
 
-      <!-- 2모드 카드: 지금은 기다려 주세요 / 고객님 확인이 필요합니다 / 담당자가 확인 후 안내 -->
+      <!-- 2모드 카드: 지금은 기다려 주세요 / 고객 확인 필요(초간결 2블록) / 담당자가 확인 후 안내 -->
       <section class="mode-card" id="mode-card" data-mode="wait" aria-live="polite">
         <div class="mode-head">
           <span class="mode-icon" id="mode-icon" aria-hidden="true">⏳</span>
@@ -459,8 +423,7 @@
           </div>
         </div>
         <p class="mode-sub" id="mode-sub"></p>
-        <ul class="todo-list" id="todo-list" hidden></ul>
-        <p class="mode-note" id="mode-note" hidden>담당자 안내 후 전달</p>
+        <div class="act-blocks" id="mode-blocks" hidden></div>
       </section>
 
       <!-- 보정 · 채권자집회 진행 일정 -->
@@ -508,53 +471,6 @@
         <div class="faq-list" id="faq-list"></div>
       </section>
 
-      <!-- 이번 단계 알림톡 미리보기 -->
-      <section class="card" id="alimtalk" aria-label="이번 단계 알림톡 미리보기">
-        <div class="talk-head">
-          <p class="talk-title">💬 이번 단계 알림톡 미리보기</p>
-          <span class="talk-badge">자동 발송 예시</span>
-        </div>
-        <div class="kakao-stage">
-          <div class="kakao-profile">
-            <span class="kakao-avatar" aria-hidden="true">T</span>
-            <span class="kakao-name">더엘법무사사무소</span>
-            <span class="kakao-tag">알림톡</span>
-          </div>
-          <div class="kakao-row">
-            <div class="kakao-bubble" id="talk-text"></div>
-            <span class="kakao-time">오전 10:00</span>
-          </div>
-        </div>
-        <p class="talk-note">※ 단계가 바뀌면 고객님께 이런 알림톡이 발송돼요. 실제 문구는 사건에 따라 조금 달라질 수 있어요.</p>
-      </section>
-
-      <!-- 담당자 응대 의견 (내부 만족도 1~10점 · 외부 링크 없음) -->
-      <section class="card" id="nps-card" aria-label="담당자 응대 의견" hidden>
-        <div class="nps-head">
-          <span class="nps-kicker">담당자 응대 의견 · 1~10점</span>
-          <p class="nps-title">오늘 안내받은 응대는 어떠셨나요?</p>
-          <p class="nps-sub">솔직하게 눌러 주세요. 담당자가 더 잘 챙기기 위해 참고해요.</p>
-        </div>
-        <div class="score-grid" id="score-grid">
-          <button type="button" class="score-btn" data-score="1" aria-label="1점">1</button>
-          <button type="button" class="score-btn" data-score="2" aria-label="2점">2</button>
-          <button type="button" class="score-btn" data-score="3" aria-label="3점">3</button>
-          <button type="button" class="score-btn" data-score="4" aria-label="4점">4</button>
-          <button type="button" class="score-btn" data-score="5" aria-label="5점">5</button>
-          <button type="button" class="score-btn" data-score="6" aria-label="6점">6</button>
-          <button type="button" class="score-btn" data-score="7" aria-label="7점">7</button>
-          <button type="button" class="score-btn" data-score="8" aria-label="8점">8</button>
-          <button type="button" class="score-btn" data-score="9" aria-label="9점">9</button>
-          <button type="button" class="score-btn" data-score="10" aria-label="10점">10</button>
-        </div>
-        <div class="score-scale"><span>1 · 아쉬워요</span><span>10 · 만족해요</span></div>
-
-        <div class="nps-done" id="nps-done" hidden>
-          <span class="nps-done-tag" id="nps-done-tag">10점</span>
-          <p class="nps-done-text" id="nps-done-text">소중한 의견 감사합니다. 담당자가 참고하겠습니다.</p>
-        </div>
-      </section>
-
       <p class="back-link" id="back-link" hidden><a id="back-link-a" href="./">다른 분 조회하기 →</a></p>
 
       <p class="foot" id="foot-demo" hidden>
@@ -596,25 +512,25 @@
       faq: [
         ['계약금을 냈는데 다음은 뭐예요?', '담당자가 2차 서류 안내를 보내드려요. 안내대로 준비해 주시면 다음 단계로 넘어가요.'],
         ['서류가 너무 많은데 어디서부터 해야 하나요?', '제출 페이지에 순서대로 나와 있어요. 하나씩 사진만 찍어 올리면 돼요.']
-      ],
-      talk: '홍길동 님, 상담·계약이 완료되었어요. 다음 단계는 2차 서류 준비예요. 담당자가 안내드리는 내용을 확인해 주세요.'
+      ]
     },
     2: {
       name: '2차 서류 준비',
-      actionText: '2차 서류가 아직 접수되지 않았어요. 안내받은 서류를 사진으로 찍어 담당자에게 보내 주세요.',
-      todos: [
-        '담당자가 보낸 2차 서류 안내(문자·알림톡) 확인하기',
-        '안내받은 서류를 사진으로 찍어 준비하기',
-        '담당자에게 안내받은 방법으로 제출하기'
-      ],
+      action: {
+        title: '2차 서류 제출이 필요합니다.',
+        body: '아직 2차 서류가 접수되지 않은 상태입니다.',
+        blocks: [
+          ['아직 제출하지 않으셨다면', '담당자가 안내드린 2차 서류를 준비해 주세요.'],
+          ['이미 제출하셨다면', '추가 안내가 있을 때까지 기다려 주세요.']
+        ]
+      },
       now: '2차 서류를 사무소에 내는 단계예요. 아직 안 내셨다면 담당자에게 안내받은 방법으로 제출해 주세요.',
       eta: '보통 1~2일',
       prepare: '신분증, 소득·재산 확인 서류 등 안내받은 서류',
       faq: [
         ['서류를 어떻게 보내나요?', '담당자가 안내드리는 방법으로 사진만 찍어 보내 주시면 돼요. 헷갈리시면 담당자에게 물어보세요.'],
         ['없는 서류가 있어도 괜찮나요?', '있는 것부터 먼저 내 주세요. 빠진 서류는 담당자가 하나씩 알려드려요.']
-      ],
-      talk: '홍길동 님, 아직 2차 서류가 접수되지 않았어요. 안내받은 서류를 사진으로 찍어 담당자에게 보내 주세요.'
+      ]
     },
     3: {
       name: '부채증명서 발급',
@@ -625,8 +541,7 @@
       faq: [
         ['부채증명서가 뭐예요?', '내가 갚아야 할 빚이 얼마인지 금융기관이 확인해 주는 서류예요. 법원에 내는 서류의 바탕이 돼요.'],
         ['제가 기관에 전화해야 하나요?', '아니요. 사무소에서 발급을 진행하고 있어요. 궁금한 점은 담당자에게 물어보세요.']
-      ],
-      talk: '홍길동 님, 지금은 부채증명서를 모으고 있어요. 기관에서 서류가 오는 대로 담당자가 하나씩 확인하고 있어요.'
+      ]
     },
     4: {
       name: '법원 사건 접수',
@@ -637,8 +552,7 @@
       faq: [
         ['접수됐는데 왜 아무 연락이 없나요?', '법원 심사는 보통 2~4주 걸려요. 기다리는 동안에도 담당자가 진행 상황을 확인하고 있어요.'],
         ['접수만으로 독촉이 멈추나요?', '접수 뒤 금지명령이 나오면 추심·독촉이 멈출 수 있어요. 금지명령 상태는 위의 금지명령 배지에서 확인할 수 있어요.']
-      ],
-      talk: '홍길동 님, 개인회생 신청서가 법원에 접수되었어요. 법원 심사는 보통 2~4주 걸려요. 궁금한 점은 담당자에게 문의해 주세요.'
+      ]
     },
     5: {
       name: '개시결정',
@@ -649,8 +563,7 @@
       faq: [
         ['개시결정이 뭐예요?', '법원이 ‘개인회생 절차를 진행하겠다’고 공식으로 결정한 거예요.'],
         ['이제 제가 뭘 해야 하나요?', '변제 계획에 따라 매달 변제금을 내면 돼요. 세부 일정은 담당자가 안내드려요.']
-      ],
-      talk: '홍길동 님, 개시결정이 나왔어요. 이제 변제 계획에 따라 진행됩니다. 다음은 인가결정이에요.'
+      ]
     },
     6: {
       name: '인가결정 · 새 출발',
@@ -661,8 +574,7 @@
       faq: [
         ['인가결정이 뭐예요?', '법원이 ‘이 변제 계획대로 진행하라’고 최종으로 결정한 거예요.'],
         ['변제를 다 내면 어떻게 되나요?', '변제를 마치면 면책 신청을 해서 남은 빚을 정리해요. 자세한 절차는 담당자가 안내드려요.']
-      ],
-      talk: '홍길동 님, 인가결정이 나왔어요! 정말 축하드려요. 앞으로의 변제 일정과 면책 절차는 담당자가 안내드릴게요.'
+      ]
     }
   };
 
@@ -676,27 +588,27 @@
     faq: [
       ['다음은 어떻게 되나요?', '담당자가 확인을 마치면 2차 서류 안내를 보내드려요.'],
       ['서류를 미리 준비해도 되나요?', '신분증과 소득·재산 서류를 미리 챙겨 두시면 좋아요.']
-    ],
-    talk: '홍길동 님, 상담·계약이 접수되었어요. 담당자가 확인 후 다음 단계를 안내드릴게요.'
+    ]
   };
 
   /* 법원 보정 진행 중 */
   var VARIANT_CORRECTION = {
     name: '법원 보정 진행 중',
-    actionText: '법원 보정 절차가 진행 중이에요. 담당자가 안내한 보정 서류가 있다면 담당자에게 알려 주세요.',
-    todos: [
-      '담당자가 보낸 보정 안내(문자·알림톡) 확인하기',
-      '안내받은 보정 서류를 사진으로 찍어 준비하기',
-      '담당자에게 안내받은 방법으로 제출하기'
-    ],
+    action: {
+      title: '추가 서류 확인이 필요합니다.',
+      body: '법원에서 추가 서류를 요청한 상태입니다.',
+      blocks: [
+        ['아직 제출하지 않으셨다면', '담당자가 안내드린 서류를 준비해 주세요.'],
+        ['이미 제출하셨다면', '추가 안내가 있을 때까지 기다려 주세요.']
+      ]
+    },
     now: '법원에서 서류를 보충해 달라고 알려왔어요(보정). 담당자가 안내한 보정 서류가 있다면 담당자에게 알려 주세요.',
     eta: '보통 2~4주 (법원 보정 기간)',
     prepare: '담당자가 안내한 보정 서류 (이미 제출하셨다면 따로 준비하실 것은 없어요)',
     faq: [
       ['보정이 뭐예요?', '법원이 신청서를 살펴보고 “이 부분은 서류가 더 필요해요”라고 알려주는 절차예요. 안내된 서류를 내면 심사가 이어져요.'],
       ['이미 제출했는데 또 해야 하나요?', '이미 제출하셨다면 따로 하실 필요가 없어요. 담당자가 제출 여부를 확인하고 있어요.']
-    ],
-    talk: '홍길동 님, 법원 보정 절차가 진행 중이에요. 담당자가 안내한 보정 서류가 있다면 담당자에게 알려 주세요.'
+    ]
   };
 
   /* 금지명령 기각 → 중립 안내 (거짓 '정상 진행' 금지) */
@@ -708,8 +620,7 @@
     faq: [
       ['결과가 언제 나오나요?', '담당자가 결정문을 확인한 뒤 문자나 전화로 안내드려요.'],
       ['제가 뭘 해야 하나요?', '따로 준비하실 것은 없어요. 연락을 받아 주시면 돼요.']
-    ],
-    talk: null
+    ]
   };
 
   /* 기각 · 취하 · 폐지 → 중립 안내 (거짓 '정상 진행' 금지) */
@@ -721,8 +632,7 @@
     faq: [
       ['지금 어떻게 되고 있나요?', '담당자가 사건 내용을 확인한 뒤 별도로 안내드려요.'],
       ['전화하면 바로 알 수 있나요?', '사무소 02-6953-7972로 연락 주시면 담당자가 확인해 드려요.']
-    ],
-    talk: null
+    ]
   };
 
   var APP = { mode: '', token: '', data: null, demoBase: null, demoStep: 4 };
@@ -756,21 +666,21 @@
     var tb = Date.UTC(+b.slice(0, 4), +b.slice(5, 7) - 1, +b.slice(8, 10));
     return Math.round((tb - ta) / 86400000);
   }
-  function fmtDateShort(iso) {
-    iso = String(iso || '');
-    if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) return (+iso.slice(5, 7)) + '.' + (+iso.slice(8, 10));
-    if (/^\d{4}-\d{2}$/.test(iso)) return iso.slice(0, 4) + '.' + iso.slice(5, 7);
-    return iso;
-  }
-  function fmtDateFull(iso) {
-    iso = String(iso || '');
-    return /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso : '—';
-  }
-  function fmtDateTime(s) {
-    s = String(s || '');
-    if (/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/.test(s)) return s.slice(0, 10) + ' ' + s.slice(11, 16);
-    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  /* 날짜는 60~70대도 읽기 쉬운 한글 형식으로 통일: 2026년 7월 24일 */
+  function koDate(v) {
+    var s = String(v || '').trim();
+    var m = s.match(/^(\d{4})[.\/-](\d{1,2})[.\/-](\d{1,2})/);
+    if (m) return m[1] + '년 ' + Number(m[2]) + '월 ' + Number(m[3]) + '일';
     return s || '—';
+  }
+  function koDateTime(v) {
+    var s = String(v || '').trim();
+    var m = s.match(/^(\d{4})[.\/-](\d{1,2})[.\/-](\d{1,2})[ T](\d{1,2}):(\d{2})/);
+    if (m) {
+      var hh = Number(m[4]);
+      return m[1] + '년 ' + Number(m[2]) + '월 ' + Number(m[3]) + '일 ' + (hh < 10 ? '0' + hh : hh) + ':' + m[5];
+    }
+    return koDate(s);
   }
 
   function apiGet(params, cb) {
@@ -862,7 +772,7 @@
       court: '서울', caseNo: '서울 2026개회000000', lawyer: '김더엘', manager: '박더엘',
       dates: { '1': off(-40), '2': off(-35), '4': off(-25), '5': off(-10), '6': off(0) },
       gumjiDate: off(-18), meetingDateNext: off(15), meetingDatePast: off(-3),
-      fetchedAt: today + ' 09:00', today: today, npsKey: 'demo'
+      fetchedAt: today + ' 09:00', today: today
     };
   }
 
@@ -923,7 +833,7 @@
       schedule: { correction: { status: 'none', date: '' }, meeting: { date: meeting } },
       dates: dates, stepDates: stepDates,
       waitingDays: wd, lastChangeDate: last,
-      fetchedAt: base.fetchedAt || '', today: today, npsKey: 'demo'
+      fetchedAt: base.fetchedAt || '', today: today
     };
   }
 
@@ -947,77 +857,51 @@
     return 'wait';
   }
 
-  function resetNps() {
-    var btns = document.querySelectorAll('.score-btn');
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].classList.remove('active');
-      btns[i].setAttribute('aria-pressed', 'false');
-    }
-    $('nps-done').hidden = true;
-  }
-
-  function setScore(score) {
-    var btns = document.querySelectorAll('.score-btn');
-    for (var i = 0; i < btns.length; i++) {
-      var on = Number(btns[i].getAttribute('data-score')) === score;
-      btns[i].classList.toggle('active', on);
-      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-    }
-    $('nps-done-tag').textContent = score + '점';
-    $('nps-done-text').textContent = '소중한 의견 감사합니다. 담당자가 참고하겠습니다.';
-    $('nps-done').hidden = false;
-    if ($('nps-done').scrollIntoView) $('nps-done').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    if (APP.mode === 'demo') return;
-    var ident = (APP.mode === 'token') ? APP.token : ((APP.data && APP.data.npsKey) || '');
-    if (!ident) return;
-    apiGet({ action: 'nps', token_or_key: ident, score: score, step: (APP.data && APP.data.step) || 0 }, function (r) {
-      if (!r || !r.ok) showToast('의견을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.');
-    });
-  }
-
   function renderModeCard(d, c) {
     var mode = modeFor(d);
     var card = $('mode-card');
     card.setAttribute('data-mode', mode);
+    var blocksBox = $('mode-blocks');
+    blocksBox.innerHTML = '';
 
     if (mode === 'action') {
+      var act = c.action || { title: '', body: '', blocks: [] };
       $('mode-icon').textContent = '📝';
-      $('mode-title').textContent = '고객님 확인이 필요합니다';
-      $('mode-text').textContent = c.actionText || '';
-      var todos = c.todos || [];
-      var list = $('todo-list');
-      list.innerHTML = '';
-      for (var i = 0; i < todos.length; i++) {
-        var li = document.createElement('li');
-        var num = document.createElement('span');
-        num.className = 'todo-num';
-        num.textContent = String(i + 1);
-        li.appendChild(num);
-        li.appendChild(document.createTextNode(todos[i]));
-        list.appendChild(li);
+      $('mode-title').textContent = act.title || '';
+      $('mode-text').textContent = act.body || '';
+      var blocks = act.blocks || [];
+      for (var i = 0; i < blocks.length; i++) {
+        var sep = document.createElement('div');
+        sep.className = 'act-sep';
+        blocksBox.appendChild(sep);
+        var blk = document.createElement('div');
+        blk.className = 'act-block';
+        var h = document.createElement('p');
+        h.className = 'act-head';
+        h.textContent = blocks[i][0];
+        var p = document.createElement('p');
+        p.className = 'act-desc';
+        p.textContent = blocks[i][1];
+        blk.appendChild(h);
+        blk.appendChild(p);
+        blocksBox.appendChild(blk);
       }
-      list.hidden = todos.length === 0;
-      $('mode-note').hidden = false;
-      $('mode-note').textContent = '담당자 안내 후 전달';
+      blocksBox.hidden = blocks.length === 0;
       $('mode-sub').textContent = '';
     } else if (mode === 'neutral') {
       $('mode-icon').textContent = '⚖️';
       $('mode-title').textContent = '담당자가 확인 후 별도 안내드립니다.';
       $('mode-text').textContent = '궁금한 점은 사무소(02-6953-7972)로 연락 주세요.';
       $('mode-sub').textContent = '';
-      $('todo-list').hidden = true;
-      $('todo-list').innerHTML = '';
-      $('mode-note').hidden = true;
+      blocksBox.hidden = true;
     } else {
       $('mode-icon').textContent = '✅';
       $('mode-title').textContent = '지금은 기다려 주세요';
       $('mode-text').textContent = '현재 고객님께서 추가로 제출하실 서류는 없습니다.';
       var sub = c.waitSub || '';
-      if (d.waitingDays > 0 && d.state !== 'complete') sub += (sub ? ' · ' : '') + '마지막 변동 후 ' + d.waitingDays + '일째';
+      if (d.waitingDays > 0 && d.state !== 'complete') sub += (sub ? ' · ' : '') + '최근 사건 진행 후 ' + d.waitingDays + '일째';
       $('mode-sub').textContent = sub;
-      $('todo-list').hidden = true;
-      $('todo-list').innerHTML = '';
-      $('mode-note').hidden = true;
+      blocksBox.hidden = true;
     }
     card.classList.remove('pop');
     void card.offsetWidth;
@@ -1042,7 +926,7 @@
       cEl.appendChild(tg1);
       if (corr.date) {
         var sm1 = document.createElement('small');
-        sm1.textContent = '최근 안내 ' + fmtDateFull(corr.date);
+        sm1.textContent = '최근 안내 ' + koDate(corr.date);
         cEl.appendChild(sm1);
       }
     } else if (corr.status === 'done') {
@@ -1056,7 +940,7 @@
       cEl.appendChild(tg2);
       if (corr.date) {
         var sm2 = document.createElement('small');
-        sm2.textContent = fmtDateFull(corr.date);
+        sm2.textContent = koDate(corr.date);
         cEl.appendChild(sm2);
       }
     } else {
@@ -1067,7 +951,7 @@
     var mEl = $('sched-meet');
     if (meet.date) {
       mEl.className = 'sched-val';
-      mEl.textContent = fmtDateFull(meet.date);
+      mEl.textContent = koDate(meet.date);
     } else {
       mEl.className = 'sched-val pending';
       mEl.textContent = '추후 확정 시 안내';
@@ -1129,11 +1013,11 @@
     var g = d.gumji || { status: 'none', label: '미해당', date: '' };
     $('gumji-badge').setAttribute('data-status', g.status || 'none');
     $('gumji-label').textContent = g.label || '미해당';
-    $('gumji-date').textContent = g.date ? ' (' + fmtDateShort(g.date) + ')' : '';
+    $('gumji-date').textContent = g.date ? ' (' + koDate(g.date) + ')' : '';
 
-    // 마지막 사건 변동일 · 데이터 갱신 시각 (정직 분리)
-    $('last-change').textContent = d.lastChangeDate ? fmtDateFull(d.lastChangeDate) : '아직 없음';
-    $('fetched-at').textContent = fmtDateTime(d.fetchedAt || d.today || todayIso());
+    // 최근 사건 진행일 · 정보 업데이트 시간 (정직 분리)
+    $('last-change').textContent = d.lastChangeDate ? koDate(d.lastChangeDate) : '아직 없음';
+    $('fetched-at').textContent = koDateTime(d.fetchedAt || d.today || todayIso());
 
     // 예시 모드 단계 칩
     if (isDemo) {
@@ -1174,7 +1058,7 @@
       span.appendChild(b);
       span.appendChild(document.createTextNode(' ' + (sd[k].label || STEP_LABEL[sd[k].step] || '') + ' '));
       var em = document.createElement('em');
-      em.textContent = fmtDateShort(sd[k].date);
+      em.textContent = koDate(sd[k].date);
       span.appendChild(em);
       drow.appendChild(span);
       anyDate = true;
@@ -1206,19 +1090,6 @@
       faqBox.appendChild(det);
     }
 
-    // 알림톡 미리보기
-    if (!c.talk) {
-      $('alimtalk').hidden = true;
-    } else {
-      $('alimtalk').hidden = false;
-      $('talk-text').textContent = String(c.talk).replace(/홍길동/g, d.name);
-    }
-
-    // 담당자 응대 의견 (5·6단계 정상 진행일 때만)
-    var npsOn = (state === 'normal' || state === 'complete') && (step === 5 || step === 6);
-    $('nps-card').hidden = !npsOn;
-    resetNps();
-
     // 푸터 · 돌아가기 링크
     $('foot-demo').hidden = !isDemo;
     $('foot-live').hidden = isDemo;
@@ -1235,13 +1106,6 @@
       if (APP.mode !== 'demo') return;
       var step = Number(this.getAttribute('data-step'));
       if (STEPS[step]) renderDemo(step);
-    });
-  }
-
-  var scoreBtns = document.querySelectorAll('.score-btn');
-  for (var sb = 0; sb < scoreBtns.length; sb++) {
-    scoreBtns[sb].addEventListener('click', function () {
-      setScore(Number(this.getAttribute('data-score')));
     });
   }
 
