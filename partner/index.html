@@ -93,8 +93,14 @@ button{font-family:inherit}
 .sum-num{display:flex; align-items:baseline; gap:2px; line-height:1}
 .sum-num b{font-size:30px; font-weight:800; letter-spacing:-.03em; color:var(--navy); font-variant-numeric:tabular-nums}
 .sum-num small{font-size:12px; font-weight:600; color:var(--faint)}
-.settled-line{display:flex; justify-content:center; margin-top:10px}
-.settled-chip{display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; color:var(--set-fg); background:var(--set-bg); border-radius:999px; padding:5px 11px; letter-spacing:-.01em}
+.summary-bar{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; padding:10px 13px; background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:0 4px 14px rgba(15,30,58,.05)}
+.bar-rate{display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 6px; min-width:0}
+.bar-lab{font-size:12px; font-weight:700; color:var(--sub); letter-spacing:-.02em}
+.bar-val{display:inline-flex; align-items:baseline; gap:1px; line-height:1}
+.bar-val b{font-size:20px; font-weight:800; letter-spacing:-.03em; color:var(--navy); font-variant-numeric:tabular-nums}
+.bar-val small{font-size:11.5px; font-weight:700; color:var(--faint)}
+.bar-sub{font-size:11px; font-weight:600; color:var(--faint); letter-spacing:-.01em; white-space:nowrap}
+.settled-chip{display:inline-flex; align-items:center; gap:5px; flex:0 0 auto; font-size:12px; font-weight:700; color:var(--set-fg); background:var(--set-bg); border-radius:999px; padding:5px 11px; letter-spacing:-.01em}
 .settled-chip svg{width:12px; height:12px}
 .settled-chip b{font-weight:800}
 
@@ -126,12 +132,40 @@ button{font-family:inherit}
 .list-title{margin:0; font-size:14.5px; font-weight:800; letter-spacing:-.02em; color:var(--navy)}
 .list-count{font-size:12.5px; font-weight:600; color:var(--faint); font-variant-numeric:tabular-nums}
 .list{list-style:none; margin:0; padding:0; background:var(--card); border:1px solid var(--line); border-radius:18px; overflow:hidden}
-.row{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 16px; border-bottom:1px solid var(--line2)}
+.row{display:block; padding:14px 16px; border-bottom:1px solid var(--line2)}
 .row:last-child{border-bottom:0}
+.row-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
 .row-main{min-width:0}
 .row-name{font-size:16.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.3}
+.row-l4{margin-left:6px; font-size:11.5px; font-weight:600; color:var(--faint); letter-spacing:0; font-variant-numeric:tabular-nums; white-space:nowrap}
 .row-date{margin-top:3px; font-size:12.5px; font-weight:500; color:var(--faint); letter-spacing:-.01em; font-variant-numeric:tabular-nums}
 .row-side{display:flex; flex-direction:column; align-items:flex-end; gap:5px; flex:0 0 auto}
+.row-meta{display:flex; flex-wrap:wrap; align-items:center; gap:5px 14px; margin-top:9px; padding-top:9px; border-top:1px dashed var(--line2)}
+.meta-itm{display:inline-flex; align-items:center; gap:5px; font-size:12px; letter-spacing:-.01em; white-space:nowrap}
+.meta-lab{font-weight:600; color:var(--faint)}
+.stage-txt{display:inline-flex; align-items:center; gap:5px; font-weight:800; color:var(--navy)}
+.stage-dot{width:6px; height:6px; border-radius:50%; background:var(--faint); display:inline-block}
+.stage-txt.st-0 .stage-dot{background:#8A97AB}
+.stage-txt.st-1 .stage-dot{background:var(--gold)}
+.stage-txt.st-2 .stage-dot{background:#2F5590}
+.stage-txt.st-3 .stage-dot{background:var(--navy)}
+.stage-txt.st-4 .stage-dot{background:#2E8B62}
+.stage-txt.st-x .stage-dot{background:#C07A2A}
+.stage-txt.st-z .stage-dot{background:#B5BECB}
+.stage-txt.st-4{color:#1F6B4A}
+.stage-txt.st-x{color:#8A5A1E}
+.stage-txt.st-z{color:var(--sub)}
+.pay-pct{font-weight:800; color:var(--navy); font-variant-numeric:tabular-nums}
+.pbadge{display:inline-flex; align-items:center; height:21px; padding:0 8px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:-.01em; white-space:nowrap}
+.pb-done{background:#E6F2EC; color:#1F6B4A}
+.pb-part{background:var(--wait-bg); color:var(--wait-fg)}
+.pb-check{background:#EEF1F7; color:#4F5F79}
+.pb-idle{background:#F1F4F8; color:#7A879A}
+.pay-none{font-weight:700; color:var(--faint)}
+.notice{display:flex; align-items:flex-start; gap:8px; margin:0 0 10px; padding:11px 13px; background:#F7F9FC; border:1px solid var(--line); border-radius:14px}
+.notice svg{flex:0 0 auto; width:15px; height:15px; margin-top:2px; color:#9A7B3C}
+.notice p{margin:0; font-size:12px; line-height:1.6; font-weight:500; color:var(--sub); letter-spacing:-.01em}
+.notice b{font-weight:700; color:var(--navy)}
 .pill{display:inline-flex; align-items:center; height:26px; padding:0 10px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:-.01em; white-space:nowrap}
 .pill-ok{background:var(--ok-bg); color:var(--ok-fg)}
 .pill-wait{background:var(--wait-bg); color:var(--wait-fg)}
@@ -248,7 +282,12 @@ button{font-family:inherit}
           <span class="sum-num"><b id="nCancel">0</b><small>건</small></span>
         </button>
       </section>
-      <div class="settled-line">
+      <div class="summary-bar" aria-label="수납률 · 정산 요약">
+        <div class="bar-rate">
+          <span class="bar-lab">평균 수납률</span>
+          <span class="bar-val"><b id="avgRate">—</b><small id="avgPct" hidden>%</small></span>
+          <span class="bar-sub" id="avgSub"></span>
+        </div>
         <span class="settled-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>정산 완료 <b id="nSettled">0</b>건</span>
       </div>
 
@@ -261,7 +300,7 @@ button{font-family:inherit}
 
       <div class="search">
         <svg class="search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
-        <input type="search" id="q" placeholder="이름 검색" aria-label="이름 검색" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <input type="search" id="q" placeholder="이름 · 뒤 4자리 검색" aria-label="이름 또는 휴대폰 뒤 4자리 검색" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
         <button type="button" class="q-clear" id="qClear" aria-label="검색어 지우기" hidden>✕</button>
       </div>
 
@@ -269,10 +308,14 @@ button{font-family:inherit}
         <h2 class="list-title">고객 목록</h2>
         <span class="list-count" id="listCount"></span>
       </div>
+      <div class="notice" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6h.01"/></svg>
+        <p>사건번호·법원·상세 진행 사유는 개인정보 보호를 위해 고객님 본인이 <b>더엘법무사사무소 카카오톡 링크</b>를 눌러 직접 확인하실 수 있습니다.</p>
+      </div>
       <ul class="list" id="list"></ul>
       <div class="empty" id="empty" hidden>
         <span class="empty-t">조건에 맞는 고객이 없습니다.</span>
-        <span class="empty-s">다른 이름으로 검색하거나 필터를 초기화해 보세요.</span>
+        <span class="empty-s">다른 이름 또는 뒤 4자리로 검색하거나 필터를 초기화해 보세요.</span>
         <div><button type="button" class="empty-b" id="btnReset">필터 초기화</button></div>
       </div>
 
@@ -283,7 +326,7 @@ button{font-family:inherit}
 
       <footer class="foot">
         <p class="foot-1">더엘법무사사무소 · 문의 사항은 담당자에게 연락 부탁드립니다.</p>
-        <p class="foot-2">※ 본 화면은 해당 거래처의 진행 건수 안내 전용입니다.</p>
+        <p class="foot-2">※ 본 화면은 해당 거래처의 진행 현황 안내 전용입니다.</p>
       </footer>
     </main>
   </div>
@@ -348,6 +391,40 @@ button{font-family:inherit}
     var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(String(s||''));
     return m ? (parseInt(m[2],10) + '월 ' + parseInt(m[3],10) + '일 ' + m[4] + ':' + m[5]) : String(s||'');
   }
+  function asOfShort(iso){
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+    return m ? (parseInt(m[2], 10) + '.' + m[3]) : '';
+  }
+  function stageCls(st){
+    if (st === '계약 완료') return 'st-0';
+    if (st === '접수 준비') return 'st-1';
+    if (st === '법원 접수') return 'st-2';
+    if (st === '법원 심사 중') return 'st-3';
+    if (st === '인가 완료') return 'st-4';
+    if (st === '진행 확인 필요') return 'st-x';
+    if (st === '진행 종료') return 'st-z';
+    return 'st-n';
+  }
+  function payCls(b){
+    if (b === '완납') return 'pb-done';
+    if (b === '분납 진행 중') return 'pb-part';
+    if (b === '확인 중') return 'pb-check';
+    return 'pb-idle';
+  }
+  function qMatch(r, q){
+    if (!q) return true;
+    var toks = String(q).replace(/\s+/g, ' ').trim().split(' ');
+    for (var i = 0; i < toks.length; i++) {
+      var t = toks[i]; if (!t) continue;
+      var hit = String(r.name || '').toLowerCase().indexOf(t) >= 0;
+      if (!hit) {
+        var dg = t.replace(/[^0-9]/g, '');
+        if (dg && String(r.l4 || '').indexOf(dg) >= 0) hit = true;
+      }
+      if (!hit) return false;
+    }
+    return true;
+  }
   function todayKo(){
     var d = new Date();
     return d.getFullYear() + '년 ' + (d.getMonth()+1) + '월 ' + d.getDate() + '일';
@@ -405,6 +482,16 @@ button{font-family:inherit}
     $('nWait').textContent = num(s.waiting);
     $('nCancel').textContent = num(s.canceled);
     $('nSettled').textContent = num(s.settled);
+    var avg = (s.avgRate == null) ? null : Number(s.avgRate);
+    var hasAvg = (avg != null && isFinite(avg));
+    $('avgRate').textContent = hasAvg ? String(Math.round(avg)) : '—';
+    $('avgPct').hidden = !hasAvg;
+    if (!hasAvg) $('avgSub').textContent = '수납 데이터 집계 중';
+    else {
+      var sub = '기표 ' + num(s.rateCount) + '건';
+      var ao = asOfShort(d.paymentAsOf);
+      $('avgSub').textContent = sub + (ao ? (' · ' + ao + ' 기준') : ' 기준');
+    }
     var c = { all: rows.length, ok:0, wait:0, cancel:0 };
     for (var i=0;i<rows.length;i++) c[stKey(rows[i].status)]++;
     $('cAll').textContent = c.all; $('cOk').textContent = c.ok; $('cWait').textContent = c.wait; $('cCancel').textContent = c.cancel;
@@ -441,17 +528,30 @@ button{font-family:inherit}
     for (var i=0;i<rows.length;i++){
       var r = rows[i], k = stKey(r.status);
       if (S.filter !== 'all' && k !== S.filter) continue;
-      if (q && String(r.name || '').toLowerCase().indexOf(q) < 0) continue;
+      if (!qMatch(r, q)) continue;
       out.push(r);
     }
     var h = '';
     for (var j=0;j<out.length;j++){
       var x = out[j], kk = stKey(x.status);
+      var badge = x.payBadge ? String(x.payBadge) : '';
+      var payPart = '';
+      if (badge === '—') payPart = '<span class="pay-none">—</span>';
+      else {
+        if (x.payPct != null && isFinite(Number(x.payPct))) payPart += '<b class="pay-pct">' + Math.round(Number(x.payPct)) + '%</b>';
+        if (badge) payPart += '<span class="pbadge ' + payCls(badge) + '">' + esc(badge) + '</span>';
+      }
       h += '<li class="row">'
-        + '<div class="row-main"><div class="row-name">' + esc(x.name) + '</div>'
+        + '<div class="row-top">'
+        + '<div class="row-main"><div class="row-name"><span class="nm">' + esc(x.name) + '</span>'
+        + (x.l4 ? '<span class="row-l4">뒤 4자리 ' + esc(x.l4) + '</span>' : '') + '</div>'
         + '<div class="row-date">' + esc(dateText(x)) + '</div></div>'
         + '<div class="row-side"><span class="pill pill-' + kk + '">' + esc(x.status) + '</span>'
         + (x.settled ? '<span class="set-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>정산 완료</span>' : '')
+        + '</div></div>'
+        + '<div class="row-meta">'
+        + '<span class="meta-itm"><span class="meta-lab">진행 단계</span><span class="stage-txt ' + stageCls(x.stage) + '"><i class="stage-dot" aria-hidden="true"></i>' + esc(x.stage || '—') + '</span></span>'
+        + '<span class="meta-itm"><span class="meta-lab">수납률</span>' + (payPart || '<span class="pay-none">—</span>') + '</span>'
         + '</div></li>';
     }
     $('list').innerHTML = h;
