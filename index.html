@@ -491,6 +491,21 @@ body.locking .app{max-width:none;padding:0}
 .stl-secondary[disabled]{opacity:.45;cursor:default}
 .stl-primary:active,.stl-secondary:active,.stl-b2:active,.stl-chip:active,.stl-row:active{transform:scale(.99)}
 @media (min-width:760px){ .stl-hero{padding:26px 24px 22px} .stl-row{padding:15px 4px} }
+/* ===== v29: 7 거래처 정산 — 정산서 이미지 버튼 · 미리보기 모달 ===== */
+.stl-item{padding:14px 2px;border-bottom:1px solid #EEF0F3}
+.stl-item:last-child{border-bottom:0}
+.stl-item .stl-row{padding:0;border-bottom:0;border-radius:0}
+.stl-row-foot{display:flex;justify-content:flex-end;margin-top:9px}
+.stl-sheet{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px;border-radius:10px;border:1px solid #DDE3EB;background:#F8FAFC;color:#0F1F3D;font-size:13px;font-weight:700;letter-spacing:-.01em;cursor:pointer;font-family:inherit;white-space:nowrap}
+.stl-sheet svg{flex:0 0 auto;display:block}
+.stl-sheet:active{background:#EEF1F5;transform:scale(.99)}
+.stl-prev-ttl{font-size:21px;font-weight:800;letter-spacing:-.025em;color:#191F28;line-height:1.25;padding-right:44px}
+.stl-prev-sub{margin-top:4px;font-size:13.5px;font-weight:600;color:#8B95A1;letter-spacing:-.01em}
+.stl-prev-img{margin-top:14px;border-radius:14px;overflow:hidden;border:1px solid #E5E8EB;background:#F2F4F6}
+.stl-prev-img img{display:block;width:100%;height:auto;-webkit-touch-callout:default}
+.stl-prev-tip{margin-top:12px;padding:11px 13px;border-radius:12px;background:#F7F8FA;border:1px solid #EEF0F3;font-size:13.5px;font-weight:600;color:#4E5968;line-height:1.5;word-break:keep-all}
+.stl-prev-tip b{color:#0F1F3D;font-weight:800}
+@media (min-width:760px){ .stl-item{padding:15px 4px} }
 
 /* ===== v21: 경영 현황 리뉴얼 — 딥네이비 + 화이트 + 라이트 그레이 (골드 테두리·장식 0 · 하단 4칸 내비 · 전체 메뉴 시트) ===== */
 :root{
@@ -940,7 +955,7 @@ var LOCK = {digits:'', busy:false, msg:''};
    · PIN 은 절대 저장 안 함 · KEEP_KEY==='1' 이고 저장된 토큰이 있을 때만 저장 · 12시간 지나면 무시
    · 잠금/토큰 만료/유지 해제 시 즉시 삭제 */
 var BOOT_CACHE_KEY = 'thellaw_ops_v2_boot_cache';
-var BOOT_CACHE_VER = 'v28';
+var BOOT_CACHE_VER = 'v29';
 var BOOT_CACHE_TTL = 12 * 3600 * 1000;
 var SYNCING = false;
 /* v26: 2차 서류 현황판(더엘_2차서류_현황판) 연동 표시·경고 스위치 — 2026-12-25 사용자 "아직 안 쓰고 어쩌면 안 쓸 수도 있어 그냥 연동 꺼도 될 듯" → false
@@ -958,7 +973,7 @@ var MGR_TEAM = {'김경화':'1팀','권미정':'1팀','이남열':'2팀','이정
 var TODAY = (function(){ try{ return new Date(Date.now() + 9*3600*1000).toISOString().slice(0,10); }catch(e){ return '2026-12-25'; } })();
 var PARTNER_FEE = 1250000; // 거래처 수당 추정 건당 (120~130만)
 var P_STATE = {list:[], isDec:false, mo:''}; // 거래처 아코디언 카드 캐시
-var STL = {data:null, month:'2026-12', filter:'open', busy:'', loading:false, modal:null}; // v18: 7 거래처 정산 — 월별 · 일부 지급(중간정산) · 건수 기준
+var STL = {data:null, month:'2026-12', filter:'open', busy:'', loading:false, modal:null, sheet:null}; // v18: 7 거래처 정산 — 월별 · 일부 지급(중간정산) · 건수 기준 · v29: 정산서 이미지(sheet)
 
 /* ---------------- utils ---------------- */
 function $(s, r){ return (r||document).querySelector(s); }
@@ -2256,7 +2271,7 @@ function openCustModal(c){
   $('#modal').hidden = false;
   document.body.style.overflow = 'hidden';
 }
-function closeModal(){ $('#modal').hidden = true; $('#modalBody').innerHTML = ''; document.body.style.overflow = ''; }
+function closeModal(){ $('#modal').hidden = true; $('#modalBody').innerHTML = ''; document.body.style.overflow = ''; try{ if(typeof STL === 'object' && STL && STL.sheet) STL.sheet = null; }catch(e){} }
 
 /* =====================================================================
    2. 거래처 정산
@@ -2793,10 +2808,14 @@ function stlPillHtml(p){
 function stlRowHtml(p){
   var sub = '확정 ' + num(p.count) + '건';
   if(num(p.sheetPaid) > 0) sub += ' · 시트 지급 ' + num(p.sheetPaid) + '건';
-  return '<button type="button" class="stl-row" data-act="stlOpen" data-nm="' + esc(p.nm) + '">' +
-    '<span class="stl-row-l"><span class="stl-row-nm">' + esc(p.nm) + '</span><span class="stl-row-sub">' + esc(sub) + '</span></span>' +
-    '<span class="stl-row-r">' + stlPillHtml(p) + '<span class="stl-arrow" aria-hidden="true">›</span></span>' +
-  '</button>';
+  /* v29: 카드마다 보조 버튼 '정산서 이미지' — 기존 줄(상세 열기)은 그대로 */
+  return '<div class="stl-item">' +
+    '<button type="button" class="stl-row" data-act="stlOpen" data-nm="' + esc(p.nm) + '">' +
+      '<span class="stl-row-l"><span class="stl-row-nm">' + esc(p.nm) + '</span><span class="stl-row-sub">' + esc(sub) + '</span></span>' +
+      '<span class="stl-row-r">' + stlPillHtml(p) + '<span class="stl-arrow" aria-hidden="true">›</span></span>' +
+    '</button>' +
+    '<div class="stl-row-foot"><button type="button" class="stl-sheet" data-act="stlSheet" data-nm="' + esc(p.nm) + '" aria-label="' + esc(p.nm) + ' 정산서 이미지">' + STL_SHEET_IC + '정산서 이미지</button></div>' +
+  '</div>';
 }
 function stlListHtml(d, f){
   if(STL.loading) return '<div class="stl-empty">불러오는 중…</div>';
@@ -2876,8 +2895,8 @@ function stlStartPick(p){
   var v = (p.partial && p.partial > 0) ? p.partial : 1;
   return Math.min(num(p.count) - 1, Math.max(1, v));
 }
-function stlOpenModal(html){
-  var box = document.querySelector('#modal .modal-box'); if(box) box.setAttribute('aria-label', '거래처 정산');
+function stlOpenModal(html, label){
+  var box = document.querySelector('#modal .modal-box'); if(box) box.setAttribute('aria-label', label || '거래처 정산');
   $('#modalBody').innerHTML = html;
   $('#modal').hidden = false;
   document.body.style.overflow = 'hidden';
@@ -3023,6 +3042,210 @@ function stlLocalSubmit(f){
   else if(f.mode === 'undo') stlApplyLocalState(f.nm, '미정산', 0);
   var st = STL.data;
   return {ok:true, settlement: JSON.parse(JSON.stringify(st)), months: st.months};
+}
+
+/* =====================================================================
+   v29: 7 거래처 정산 — 정산서 이미지 (HTML5 canvas 2D → PNG · 외부 라이브러리 0)
+   · 거래처 1곳의 승인 확정 건 명단(성명 · 승인일 · 정산 구분)만 그림
+   · 금액 관련 항목(수임료·단가·메모·담당자·팀·번호 뒤4자리) 은 아예 그리지 않는다
+   · 논리 폭 1080px · 2배(2160px) 고해상도 · 세로 길이는 건수에 따라 자동
+   ===================================================================== */
+var STL_SHEET_IC = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10.5 13h5M10.5 17h3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+var STL_SHEET_SANS = '"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
+var STL_SHEET_SERIF = 'Georgia, "Times New Roman", serif';
+function stlSheetCleanNm(v){ return String(v == null ? '' : v).replace(/\t/g, '').trim(); }
+/* 거래처 1곳의 승인 확정 행만 추출 — 확정(st === 'ok') && 승인일(ap) 있음 */
+function stlSheetCollect(p){
+  var out = [], sg = (SNAP && SNAP.sg && SNAP.sg.rows) || [], want = stlSheetCleanNm(p && p.nm);
+  for(var i=0;i<sg.length;i++){
+    var r = sg[i]; if(!r || r.st !== 'ok' || !r.ap) continue;
+    if(stlSheetCleanNm(r.partner) !== want) continue;
+    out.push({n: String(r.n == null ? '' : r.n), ap: String(r.ap)});
+  }
+  out.sort(function(a, b){ return (a.ap < b.ap ? -1 : a.ap > b.ap ? 1 : 0) || String(a.n).localeCompare(String(b.n), 'ko'); });
+  return out;
+}
+function stlSheetDate(ap, mo){
+  var s = String(ap || '').trim(), m;
+  if((m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s))) return m[1] + '.' + (m[2].length < 2 ? '0' : '') + m[2] + '.' + (m[3].length < 2 ? '0' : '') + m[3];
+  if((m = /^(\d{1,2})[\/.](\d{1,2})$/.exec(s))) return String(mo || '').slice(0, 4) + '.' + (m[1].length < 2 ? '0' : '') + m[1] + '.' + (m[2].length < 2 ? '0' : '') + m[2];
+  return s;
+}
+function stlSheetIssueDate(){
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(TODAY || ''));
+  if(m) return m[1] + '년 ' + (+m[2]) + '월 ' + (+m[3]) + '일';
+  var d = new Date(); return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+}
+function stlSheetFileName(nm, mo){
+  var safe = String(nm == null ? '' : nm).replace(/[\\\/:*?"<>|]/g, '').replace(/\s+/g, '');
+  return '더엘_정산서_' + safe + '_' + String(mo || '').replace(/[^0-9-]/g, '') + '.png';
+}
+/* 현재 정산 탭의 거래처 1곳 → 정산서 데이터(건수는 탭 숫자 그대로, 명단은 승인일 순) */
+function stlSheetBuild(p){
+  var d = stlData(), mo = d.month || STL.month || '2026-12';
+  var rows = stlSheetCollect(p);
+  var cnt = num(p.count), paid = Math.max(0, Math.min(cnt, num(p.paidCases))), remain = Math.max(0, cnt - paid);
+  for(var i=0;i<rows.length;i++) rows[i].state = (i < paid) ? 'done' : 'remain';
+  var m = /^(\d{4})-(\d{2})$/.exec(mo);
+  return {nm: String(p.nm), month: mo, monthLabel: stlCleanLabel(d.monthLabel || stlMonthLabel(mo)),
+    monthTitle: (m ? (+m[2]) : 12) + '월 정산 명세서',
+    count: cnt, paid: paid, remain: remain, rows: rows, issued: stlSheetIssueDate()};
+}
+/* 캔버스 그리기 — 순수 2D API · 텍스트는 모두 T() 를 거쳐 texts 에 기록(검수용) */
+function stlSheetRender(data){
+  var W = 1080, PAD = 72, CW = W - PAD * 2, SC = 2;
+  var NAVY = '#0F1E3A', GOLD = '#C2A15C', INK = '#191F28', SUB = '#6B7684', FAINT = '#8B95A1', LINE = '#E3E8EF', SOFT = '#F7F9FC';
+  var rows = data.rows || [], n = rows.length;
+  var Y_HDR = 284, Y_CARD = 328, H_CARD = 310;
+  var Y_SEC = Y_CARD + H_CARD + 70, H_TH = 68, RH = 76;
+  var Y_TBL = Y_SEC + 30, Y_BODY = Y_TBL + H_TH, Y_TBL_END = Y_BODY + n * RH;
+  var Y_FOOT = Y_TBL_END + 56, H_TOTAL = Y_FOOT + 140;
+  var cv = document.createElement('canvas');
+  cv.width = W * SC; cv.height = H_TOTAL * SC;
+  var ctx = cv.getContext('2d');
+  ctx.scale(SC, SC);
+  ctx.textBaseline = 'alphabetic';
+  var texts = [];
+  function font(wd, sz, fam, ls){ ctx.font = wd + ' ' + sz + 'px ' + (fam || STL_SHEET_SANS); try{ ctx.letterSpacing = (ls || 0) + 'px'; }catch(e){} }
+  function T(s, x, y, align){ s = String(s); ctx.textAlign = align || 'left'; ctx.fillText(s, x, y); texts.push(s); }
+  function rr(x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.arcTo(x + w, y, x + w, y + r, r);
+    ctx.lineTo(x + w, y + h - r); ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+    ctx.lineTo(x + r, y + h); ctx.arcTo(x, y + h, x, y + h - r, r);
+    ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r);
+    ctx.closePath();
+  }
+  function rrTop(x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x, y + h); ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r);
+    ctx.lineTo(x + w - r, y); ctx.arcTo(x + w, y, x + w, y + r, r);
+    ctx.lineTo(x + w, y + h); ctx.closePath();
+  }
+  /* 바탕 */
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H_TOTAL);
+  /* 상단 헤더 — 딥네이비 + 골드 포인트 */
+  ctx.fillStyle = NAVY; ctx.fillRect(0, 0, W, Y_HDR);
+  ctx.fillStyle = GOLD; ctx.fillRect(PAD, 52, 56, 6);
+  ctx.fillStyle = '#FFFFFF'; font(700, 48, STL_SHEET_SERIF, 5); T('THE L', PAD, 124);
+  ctx.fillStyle = '#B9C6DA'; font(600, 26, null, 2); T('더엘법무사사무소', PAD, 174);
+  ctx.fillStyle = '#FFFFFF'; font(800, 46, null, 0); T(data.monthTitle || '정산 명세서', PAD + CW, 124, 'right');
+  ctx.fillStyle = '#A9B7CC'; font(500, 24, null, 0); T('발행일 ' + data.issued, PAD + CW, 174, 'right');
+  ctx.fillStyle = GOLD; ctx.fillRect(0, Y_HDR - 5, W, 5);
+  /* 요약 박스 — 거래처명 · 확정 건수(총 · 정산 완료 · 잔여) · 기준 1줄 */
+  ctx.fillStyle = '#FFFFFF'; rr(PAD, Y_CARD, CW, H_CARD, 22); ctx.fill();
+  ctx.lineWidth = 2; ctx.strokeStyle = LINE; ctx.stroke();
+  ctx.fillStyle = GOLD; ctx.fillRect(PAD + 32, Y_CARD + 34, 8, 22);
+  ctx.fillStyle = FAINT; font(600, 22, null, 1); T('거래처', PAD + 52, Y_CARD + 54);
+  ctx.fillStyle = NAVY; font(800, 44, null, -0.5); T(data.nm, PAD + 32, Y_CARD + 118);
+  ctx.fillStyle = LINE; ctx.fillRect(PAD + 32, Y_CARD + 148, CW - 64, 2);
+  var colW = (CW - 64) / 3, cx0 = PAD + 32;
+  var cols = [['확정 건수', '총 ' + fmtInt(data.count) + '건'], ['정산 완료', fmtInt(data.paid) + '건'], ['잔여', fmtInt(data.remain) + '건']];
+  for(var ci=0; ci<3; ci++){
+    var cx = cx0 + colW * ci + colW / 2;
+    ctx.fillStyle = FAINT; font(600, 22, null, 1); T(cols[ci][0], cx, Y_CARD + 190, 'center');
+    ctx.fillStyle = NAVY; font(800, 46, null, -1); T(cols[ci][1], cx, Y_CARD + 248, 'center');
+    if(ci > 0){ ctx.fillStyle = LINE; ctx.fillRect(cx0 + colW * ci, Y_CARD + 176, 2, 92); }
+  }
+  ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(PAD + 38, Y_CARD + 282, 4, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = SUB; font(600, 21, null, 0); T('승인 확정(승인일 기준) 건만 집계', PAD + 52, Y_CARD + 289);
+  /* 명단 제목 */
+  ctx.fillStyle = NAVY; font(800, 30, null, -0.5); T('승인 명단', PAD, Y_SEC);
+  ctx.fillStyle = FAINT; font(600, 23, null, 0); T('총 ' + fmtInt(data.count) + '건', PAD + CW, Y_SEC, 'right');
+  /* 명단 표 — 번호 | 성명 | 승인일 | 정산 구분 */
+  var C_NO = PAD + 50, C_NM = PAD + 124, C_AP = PAD + 590, C_ST = PAD + 816;
+  ctx.fillStyle = '#FFFFFF'; rr(PAD, Y_TBL, CW, H_TH + n * RH, 18); ctx.fill();
+  ctx.save(); rr(PAD, Y_TBL, CW, H_TH + n * RH, 18); ctx.clip();
+  for(var i=0; i<n; i++){ if(i % 2 === 1){ ctx.fillStyle = SOFT; ctx.fillRect(PAD, Y_BODY + i * RH, CW, RH); } }
+  ctx.restore();
+  ctx.fillStyle = NAVY; rrTop(PAD, Y_TBL, CW, H_TH, 18); ctx.fill();
+  ctx.fillStyle = '#C9D3E2'; font(600, 24, null, 1);
+  T('번호', C_NO, Y_TBL + 44, 'center');
+  T('성명', C_NM, Y_TBL + 44, 'left');
+  T('승인일', C_AP, Y_TBL + 44, 'center');
+  T('정산 구분', C_ST, Y_TBL + 44, 'center');
+  ctx.save(); rr(PAD, Y_TBL, CW, H_TH + n * RH, 18); ctx.clip();
+  for(var j=0; j<n; j++){
+    var ry = Y_BODY + j * RH, r = rows[j], done = (r.state === 'done');
+    ctx.fillStyle = '#EAEEF4'; ctx.fillRect(PAD, ry + RH - 1, CW, 1);
+    ctx.fillStyle = FAINT; font(600, 24, null, 0); T((j + 1 < 10 ? '0' : '') + (j + 1), C_NO, ry + 46, 'center');
+    ctx.fillStyle = INK; font(700, 29, null, 0.5); T(r.n, C_NM, ry + 47, 'left');
+    ctx.fillStyle = '#4E5968'; font(600, 26, null, 0); T(stlSheetDate(r.ap, data.month), C_AP, ry + 46, 'center');
+    var bw = 156, bh = 44, bx = C_ST - bw / 2, by = ry + (RH - bh) / 2;
+    ctx.fillStyle = done ? '#E8EEF7' : '#F8F1E3'; rr(bx, by, bw, bh, 22); ctx.fill();
+    ctx.fillStyle = done ? NAVY : '#8A6A2A'; font(700, 23, null, 0); T(done ? '정산 완료' : '잔여', C_ST, ry + 46, 'center');
+  }
+  ctx.restore();
+  rr(PAD, Y_TBL, CW, H_TH + n * RH, 18); ctx.lineWidth = 2; ctx.strokeStyle = LINE; ctx.stroke();
+  /* 하단 푸터 */
+  ctx.fillStyle = LINE; ctx.fillRect(PAD, Y_FOOT, CW, 2);
+  ctx.fillStyle = GOLD; ctx.fillRect(PAD, Y_FOOT, 56, 2);
+  ctx.fillStyle = NAVY; font(800, 27, null, 0); T('더엘법무사사무소', PAD, Y_FOOT + 48);
+  ctx.fillStyle = SUB; font(500, 22, null, 0); T('정산 관련 문의는 담당자에게 연락 부탁드립니다.', PAD + CW, Y_FOOT + 48, 'right');
+  ctx.fillStyle = FAINT; font(500, 21, null, 0); T('※ 본 명세서는 해당 거래처의 승인 확정 건수 기준 안내 자료입니다.', PAD, Y_FOOT + 92);
+  return {dataUrl: cv.toDataURL('image/png'), w: cv.width, h: cv.height, logicalW: W, logicalH: H_TOTAL, texts: texts};
+}
+function stlSheetFile(dataUrl, name){
+  try{
+    var p = String(dataUrl).split(','), bin = atob(p[1]), len = bin.length, arr = new Uint8Array(len);
+    for(var i=0;i<len;i++) arr[i] = bin.charCodeAt(i);
+    var blob = new Blob([arr], {type:'image/png'});
+    try{ return new File([blob], name, {type:'image/png', lastModified: Date.now()}); }catch(e){ return blob; }
+  }catch(e){ return null; }
+}
+function stlSheetPreviewHtml(){
+  var s = STL.sheet; if(!s) return '';
+  var h = '<div class="stl-prev">';
+  h += '<div class="stl-prev-ttl">정산서 이미지</div>';
+  h += '<div class="stl-prev-sub">' + esc(s.nm) + ' · ' + esc(s.monthLabel) + ' · 총 ' + fmtInt(s.count) + '건</div>';
+  h += '<div class="stl-prev-img"><img id="stlPrevImg" src="' + s.dataUrl + '" alt="' + esc(s.nm) + ' ' + esc(s.monthLabel) + ' 정산 명세서 미리보기"></div>';
+  h += '<div class="stl-prev-tip">아이폰에서는 이미지를 <b>길게 눌러 ‘사진에 저장’</b> 하거나, 아래 <b>이미지 공유 / 저장</b> 버튼으로 카톡·텔레그램에 바로 보낼 수 있어요.</div>';
+  h += '<div class="stl-modal-acts">';
+  h += '<button type="button" class="stl-primary" data-act="stlSheetShare">이미지 공유 / 저장</button>';
+  h += '<button type="button" class="stl-secondary" data-act="closeModal">닫기</button>';
+  h += '</div></div>';
+  return h;
+}
+function stlSheetOpen(nm){
+  var p = stlFindPartner(nm); if(!p) return;
+  var d = stlData(), mo = d.month || STL.month;
+  if(SNAP && SNAP.sg && SNAP.sg.month && SNAP.sg.month !== mo){ toast('이 달은 승인 명단이 아직 없어 정산서를 만들 수 없습니다'); return; }
+  var data = stlSheetBuild(p);
+  if(!data.rows.length){ toast('승인 확정 명단을 찾지 못했습니다'); return; }
+  var draw = function(){
+    try{
+      var out = stlSheetRender(data);
+      var fname = stlSheetFileName(data.nm, data.month);
+      STL.sheet = {nm: data.nm, month: data.month, monthLabel: data.monthLabel, count: data.count,
+        dataUrl: out.dataUrl, w: out.w, h: out.h, logicalW: out.logicalW, logicalH: out.logicalH, texts: out.texts,
+        fileName: fname, file: stlSheetFile(out.dataUrl, fname)};
+      stlOpenModal(stlSheetPreviewHtml(), '정산서 이미지');
+    }catch(e){ toast('정산서 이미지를 만들지 못했습니다: ' + (e && e.message ? e.message : e)); }
+  };
+  if(document.fonts && document.fonts.load){
+    var pr = null; try{ pr = document.fonts.load('700 29px "Pretendard Variable"', '가나다'); }catch(e2){ pr = null; }
+    if(pr && pr.then){
+      var done = false; var go = function(){ if(done) return; done = true; draw(); };
+      pr.then(go).catch(go);
+      setTimeout(go, 700);
+    } else draw();
+  } else draw();
+}
+function stlSheetShare(){
+  var s = STL.sheet; if(!s) return;
+  try{
+    if(s.file && navigator.share && navigator.canShare && navigator.canShare({files:[s.file]})){
+      navigator.share({files:[s.file], title: '더엘 정산 명세서', text: s.monthLabel + ' 정산 명세서'}).catch(function(){});
+      return;
+    }
+  }catch(e){}
+  try{
+    var a = document.createElement('a');
+    a.href = s.dataUrl; a.download = s.fileName; a.rel = 'noopener';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ try{ a.remove(); }catch(e){} }, 400);
+    toast('이미지 저장을 시작했어요 · 저장이 안 보이면 이미지를 길게 눌러 사진에 저장해 주세요');
+  }catch(e2){ toast('저장에 실패했어요 — 이미지를 길게 눌러 저장해 주세요'); }
 }
 
 /* =====================================================================
@@ -3727,6 +3950,8 @@ document.addEventListener('click', function(ev){
   }
   else if(act === 'stlFilter'){ STL.filter = t.getAttribute('data-v') || 'open'; renderSettleRefresh(); }
   else if(act === 'stlOpen'){ stlOpenDetail(t.getAttribute('data-nm')); }
+  else if(act === 'stlSheet'){ stlSheetOpen(t.getAttribute('data-nm')); }
+  else if(act === 'stlSheetShare'){ stlSheetShare(); }
   else if(act === 'stlPickMinus'){ stlPick(-1); }
   else if(act === 'stlPickPlus'){ stlPick(1); }
   else if(act === 'stlSaveDone'){ stlSave('done'); }
@@ -3830,7 +4055,7 @@ function lockPaint(){
   var okb = document.querySelector('[data-lk="ok"]'); if(okb) okb.textContent = LOCK.busy ? '확인 중…' : '확인';
 }
 function showLock(msg){
-  SNAP = null; M = null; BOOT = null; USER = null; STL.data = null; STL.busy = ''; STL.loading = false; STL.modal = null; window.__stlDec = null; UI.sheet = '';
+  SNAP = null; M = null; BOOT = null; USER = null; STL.data = null; STL.busy = ''; STL.loading = false; STL.modal = null; STL.sheet = null; window.__stlDec = null; UI.sheet = '';
   LOCK = {digits:'', busy:false, msg: msg || ''};
   try{ $('#modal').hidden = true; }catch(e){}
   document.body.style.overflow = '';
