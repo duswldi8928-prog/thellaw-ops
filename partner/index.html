@@ -17,12 +17,12 @@
   --ink:#14213A; --sub:#55657E; --faint:#8A97AB;
   --ok-bg:#E8EEF7; --ok-fg:#0F1E3A;
   --wait-bg:#F8F1E3; --wait-fg:#8A6A2A;
-  --cx-bg:#FBEAEA; --cx-fg:#A03A3A;
   --set-bg:#EDE4CF; --set-fg:#6F5316;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none !important}
 html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%; text-size-adjust:100%; overflow-x:clip}
 body{
   font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,sans-serif;
   background:#0B1526; color:var(--ink); word-break:keep-all;
@@ -61,7 +61,7 @@ button{font-family:inherit}
 .hero{
   position:relative; color:#fff; overflow:hidden;
   background:linear-gradient(158deg,#1A2F57 0%, #0F1E3A 55%, #0A152B 100%);
-  padding:calc(20px + env(safe-area-inset-top)) 20px 28px;
+  padding:calc(20px + env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 28px max(20px, env(safe-area-inset-left));
 }
 .hero::before{content:''; position:absolute; right:-70px; top:-90px; width:230px; height:230px; border-radius:50%; background:radial-gradient(circle, rgba(194,161,92,.22) 0%, rgba(194,161,92,0) 68%); pointer-events:none}
 .hero::after{content:''; position:absolute; left:0; right:0; bottom:0; height:3px; background:linear-gradient(90deg, var(--gold) 0%, rgba(194,161,92,.28) 46%, rgba(194,161,92,0) 100%)}
@@ -76,10 +76,10 @@ button{font-family:inherit}
 .hero-meta .dot{color:#5E7192}
 
 /* ===== 본문 ===== */
-.main{padding:0 16px 34px}
-.summary{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:-12px; position:relative; z-index:2}
+.main{padding:0 max(16px, env(safe-area-inset-right)) 34px max(16px, env(safe-area-inset-left))}
+.summary{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:-12px; position:relative; z-index:2}
 .sum{
-  display:flex; flex-direction:column; align-items:center; gap:6px;
+  display:flex; flex-direction:column; align-items:center; gap:6px; min-width:0;
   background:var(--card); border:1px solid var(--line); border-radius:16px;
   padding:15px 4px 13px; cursor:pointer; color:var(--ink); text-align:center;
   box-shadow:0 4px 14px rgba(15,30,58,.06);
@@ -89,7 +89,6 @@ button{font-family:inherit}
 .sum-lab i{width:6px; height:6px; border-radius:50%; display:inline-block}
 .sum-ok .sum-lab i{background:var(--navy)}
 .sum-wait .sum-lab i{background:var(--gold)}
-.sum-cancel .sum-lab i{background:#C65454}
 .sum-num{display:flex; align-items:baseline; gap:2px; line-height:1}
 .sum-num b{font-size:30px; font-weight:800; letter-spacing:-.03em; color:var(--navy); font-variant-numeric:tabular-nums}
 .sum-num small{font-size:12px; font-weight:600; color:var(--faint)}
@@ -117,9 +116,9 @@ button{font-family:inherit}
 .search input::-webkit-search-cancel-button{display:none}
 .q-clear{position:absolute; right:8px; top:50%; transform:translateY(-50%); width:32px; height:32px; border:0; background:transparent; color:var(--faint); font-size:15px; cursor:pointer; border-radius:50%}
 
-.list-head{display:flex; align-items:baseline; justify-content:space-between; margin:20px 2px 8px}
-.list-title{margin:0; font-size:14.5px; font-weight:800; letter-spacing:-.02em; color:var(--navy)}
-.list-count{font-size:12.5px; font-weight:600; color:var(--faint); font-variant-numeric:tabular-nums}
+.list-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; min-width:0; margin:20px 2px 8px}
+.list-title{margin:0; min-width:0; font-size:14.5px; font-weight:800; letter-spacing:-.02em; color:var(--navy)}
+.list-count{flex:0 0 auto; white-space:nowrap; text-align:right; font-size:12.5px; font-weight:600; color:var(--faint); font-variant-numeric:tabular-nums}
 .list{list-style:none; margin:0; padding:0; background:var(--card); border:1px solid var(--line); border-radius:18px; overflow:hidden}
 .row{display:block; padding:14px 16px; border-bottom:1px solid var(--line2)}
 .row:last-child{border-bottom:0}
@@ -158,7 +157,6 @@ button{font-family:inherit}
 .pill{display:inline-flex; align-items:center; height:26px; padding:0 10px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:-.01em; white-space:nowrap}
 .pill-ok{background:var(--ok-bg); color:var(--ok-fg)}
 .pill-wait{background:var(--wait-bg); color:var(--wait-fg)}
-.pill-cancel{background:var(--cx-bg); color:var(--cx-fg)}
 
 .empty{padding:34px 16px 30px; text-align:center; background:#fff; border:1px solid var(--line); border-radius:18px}
 .empty-t{display:block; font-size:15px; font-weight:700; color:var(--sub)}
@@ -268,17 +266,12 @@ button{font-family:inherit}
           <span class="sum-lab"><i aria-hidden="true"></i><span>승인 대기</span></span>
           <span class="sum-num"><b id="nWait">0</b><small>건</small></span>
         </button>
-        <button type="button" class="sum sum-cancel" data-f="cancel" aria-pressed="false">
-          <span class="sum-lab"><i aria-hidden="true"></i><span>취소</span></span>
-          <span class="sum-num"><b id="nCancel">0</b><small>건</small></span>
-        </button>
       </section>
 
       <div class="chips" role="group" aria-label="상태 필터">
         <button type="button" class="chip active" data-f="all" aria-pressed="true">전체 <span class="cn" id="cAll">0</span></button>
         <button type="button" class="chip" data-f="ok" aria-pressed="false">기표 완료 <span class="cn" id="cOk">0</span></button>
         <button type="button" class="chip" data-f="wait" aria-pressed="false">승인 대기 <span class="cn" id="cWait">0</span></button>
-        <button type="button" class="chip" data-f="cancel" aria-pressed="false">취소 <span class="cn" id="cCancel">0</span></button>
       </div>
 
       <div class="search">
@@ -414,9 +407,8 @@ button{font-family:inherit}
     return d.getFullYear() + '년 ' + (d.getMonth()+1) + '월 ' + d.getDate() + '일';
   }
   function stKey(status){
-    if (status === '기표 완료') return 'ok';
     if (status === '승인 대기') return 'wait';
-    return 'cancel';
+    return 'ok';
   }
 
   /* ---------- 부트 ---------- */
@@ -449,7 +441,10 @@ button{font-family:inherit}
   }
 
   function handle(j){
-    if (j && j.ok === true && j.rows) { S.data = j; render(); show('scrMain'); return; }
+    if (j && j.ok === true && j.rows) {
+      j.rows = j.rows.filter(function(r){ return r && (r.status === '기표 완료' || r.status === '승인 대기'); });
+      S.data = j; render(); show('scrMain'); return;
+    }
     if (j && j.error === 'INVALID_TOKEN') { show('scrInvalid'); return; }
     show('scrError');
   }
@@ -465,10 +460,9 @@ button{font-family:inherit}
     $('sumOkLab').textContent = '누적 기표';
     $('nOk').textContent = num(s.approved);
     $('nWait').textContent = num(s.waiting);
-    $('nCancel').textContent = num(s.canceled);
-    var c = { all: rows.length, ok:0, wait:0, cancel:0 };
+    var c = { all: rows.length, ok:0, wait:0 };
     for (var i=0;i<rows.length;i++) c[stKey(rows[i].status)]++;
-    $('cAll').textContent = c.all; $('cOk').textContent = c.ok; $('cWait').textContent = c.wait; $('cCancel').textContent = c.cancel;
+    $('cAll').textContent = c.all; $('cOk').textContent = c.ok; $('cWait').textContent = c.wait;
     S.filter = 'all'; S.q = '';
     $('q').value = '';
     $('qClear').hidden = true;
@@ -608,13 +602,12 @@ button{font-family:inherit}
     ctx.fillStyle = FAINT; font(600, 22, null, 1); T('거래처', PAD + 52, Y_CARD + 54);
     ctx.fillStyle = NAVY; font(800, 44, null, -0.5); T(d.nm, PAD + 32, Y_CARD + 118);
     ctx.fillStyle = LINE; ctx.fillRect(PAD + 32, Y_CARD + 148, CW - 64, 2);
-    var colW = (CW - 64) / 3, cx0 = PAD + 32;
+    var colW = (CW - 64) / 2, cx0 = PAD + 32;
     var cols = [
       ['기표 완료', '총 ' + d.approved + '건'],
-      ['승인 대기', d.waiting + '건'],
-      ['취소', d.canceled + '건']
+      ['승인 대기', d.waiting + '건']
     ];
-    for (var ci=0; ci<3; ci++){
+    for (var ci=0; ci<cols.length; ci++){
       var cx = cx0 + colW*ci + colW/2;
       ctx.fillStyle = FAINT; font(600, 22, null, 1); T(cols[ci][0], cx, Y_CARD + 190, 'center');
       ctx.fillStyle = NAVY; font(800, 46, null, -1); T(cols[ci][1], cx, Y_CARD + 248, 'center');
@@ -652,7 +645,7 @@ button{font-family:inherit}
       ctx.fillStyle = '#4E5968'; font(600, 26, null, 0); T(dtx, C_AP, ry + 46, 'center');
 
       var bw = 156, bh = 44, bx = C_ST - bw/2, by = ry + (RH - bh)/2;
-      var stCol = (kk === 'ok') ? {bg:'#E8EEF7', fg:NAVY} : (kk === 'wait') ? {bg:'#F8F1E3', fg:'#8A6A2A'} : {bg:'#FBEAEA', fg:'#A03A3A'};
+      var stCol = (kk === 'ok') ? {bg:'#E8EEF7', fg:NAVY} : {bg:'#F8F1E3', fg:'#8A6A2A'};
       ctx.fillStyle = stCol.bg; rr(bx, by, bw, bh, 22); ctx.fill();
       ctx.fillStyle = stCol.fg; font(700, 23, null, 0); T(r.status, C_ST, ry + 46, 'center');
 
@@ -707,7 +700,6 @@ button{font-family:inherit}
       issued: todayKo(),
       approved: (d.summary && d.summary.approved) || 0,
       waiting: (d.summary && d.summary.waiting) || 0,
-      canceled: (d.summary && d.summary.canceled) || 0,
       settled: (d.summary && d.summary.settled) || 0,
       rows: all.slice(from, from + ST_PAGE_ROWS),
       start: from,
