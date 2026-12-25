@@ -893,7 +893,7 @@
       if (v > last) last = v;
     }
     var state, statusText;
-    if (step === 1) { state = 'received'; statusText = '상담·계약 완료'; }
+    if (step === 1) { state = 'normal'; statusText = '상담·계약 완료'; }
     else if (step === 6) { state = 'complete'; statusText = '인가결정 완료 · 새 출발'; }
     else {
       state = 'normal';
