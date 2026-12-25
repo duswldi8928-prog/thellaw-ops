@@ -5,7 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0F1E3A">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-title" content="THE L 송무">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
 <meta name="description" content="THE L 송무 일정관리 — 송무팀 전용 기일·마감 캘린더 (읽기 전용)">
 <title>THE L 송무 일정관리</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -85,8 +91,22 @@ button{font-family:inherit; color:inherit}
   .hero{padding-left:30px;padding-right:30px}
 }
 
+/* ===== 업무 범위 토글 (내 업무 | 우리 팀 | 전체) ===== */
+.scope{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;position:relative;z-index:2}
+.scope-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;flex:1 1 100%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;box-shadow:0 4px 14px rgba(15,30,58,.05)}
+.scope-seg button{border:0;background:transparent;color:var(--sub);font-size:13.5px;font-weight:800;letter-spacing:-.02em;padding:11px 4px;border-radius:10px;cursor:pointer;line-height:1;white-space:nowrap}
+.scope-seg button.on{background:var(--navy);color:#fff;box-shadow:0 4px 10px rgba(15,30,58,.18)}
+.scope-seg button:active{transform:scale(.985)}
+.scope-pick{flex:1 1 100%;display:flex;align-items:center;gap:8px;min-width:0}
+.scope-pick[hidden]{display:none}
+.scope-pick label{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--sub)}
+.scope-pick select{flex:1 1 auto;width:100%;min-width:0;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:0 12px;font-size:13.5px;font-weight:700;color:var(--navy);font-family:inherit;letter-spacing:-.01em}
+.scope-hint{flex:1 1 100%;font-size:11.5px;font-weight:600;color:var(--faint);margin:-2px 2px 0}
+.scope-hint[hidden]{display:none}
+@media (min-width:980px){ .scope{max-width:400px} }
+
 /* ===== 2×2 요약 카드 ===== */
-.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px;position:relative;z-index:2}
+.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px;position:relative;z-index:2}
 .sum{
   display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;
   background:var(--card);border:1px solid var(--line);border-radius:16px;
@@ -132,6 +152,9 @@ button{font-family:inherit; color:inherit}
 .strip-cell .wd{font-size:11px;font-weight:700;color:var(--sub)}
 .strip-cell .dd{font-size:19px;font-weight:800;color:var(--navy);line-height:1.22;font-variant-numeric:tabular-nums}
 .strip-cell .cn{font-size:11px;font-weight:700;color:var(--faint);font-variant-numeric:tabular-nums}
+.strip-cell.hol{border-color:#E2C684}
+.strip-cell.hol:not(.on):not(.today){background:#FFFBF0}
+.strip-cell.hol:not(.on) .dd{color:#8A5A00}
 .strip-cell.on{background:var(--navy);border-color:var(--navy);box-shadow:0 6px 14px rgba(15,30,58,.18)}
 .strip-cell.on .wd,.strip-cell.on .cn{color:var(--gold-soft)}
 .strip-cell.on .dd{color:#fff}
@@ -170,7 +193,13 @@ button{font-family:inherit; color:inherit}
 .dday.dd-over{background:var(--red);color:#fff}
 .dday.dd-hear{background:#FEF0DC;color:#B54708}
 .dday.dd-cancel{background:var(--slate-soft);color:var(--faint);text-decoration:line-through}
-.card-label{margin-top:5px;font-size:13.5px;font-weight:700;letter-spacing:-.02em;color:var(--navy)}
+.card-label{margin-top:5px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;min-width:0}
+.card-label-t{font-size:13.5px;font-weight:700;letter-spacing:-.02em;color:var(--navy)}
+.holb{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:-.01em;padding:2px 6px;border-radius:999px;line-height:1.25;white-space:nowrap}
+.holb-hol{background:#FFF4D6;color:#8A5A00;border:1px solid #EAD08A}
+.holb-wk{background:#EEF2F9;color:#4B5E80;border:1px solid #D5DDEA}
+.holb-n{font-weight:700;opacity:.85}
+.holb-n::before{content:'· ';margin-right:0}
 .card-meta{margin-top:4px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;font-size:12.5px;font-weight:600;color:var(--sub);min-width:0}
 .card-meta .court{color:var(--ink);font-weight:700}
 .card-meta .sep{color:#C3CCD9}
@@ -255,6 +284,8 @@ button{font-family:inherit; color:inherit}
 .wday-head b{font-size:14px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
 .wday-head .wdn{font-size:12.5px;font-weight:700;color:var(--sub)}
 .wday-head .wcnt{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--faint);font-variant-numeric:tabular-nums}
+.wday-head .holb{align-self:center;margin-left:2px}
+#tasksFlag .holb{margin-right:5px}
 .wday.today .wday-head b{color:var(--red-ink)}
 .wday-empty{font-size:12px;font-weight:600;color:var(--faint);padding:4px 2px 2px}
 
@@ -335,6 +366,18 @@ button{font-family:inherit; color:inherit}
     </header>
 
     <main class="main">
+      <section class="scope" aria-label="업무 범위">
+        <div class="scope-seg" id="scopeSeg" role="tablist" aria-label="업무 범위 선택">
+          <button type="button" data-scope="mine" role="tab" aria-selected="false">내 업무</button>
+          <button type="button" data-scope="team" role="tab" aria-selected="false">우리 팀</button>
+          <button type="button" data-scope="all" role="tab" aria-selected="true" class="on">전체</button>
+        </div>
+        <div class="scope-pick" id="scopePick" hidden>
+          <label id="scopeLab" for="scopeSel">담당자</label>
+          <select id="scopeSel" aria-label="대상 선택"></select>
+        </div>
+        <div class="scope-hint" id="scopeHint" hidden></div>
+      </section>
       <div class="grid">
         <div class="col-a">
           <section class="summary" aria-label="임박 마감 요약">
@@ -367,7 +410,7 @@ button{font-family:inherit; color:inherit}
           </section>
 
           <section class="tasks-sec" aria-label="오늘 처리해야 할 업무">
-            <div class="sec-head"><h2 id="tasksTitle">오늘 처리해야 할 업무</h2><span class="sec-sub" id="tasksCount"></span></div>
+            <div class="sec-head"><h2 id="tasksTitle">오늘 처리해야 할 업무</h2><span class="sec-sub"><span id="tasksFlag"></span><span id="tasksCount"></span></span></div>
             <div id="tasksList" class="cards"></div>
             <div class="more-note" id="tasksMore" hidden></div>
           </section>
@@ -429,7 +472,7 @@ button{font-family:inherit; color:inherit}
       </div>
 
       <p class="safety">※ 법원 기일·제출기한은 반드시 법원 원본 통지 내용을 기준으로 담당자가 최종 확인해 주세요.</p>
-      <footer class="foot">읽기 전용 · 원본 시트는 수정되지 않습니다 · 시트 기준 시각 <span id="footUpd">—</span></footer>
+      <footer class="foot">읽기 전용 · 원본 시트는 수정되지 않습니다 · 시트 기준 시각 <span id="footUpd">—</span> · v1.1</footer>
     </main>
   </div>
 </div>
@@ -461,15 +504,20 @@ button{font-family:inherit; color:inherit}
   var MAJOR = { '보정':1, '집회':1, '개시':1, '인가':1 };
   var WD = ['일','월','화','수','목','금','토'];
 
+  var LS = { scope:'litcal_v11_scope', staff:'litcal_v11_staff', team:'litcal_v11_team' };
+
   var S = {
     data:null, demo:false, view:'month',
-    today:0, weekMon:0, defaultWeekMon:0, stripSel:0,
+    today:0, weekMon:0, defaultWeekMon:0, stripSel:0, weekIsNext:false,
     month:'', selDate:0,
-    team:'all', type:'all', staff:'', q:'',
-    byConv:[], byConvKey:''
+    team:'all', type:'all', q:'',
+    scope:'all', meStaff:'', meTeam:'',
+    holidays:{}
   };
 
   function $(id){ return document.getElementById(id); }
+  function lsGet(k){ try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function lsSet(k, v){ try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
   function pad2(n){ return (n < 10 ? '0' : '') + n; }
   function toDay(iso){
@@ -522,10 +570,37 @@ button{font-family:inherit; color:inherit}
 
   /* ---------- 데이터 필터 ---------- */
   function typeOf(e){ return e.type === '접수' ? '기타' : e.type; }
+  function teamByKey(k){
+    var ts = (S.data && S.data.teams) || [];
+    for (var i = 0; i < ts.length; i++) if (ts[i].key === k) return ts[i];
+    return null;
+  }
+  function teamName(key){ var t = teamByKey(key); return t ? (t.lawyer + ' ' + t.team) : key; }
+  function validStaff(name){
+    var sl = (S.data && S.data.staffList) || [];
+    for (var i = 0; i < sl.length; i++) if (sl[i].name === name) return true;
+    return false;
+  }
+  /* 업무 범위: 내 업무(송무 담당) / 우리 팀(팀·법무사) / 전체 */
+  function matchScope(e){
+    if (S.scope === 'mine') { if (!S.meStaff) return true; return String(e.staff || '') === S.meStaff; }
+    if (S.scope === 'team') { var t = teamByKey(S.meTeam); if (!t) return true; return e.lawyer === t.lawyer; }
+    return true;
+  }
+  function scopedEvents(){
+    var out = [], evs = (S.data && S.data.events) || [];
+    for (var i = 0; i < evs.length; i++) if (matchScope(evs[i])) out.push(evs[i]);
+    return out;
+  }
+  function scopeLabel(){
+    if (S.scope === 'mine' && S.meStaff) return '내 업무 · ' + S.meStaff;
+    if (S.scope === 'team' && S.meTeam) return '우리 팀 · ' + teamName(S.meTeam);
+    return '전체';
+  }
   function matchTeam(e){
+    if (S.scope !== 'all') return true;         /* 우리 팀은 범위 토글이 법무사(팀) 필터를 대신한다 */
     if (S.team === 'all') return true;
-    var t = null, ts = (S.data.teams || []);
-    for (var i = 0; i < ts.length; i++) if (ts[i].key === S.team) t = ts[i];
+    var t = teamByKey(S.team);
     return !!t && e.lawyer === t.lawyer;
   }
   function matchType(e){
@@ -540,16 +615,44 @@ button{font-family:inherit; color:inherit}
     for (var i = 0; i < toks.length; i++) { var t = norm(toks[i]); if (t && hay.indexOf(t) < 0) return false; }
     return true;
   }
-  function matchStaff(e){
-    if (!S.staff) return true;
-    return String(e.staff || '') === S.staff;
-  }
-  function pass(e){ return matchTeam(e) && matchType(e) && matchStaff(e) && matchQ(e); }
+  function pass(e){ return matchScope(e) && matchTeam(e) && matchType(e) && matchQ(e); }
   function filtered(){
-    var out = [], evs = S.data.events || [];
+    var out = [], evs = (S.data && S.data.events) || [];
     for (var i = 0; i < evs.length; i++) if (pass(evs[i])) out.push(evs[i]);
     return out;
   }
+
+  /* ---------- 공휴일·주말 확인 배지 ---------- */
+  function holidayInfo(day){
+    var name = (S.holidays || {})[isoOf(day)];
+    if (name) return { kind:'holiday', name:name };
+    var w = dowOf(day);
+    if (w === 6) return { kind:'weekend', name:'토요일' };
+    if (w === 0) return { kind:'weekend', name:'일요일' };
+    return null;
+  }
+  function holBadgeHTML(h){
+    if (!h) return '';
+    if (h.kind === 'holiday') return '<span class="holb holb-hol">공휴일 확인<span class="holb-n">' + esc(h.name) + '</span></span>';
+    return '<span class="holb holb-wk">주말 확인</span>';
+  }
+
+  /* ---------- 요약 계산 (업무 범위 기준) ---------- */
+  function summarize(list){
+    var o = { urgentToday:0, dueIn3Days:0, dueIn7Days:0, overdue:0, hearingUpcoming:0, total:0 };
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i]; o.total++;
+      if (e.due) {
+        if (e.dDay === 0) o.urgentToday++;
+        if (e.dDay > 0 && e.dDay <= 3) o.dueIn3Days++;
+        if (e.dDay > 0 && e.dDay <= 7) o.dueIn7Days++;
+        if (e.overdue) o.overdue++;
+      }
+      if (e.type === '집회' && e.dDay >= 0 && !e.canceled) o.hearingUpcoming++;
+    }
+    return o;
+  }
+  function curSummary(){ return summarize(scopedEvents()); }
   function byDate(list){
     var m = {};
     for (var i = 0; i < list.length; i++) {
@@ -601,7 +704,7 @@ button{font-family:inherit; color:inherit}
     h += '<span class="card-name">' + esc(e.name) + '</span>';
     if (dd.t) h += '<span class="dday ' + dd.cls + '">' + esc(dd.t) + '</span>';
     h += '</div>';
-    h += '<div class="card-label">' + esc(e.label) + '</div>';
+    h += '<div class="card-label"><span class="card-label-t">' + esc(e.label) + '</span>' + holBadgeHTML(holidayInfo(toDay(e.date))) + '</div>';
     h += '<div class="card-meta">';
     h += '<span class="court">' + esc(e.court) + '</span>';
     if (e.caseNo) {
@@ -633,17 +736,59 @@ button{font-family:inherit; color:inherit}
     S.today = toDay(d.today);
     var w = dowOf(S.today);
     var mon = mondayOf(S.today);
-    if (w === 6 || w === 0) mon += 7;           /* 주말이면 다음 주 월~금을 '이번 주 주요 일정'으로 */
+    S.weekIsNext = (w === 6 || w === 0);       /* 토·일이면 다음 주 월~금이 기본 주간 스트립 */
+    if (S.weekIsNext) mon += 7;
     S.defaultWeekMon = mon;
     S.weekMon = mon;
     S.stripSel = (S.today >= mon && S.today <= mon + 4) ? S.today : mon;
     S.month = monthOf(S.today);
     S.selDate = S.today;
-    S.team = 'all'; S.type = 'all'; S.staff = ''; S.q = '';
+    S.team = 'all'; S.type = 'all'; S.q = '';
+    S.holidays = d.holidays || {};
+    /* 업무 범위·선택 기억(localStorage) — 기본값은 전체 */
+    S.scope = 'all'; S.meStaff = ''; S.meTeam = '';
+    var sc = lsGet(LS.scope), st = lsGet(LS.staff), tm = lsGet(LS.team);
+    if (st && validStaff(st)) S.meStaff = st;
+    if (tm && teamByKey(tm)) S.meTeam = tm;
+    if (sc === 'mine' && S.meStaff) S.scope = 'mine';
+    else if (sc === 'team' && S.meTeam) S.scope = 'team';
     try {
       var qs = new URLSearchParams(location.search || '');
       if (qs.get('view') === 'week') S.view = 'week';
     } catch (e) {}
+  }
+
+  /* ---------- 렌더: 업무 범위 토글 ---------- */
+  function renderScope(){
+    var seg = $('scopeSeg').querySelectorAll('button');
+    for (var i = 0; i < seg.length; i++) {
+      var on = seg[i].getAttribute('data-scope') === S.scope;
+      seg[i].classList.toggle('on', on);
+      seg[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    var pick = $('scopePick'), sel = $('scopeSel'), hint = $('scopeHint');
+    if (S.scope === 'all') { pick.hidden = true; hint.hidden = true; return; }
+    pick.hidden = false;
+    var h = '';
+    if (S.scope === 'mine') {
+      $('scopeLab').textContent = '담당자';
+      h += '<option value="">이름 선택</option>';
+      var sl = S.data.staffList || [];
+      for (var a = 0; a < sl.length; a++) h += '<option value="' + esc(sl[a].name) + '">' + esc(sl[a].name) + ' · ' + esc(sl[a].team) + ' (' + sl[a].total + '건)</option>';
+      sel.setAttribute('aria-label', '송무 담당자 선택');
+      hint.textContent = '이름을 선택하면 그 담당자 업무만 보입니다.';
+      hint.hidden = !!S.meStaff;
+    } else {
+      $('scopeLab').textContent = '팀';
+      h += '<option value="">팀 선택</option>';
+      var ts = S.data.teams || [];
+      for (var b = 0; b < ts.length; b++) h += '<option value="' + esc(ts[b].key) + '">' + esc(ts[b].team) + ' · ' + esc(ts[b].lawyer) + '</option>';
+      sel.setAttribute('aria-label', '팀 선택');
+      hint.textContent = '팀을 선택하면 그 팀 업무만 보입니다.';
+      hint.hidden = !!S.meTeam;
+    }
+    sel.innerHTML = h;
+    sel.value = S.scope === 'mine' ? S.meStaff : S.meTeam;
   }
 
   /* ---------- 렌더: 헤더 ---------- */
@@ -665,9 +810,9 @@ button{font-family:inherit; color:inherit}
     return m ? (parseInt(m[2], 10) + '월 ' + parseInt(m[3], 10) + '일 ' + m[4] + ':' + m[5]) : String(s || '');
   }
 
-  /* ---------- 렌더: 요약 카드 ---------- */
+  /* ---------- 렌더: 요약 카드 (업무 범위 기준) ---------- */
   function renderSummary(){
-    var s = S.data.summary || {};
+    var s = curSummary();
     $('nToday').textContent = s.urgentToday || 0;
     $('nDue7').textContent = s.dueIn7Days || 0;
     $('nHearing').textContent = s.hearingUpcoming || 0;
@@ -678,47 +823,54 @@ button{font-family:inherit; color:inherit}
     $('sumOverdue').classList.toggle('zero', !s.overdue);
   }
 
-  /* ---------- 렌더: 이번 주 스트립 + 오늘 처리할 업무 ---------- */
+  /* ---------- 렌더: 주요 일정 스트립 + 처리할 업무 ---------- */
+  function stripTitleText(){
+    if (S.weekMon === S.defaultWeekMon) return S.weekIsNext ? '다음 주 주요 일정' : '이번 주 주요 일정';
+    if (S.weekMon === S.defaultWeekMon + 7) return '다음 주 주요 일정';
+    if (S.weekMon === S.defaultWeekMon - 7) return '지난 주 주요 일정';
+    return '선택한 주 주요 일정';
+  }
   function renderStrip(){
     var list = filtered();
     var bd = byDate(list);
     var h = '';
     for (var i = 0; i < 5; i++) {
       var day = S.weekMon + i;
-      var evs = (bd[day] || []).filter(isMajor);
-      var cls = 'strip-cell' + (day === S.stripSel ? ' on' : '') + (day === S.today ? ' today' : '');
-      h += '<button type="button" class="' + cls + '" data-day="' + day + '" aria-pressed="' + (day === S.stripSel ? 'true' : 'false') + '">';
+      var evs = bd[day] || [];                       /* 상세 목록과 같은 모집단(스코프·필터 전체) → 건수 100% 일치 */
+      var hi = holidayInfo(day);
+      var cls = 'strip-cell' + (day === S.stripSel ? ' on' : '') + (day === S.today ? ' today' : '') + (hi ? ' hol' : '');
+      h += '<button type="button" class="' + cls + '" data-day="' + day + '" aria-pressed="' + (day === S.stripSel ? 'true' : 'false') + '" title="' + esc(hi ? (hi.kind === 'holiday' ? (hi.name + ' · 공휴일') : '주말') : '') + '">';
       h += '<span class="wd">' + WD[dowOf(day)] + '</span><span class="dd">' + dt(day).getUTCDate() + '</span><span class="cn">' + evs.length + '건</span>';
       h += '</button>';
     }
     $('strip').innerHTML = h;
     $('stripRange').textContent = shortMD(S.weekMon) + ' – ' + shortMD(S.weekMon + 4);
-    $('stripTitle').textContent = (S.weekMon === S.defaultWeekMon) ? '이번 주 주요 일정' : '선택한 주 주요 일정';
+    $('stripTitle').textContent = stripTitleText();
 
-    /* 오늘 처리해야 할 업무 (선택한 날 · 주요 기일) */
-    var sel = (bd[S.stripSel] || []).filter(isMajor);
-    sel = sortDay(sel);
+    /* 선택한 날 업무 (스트립·월간 목록과 같은 모집단) */
+    var sel = sortDay(bd[S.stripSel] || []);
     $('tasksTitle').textContent = (S.stripSel === S.today) ? '오늘 처리해야 할 업무' : (koMDW(S.stripSel) + ' 처리할 업무');
+    $('tasksFlag').innerHTML = holBadgeHTML(holidayInfo(S.stripSel));
     $('tasksCount').textContent = sel.length + '건';
-    $('tasksList').innerHTML = cardsHTML(sel, { empty: '이 날은 주요 기일이 없습니다.' });
-    var allCnt = (bd[S.stripSel] || []).length;
-    var more = $('tasksMore');
-    if (allCnt > sel.length) { more.hidden = false; more.textContent = '이 날 전체 일정 ' + allCnt + '건 (기타 일정 ' + (allCnt - sel.length) + '건은 월간 달력에서 확인)'; }
-    else { more.hidden = true; }
+    $('tasksList').innerHTML = cardsHTML(sel, { empty: '이 날은 일정이 없습니다.' });
+    $('tasksMore').hidden = true;
   }
 
   /* ---------- 렌더: 필터 칩 ---------- */
   function renderChips(){
     var d = S.data, teams = d.teams || [];
+    var lc = $('lawyerChips');
+    lc.hidden = (S.scope !== 'all');             /* 우리 팀 범위에서는 팀 선택이 법무사 칩을 대신 */
     var h = '<button type="button" class="chip' + (S.team === 'all' ? ' active' : '') + '" data-team="all" aria-pressed="' + (S.team === 'all') + '">전체</button>';
     for (var i = 0; i < teams.length; i++) {
       var t = teams[i];
       h += '<button type="button" class="chip' + (S.team === t.key ? ' active' : '') + '" data-team="' + esc(t.key) + '" aria-pressed="' + (S.team === t.key) + '">' + esc(t.lawyer) + '<span class="cn">' + esc(t.team) + '</span></button>';
     }
-    $('lawyerChips').innerHTML = h;
+    lc.innerHTML = h;
 
-    var bt = (d.summary && d.summary.byType) || {};
-    var total = (d.summary && d.summary.totalEvents) || (d.events || []).length;
+    var sc = scopedEvents(), bt = {};
+    for (var z = 0; z < sc.length; z++) { var ty0 = typeOf(sc[z]); bt[ty0] = (bt[ty0] || 0) + 1; }
+    var total = sc.length;
     var th = '<button type="button" class="chip' + (S.type === 'all' ? ' active' : '') + '" data-type="all" aria-pressed="' + (S.type === 'all') + '">전체<span class="cn">' + total + '</span></button>';
     for (var j = 0; j < TYPES.length; j++) {
       var ty = TYPES[j], cnt = (bt[ty] || 0) + (ty === '기타' ? (bt['접수'] || 0) : 0);
@@ -726,17 +878,12 @@ button{font-family:inherit; color:inherit}
         + '<span class="tdot" style="background:' + TCOL[ty] + '"></span>' + ty + '<span class="cn">' + cnt + '</span></button>';
     }
     $('typeChips').innerHTML = th;
-
-    var af = $('activeFilter');
-    if (S.staff) {
-      af.hidden = false;
-      af.innerHTML = '<span class="act-pill">담당 필터 · ' + esc(S.staff) + ' <button type="button" id="staffClear">해제</button></span>';
-    } else { af.hidden = true; af.innerHTML = ''; }
+    $('activeFilter').hidden = true; $('activeFilter').innerHTML = '';
   }
 
-  /* ---------- 렌더: 담당자·팀별 업무량 (이번 주 기준) ---------- */
+  /* ---------- 렌더: 담당자·팀별 업무량 (이번 주 기준 · 업무 범위 반영) ---------- */
   function weekEventsForWorkload(){
-    var out = [], evs = S.data.events || [];
+    var out = [], evs = scopedEvents();
     for (var i = 0; i < evs.length; i++) {
       var dd = toDay(evs[i].date);
       if (dd >= S.defaultWeekMon && dd <= S.defaultWeekMon + 6 && isMajor(evs[i])) out.push(evs[i]);
@@ -764,7 +911,7 @@ button{font-family:inherit; color:inherit}
     var h = '';
     for (t = 0; t < teams.length; t++) {
       var tm = teams[t], n = tc[tm.lawyer] || 0;
-      var on = S.team === tm.key;
+      var on = (S.scope === 'team' && S.meTeam === tm.key);
       h += '<button type="button" class="wl-row' + (on ? ' on' : '') + '" data-wl-team="' + esc(tm.key) + '">'
         + '<span class="wl-name">' + esc(tm.lawyer) + '<small>' + esc(tm.team) + '</small></span>'
         + '<span class="wl-bar"><i style="width:' + Math.round(n / maxT * 100) + '%"></i></span>'
@@ -774,20 +921,15 @@ button{font-family:inherit; color:inherit}
     var h2 = '';
     for (var j = 0; j < st.length; j++) {
       var s2 = st[j];
-      var on2 = S.staff === s2.name;
+      var on2 = (S.scope === 'mine' && S.meStaff === s2.name);
       h2 += '<button type="button" class="wl-row' + (on2 ? ' on' : '') + '" data-wl-staff="' + esc(s2.name) + '">'
         + '<span class="wl-name">' + esc(s2.name) + '<small>' + esc(s2.team) + '</small></span>'
         + '<span class="wl-bar"><i style="width:' + Math.round(s2.n / maxS * 100) + '%"></i></span>'
         + '<span class="wl-cnt">' + s2.n + '건</span></button>';
     }
     $('wlStaff').innerHTML = h2 || '<div class="empty">이번 주 담당 일정이 없습니다.</div>';
-    $('wlSub').textContent = '이번 주 ' + shortMD(S.defaultWeekMon) + '–' + shortMD(S.defaultWeekMon + 6) + ' · 총 ' + evs.length + '건';
-    $('btnHandover').textContent = '인수인계 문구 복사' + (S.staff ? (' · ' + S.staff) : (S.team !== 'all' ? (' · ' + teamName(S.team)) : ''));
-  }
-  function teamName(key){
-    var ts = S.data.teams || [];
-    for (var i = 0; i < ts.length; i++) if (ts[i].key === key) return ts[i].lawyer + ' ' + ts[i].team;
-    return key;
+    $('wlSub').textContent = (S.weekIsNext ? '다음 주 ' : '이번 주 ') + shortMD(S.defaultWeekMon) + '–' + shortMD(S.defaultWeekMon + 6) + ' · 총 ' + evs.length + '건';
+    $('btnHandover').textContent = '인수인계 문구 복사' + (S.scope === 'mine' && S.meStaff ? (' · ' + S.meStaff) : (S.scope === 'team' && S.meTeam ? (' · ' + teamName(S.meTeam)) : ''));
   }
 
   /* ---------- 렌더: 월간 ---------- */
@@ -826,9 +968,10 @@ button{font-family:inherit; color:inherit}
     $('monthGrid').innerHTML = cells;
     $('monthGrid').setAttribute('data-total', String(total));
 
-    /* 선택한 날 목록 */
+    /* 선택한 날 목록 (스트립·주간과 같은 모집단) */
     var sel = sortDay(bd[S.selDate] || []);
-    $('dayListTitle').textContent = koMDW(S.selDate);
+    var dh = holidayInfo(S.selDate);
+    $('dayListTitle').textContent = koMDW(S.selDate) + (dh ? ' · ' + (dh.kind === 'holiday' ? dh.name : '주말') : '');
     $('dayListCount').textContent = sel.length + '건';
     $('dayList').innerHTML = cardsHTML(sel, { empty: '이 날은 일정이 없습니다.' });
   }
@@ -843,7 +986,7 @@ button{font-family:inherit; color:inherit}
       var day = a + i;
       var evs = sortDay(bd[day] || []);
       h += '<div class="wday' + (day === S.today ? ' today' : '') + '" data-day="' + day + '">';
-      h += '<div class="wday-head"><b>' + koMD(day) + '</b><span class="wdn">' + WD[dowOf(day)] + '요일' + (day === S.today ? ' · 오늘' : '') + '</span><span class="wcnt">' + evs.length + '건</span></div>';
+      h += '<div class="wday-head"><b>' + koMD(day) + '</b><span class="wdn">' + WD[dowOf(day)] + '요일' + (day === S.today ? ' · 오늘' : '') + '</span>' + holBadgeHTML(holidayInfo(day)) + '<span class="wcnt">' + evs.length + '건</span></div>';
       if (evs.length) h += '<div class="cards">' + cardsHTML(evs, {}) + '</div>';
       else h += '<div class="wday-empty">일정이 없습니다.</div>';
       h += '</div>';
@@ -865,6 +1008,7 @@ button{font-family:inherit; color:inherit}
   /* ---------- 렌더: 전체 ---------- */
   function render(){
     renderHeader();
+    renderScope();
     renderSummary();
     renderChips();
     renderStrip();
@@ -897,7 +1041,7 @@ button{font-family:inherit; color:inherit}
   };
   function openQuick(key){
     var q = QUICK[key]; if (!q) return;
-    var evs = S.data.events || [], list = [];
+    var evs = scopedEvents(), list = [];
     for (var i = 0; i < evs.length; i++) if (q.test(evs[i])) list.push(evs[i]);
     if (q.sort === 'dateAsc') list.sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : TYPES.indexOf(typeOf(a)) - TYPES.indexOf(typeOf(b)); });
     else if (q.sort === 'dateDesc') list.sort(function(a, b){ return a.date > b.date ? -1 : a.date < b.date ? 1 : 0; });
@@ -905,8 +1049,8 @@ button{font-family:inherit; color:inherit}
     $('sheetTitle').textContent = q.title;
     $('sheetCount').textContent = list.length + '건';
     $('sheetNote').textContent = (key === 'overdue')
-      ? '기한이 지났는데 시트상 완료 기록이 없어 확인이 필요한 일정 · 시트 기준 완료 확인 필요'
-      : '전체 일정 기준 (현재 필터와 무관)';
+      ? ('기한이 지났는데 시트상 완료 기록이 없어 확인이 필요한 일정 · 시트 기준 완료 확인 필요' + (S.scope !== 'all' && (S.meStaff || S.meTeam) ? ' · ' + scopeLabel() : ''))
+      : (scopeLabel() + ' 기준 (현재 유형·검색 필터와 무관)');
     var h = '';
     if (key === 'due7' || key === 'overdue' || key === 'hearing') {
       for (var j = 0; j < list.length; j++) {
@@ -956,13 +1100,14 @@ button{font-family:inherit; color:inherit}
     return 'D+' + (-e.dDay);
   }
   function buildBriefing(){
-    var s = S.data.summary || {}, todayIso = isoOf(S.today);
+    var s = curSummary(), todayIso = isoOf(S.today);
     var lines = [];
     lines.push('[THE L 송무 기일 브리핑] ' + todayIso);
+    if (S.scope !== 'all' && (S.meStaff || S.meTeam)) lines.push('· 범위: ' + scopeLabel());
     lines.push('· 오늘 마감 ' + (s.urgentToday || 0) + '건');
     lines.push('· D-3 임박 ' + (s.dueIn3Days || 0) + '건');
     lines.push('· 기한 경과 확인 ' + (s.overdue || 0) + '건');
-    var top = briefTop(S.data.events || []);
+    var top = briefTop(scopedEvents());
     if (top.length) {
       lines.push('· 핵심 일정 상위 ' + top.length + '건');
       for (var i = 0; i < top.length; i++) {
@@ -981,15 +1126,14 @@ button{font-family:inherit; color:inherit}
     for (var i = 0; i < evs.length; i++) {
       var e = evs[i], d = toDay(e.date);
       if (d < a || d > b || !isMajor(e)) continue;
-      if (S.staff) { if (String(e.staff || '') !== S.staff) continue; }
-      else if (S.team !== 'all') { if (!matchTeam(e)) continue; }
+      if (!matchScope(e)) continue;
       list.push(e);
     }
     list.sort(function(x, y){
       if (x.date !== y.date) return x.date < y.date ? -1 : 1;
       return TYPES.indexOf(typeOf(x)) - TYPES.indexOf(typeOf(y));
     });
-    var who = S.staff ? (S.staff + (list.length ? (' (' + list[0].team + ' · ' + list[0].lawyer + ')') : '')) : (S.team !== 'all' ? teamName(S.team) : '전체');
+    var who = (S.scope === 'mine' && S.meStaff) ? (S.meStaff + (list.length ? (' (' + list[0].team + ' · ' + list[0].lawyer + ')') : '')) : ((S.scope === 'team' && S.meTeam) ? teamName(S.meTeam) : '전체');
     var lines = [];
     lines.push('[THE L 송무 인수인계] ' + shortMD(a) + '(' + WD[dowOf(a)] + ') ~ ' + shortMD(b) + '(' + WD[dowOf(b)] + ')');
     lines.push('담당: ' + who);
@@ -1005,6 +1149,23 @@ button{font-family:inherit; color:inherit}
 
   /* ---------- 이벤트 연결 ---------- */
   function bind(){
+    $('scopeSeg').addEventListener('click', function(ev){
+      var b = ev.target.closest ? ev.target.closest('button[data-scope]') : null;
+      if (!b) return;
+      var sc = b.getAttribute('data-scope');
+      if (sc === S.scope) return;
+      S.scope = sc;
+      if (sc === 'all') { S.team = 'all'; lsSet(LS.scope, 'all'); }
+      else if (sc === 'team') { if (!teamByKey(S.meTeam)) S.meTeam = ''; lsSet(LS.scope, 'team'); }
+      else { if (!validStaff(S.meStaff)) S.meStaff = ''; lsSet(LS.scope, 'mine'); }
+      render();
+    });
+    $('scopeSel').addEventListener('change', function(){
+      var v = this.value || '';
+      if (S.scope === 'mine') { S.meStaff = v; if (v) { lsSet(LS.staff, v); lsSet(LS.scope, 'mine'); } }
+      else if (S.scope === 'team') { S.meTeam = v; if (v) { lsSet(LS.team, v); lsSet(LS.scope, 'team'); } }
+      render();
+    });
     $('viewSeg').addEventListener('click', function(ev){
       var b = ev.target.closest ? ev.target.closest('button[data-view]') : null;
       if (!b) return;
@@ -1029,9 +1190,6 @@ button{font-family:inherit; color:inherit}
     $('typeChips').addEventListener('click', function(ev){
       var b = ev.target.closest ? ev.target.closest('.chip') : null; if (!b) return;
       S.type = b.getAttribute('data-type'); renderChips(); renderStrip(); renderMain();
-    });
-    $('activeFilter').addEventListener('click', function(ev){
-      if (ev.target && ev.target.id === 'staffClear') { S.staff = ''; renderChips(); renderStrip(); renderWorkload(); renderMain(); }
     });
     $('q').addEventListener('input', function(){
       S.q = this.value || '';
@@ -1065,16 +1223,18 @@ button{font-family:inherit; color:inherit}
     $('wlTeams').addEventListener('click', function(ev){
       var b = ev.target.closest ? ev.target.closest('.wl-row') : null; if (!b) return;
       var k = b.getAttribute('data-wl-team');
-      S.team = (S.team === k) ? 'all' : k; S.staff = '';
+      if (S.scope === 'team' && S.meTeam === k) { S.scope = 'all'; S.team = 'all'; lsSet(LS.scope, 'all'); }
+      else { S.scope = 'team'; S.meTeam = k; S.team = 'all'; lsSet(LS.team, k); lsSet(LS.scope, 'team'); }
       S.view = 'week'; S.weekMon = S.defaultWeekMon;
-      renderChips(); renderStrip(); renderWorkload(); renderMain();
+      render();
     });
     $('wlStaff').addEventListener('click', function(ev){
       var b = ev.target.closest ? ev.target.closest('.wl-row') : null; if (!b) return;
       var nm = b.getAttribute('data-wl-staff');
-      S.staff = (S.staff === nm) ? '' : nm; S.team = 'all';
+      if (S.scope === 'mine' && S.meStaff === nm) { S.scope = 'all'; lsSet(LS.scope, 'all'); }
+      else { S.scope = 'mine'; S.meStaff = nm; lsSet(LS.staff, nm); lsSet(LS.scope, 'mine'); }
       S.view = 'week'; S.weekMon = S.defaultWeekMon;
-      renderChips(); renderStrip(); renderWorkload(); renderMain();
+      render();
     });
     $('btnHandover').addEventListener('click', function(){
       copyText(buildHandover(), '인수인계 문구를 복사했습니다');
