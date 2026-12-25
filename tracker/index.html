@@ -143,17 +143,61 @@
     font-size: 12.5px; font-weight: 600; color: #CBD5E1; letter-spacing: -.01em; line-height: 1.45;
   }
 
-  .hero-badges { margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px; position: relative; z-index: 1; }
-  .gumji-badge {
-    display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 11px;
-    border-radius: 999px; font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap;
-    border: 1px solid transparent;
-  }
-  .gumji-badge[data-status="done"] { background: rgba(16, 185, 129, .16); border-color: rgba(52, 211, 153, .4); color: #A7F3D0; }
-  .gumji-badge[data-status="progress"] { background: rgba(245, 196, 81, .16); border-color: rgba(245, 196, 81, .42); color: #FDE68A; }
-  .gumji-badge[data-status="notice"] { background: rgba(148, 163, 184, .16); border-color: rgba(148, 163, 184, .4); color: #E2E8F0; }
-  .gumji-badge[data-status="none"] { background: rgba(148, 163, 184, .12); border-color: rgba(148, 163, 184, .28); color: #CBD5E1; }
-  .gumji-badge em { font-style: normal; opacity: .85; font-weight: 700; }
+  /* ===== V2.2: 최상단 고객·사건번호 카드 / 섹션 제목 ===== */
+  .case-card { background: #fff; border-radius: 20px; padding: 14px 15px 13px; border: 1px solid rgba(15, 23, 42, .06); box-shadow: 0 4px 14px rgba(15, 23, 42, .05); }
+  .case-who { margin: 0; font-size: 16.5px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; line-height: 1.35; }
+  .case-label { margin: 10px 0 0; display: flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 800; color: var(--muted); letter-spacing: -.01em; }
+  .case-tag { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 999px; background: #FEF3C7; color: var(--gold-deep); font-size: 11px; font-weight: 800; }
+  .case-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
+  .case-no { margin: 0; min-width: 0; font-size: 21px; font-weight: 900; color: var(--ink); letter-spacing: -.03em; line-height: 1.3; }
+  .case-no.pending { font-size: 16.5px; font-weight: 800; color: var(--muted); letter-spacing: -.02em; }
+  .copy-btn { flex: none; height: 36px; padding: 0 14px; border-radius: 11px; border: 1.5px solid #CBD5E1; background: #fff; color: var(--ink); font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; cursor: pointer; }
+  .copy-btn:active { transform: scale(.97); }
+  .sec-title { margin: 0; font-size: 15px; font-weight: 900; color: var(--ink); letter-spacing: -.02em; line-height: 1.35; }
+  .stack { display: flex; flex-direction: column; gap: 8px; }
+
+  /* ===== V2.2: 종료 상태 안내 화면 (기각 · 취하 · 수임계약 해지 · 종결) ===== */
+  .terminal-card { border-radius: 20px; padding: 17px 15px 15px; border: 1px solid #CBD5E1; background: linear-gradient(165deg, #FFFFFF 0%, #F1F5F9 100%); box-shadow: 0 6px 18px rgba(15, 23, 42, .08); }
+  .terminal-head { display: flex; gap: 11px; align-items: flex-start; }
+  .terminal-icon { flex: none; width: 44px; height: 44px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 21px; background: #0F172A; color: var(--gold); }
+  .terminal-kicker { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--muted); letter-spacing: -.01em; }
+  .terminal-title { margin: 2px 0 0; font-size: 20px; font-weight: 900; line-height: 1.35; letter-spacing: -.03em; color: var(--ink); }
+  .terminal-text { margin: 11px 0 0; font-size: 14.5px; font-weight: 600; line-height: 1.6; color: #334155; letter-spacing: -.01em; }
+  .terminal-date { margin: 8px 0 0; font-size: 13.5px; font-weight: 800; color: #334155; letter-spacing: -.01em; }
+  .terminal-contact { margin-top: 13px; padding: 11px 12px 10px; border-radius: 12px; background: rgba(245, 196, 81, .16); border: 1px solid rgba(245, 196, 81, .4); }
+  .terminal-contact-title { margin: 0; font-size: 14px; font-weight: 800; color: #7C4A03; letter-spacing: -.015em; }
+  .terminal-contact-text { margin: 3px 0 0; font-size: 13.5px; font-weight: 600; color: #7C4A03; line-height: 1.5; }
+
+  /* ===== V2.2: 약정서 미서명 최우선 카드 ===== */
+  .unsigned-card { border-radius: 18px; padding: 15px 14px 14px; border: 1px solid #FDBA74; background: linear-gradient(160deg, #FFF7ED 0%, #FEF3C7 100%); }
+  .unsigned-card.pop { animation: bannerIn .38s ease; }
+  .unsigned-head { display: flex; gap: 11px; align-items: flex-start; }
+  .unsigned-icon { flex: none; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 19px; background: #FED7AA; }
+  .unsigned-body { flex: 1; min-width: 0; }
+  .unsigned-title { margin: 0; font-size: 18px; font-weight: 900; line-height: 1.35; letter-spacing: -.025em; color: #9A3412; }
+  .unsigned-text { margin: 4px 0 0; font-size: 14.5px; font-weight: 700; line-height: 1.5; letter-spacing: -.015em; color: #9A3412; }
+  .unsigned-date { margin: 6px 0 0; font-size: 13.5px; font-weight: 800; color: #92400E; letter-spacing: -.01em; }
+
+  /* ===== V2.2: 금지명령 배지 (밝은 카드용) ===== */
+  .gumji-pill { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 2px 4px; min-height: 28px; padding: 3px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; border: 1px solid transparent; }
+  .gumji-pill[data-status="done"] { background: #D1FAE5; border-color: #6EE7B7; color: #065F46; }
+  .gumji-pill[data-status="progress"] { background: #FEF3C7; border-color: #FCD34D; color: #92400E; }
+  .gumji-pill[data-status="notice"] { background: #E2E8F0; border-color: #CBD5E1; color: #334155; }
+  .gumji-pill[data-status="none"] { background: #F1F5F9; border-color: #E2E8F0; color: #64748B; }
+  .gumji-pill em { font-style: normal; font-weight: 800; opacity: .9; }
+
+  /* ===== V2.2: 지금까지 처리한 업무 (세로 타임라인) ===== */
+  .timeline { list-style: none; margin: 2px 0 0; padding: 0; }
+  .tl-item { position: relative; display: flex; gap: 11px; padding: 0 0 15px; }
+  .tl-item:last-child { padding-bottom: 2px; }
+  .tl-item:not(:last-child)::before { content: ""; position: absolute; left: 11px; top: 24px; bottom: -2px; width: 2px; background: #BBF7D0; border-radius: 2px; }
+  .tl-dot { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #16A34A; color: #fff; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; box-shadow: 0 0 0 3px #DCFCE7; }
+  .tl-body { flex: 1; min-width: 0; }
+  .tl-date { margin: 0; font-size: 15px; font-weight: 900; color: var(--ink); letter-spacing: -.02em; line-height: 1.4; }
+  .tl-title { margin: 1px 0 0; font-size: 14.5px; font-weight: 600; color: #334155; letter-spacing: -.015em; line-height: 1.5; }
+
+  /* ===== V2.2: 장기 대기 공식 통계 1줄 ===== */
+  .wait-stat { margin: 9px 0 0; font-size: 11.5px; font-weight: 700; color: #475569; line-height: 1.5; letter-spacing: -.01em; }
 
   .hero-dates { margin: 10px 0 0; padding-top: 9px; border-top: 1px solid rgba(255, 255, 255, .1); position: relative; z-index: 1; display: flex; flex-direction: column; gap: 3px; }
   .hero-date-line { margin: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 12.5px; color: #CBD5E1; letter-spacing: -.01em; }
@@ -230,11 +274,6 @@
   .tile.wide { grid-column: 1 / -1; }
   .tile-label { margin: 0; display: flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 800; color: var(--muted); letter-spacing: -.01em; }
   .tile-val { margin: 4px 0 0; font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.45; letter-spacing: -.015em; }
-  .dates-title { margin: 12px 0 0; font-size: 12.5px; font-weight: 800; color: var(--muted); letter-spacing: -.01em; }
-  .date-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
-  .date-chip { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 10px; border-radius: 999px; background: #F0FDF4; border: 1px solid #BBF7D0; color: #166534; font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
-  .date-chip b { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: #10B981; color: #fff; font-size: 10px; font-weight: 900; }
-  .date-chip em { font-style: normal; color: #047857; font-weight: 800; }
   .faq-list { margin-top: 10px; }
   .faq { border-top: 1px solid #EEF2F6; }
   .faq summary {
@@ -366,16 +405,25 @@
     <!-- ===== 결과 (실데이터 / 예시) ===== -->
     <section id="view-result" hidden>
 
-      <!-- 실시간 진행 카드 (히어로) -->
+      <!-- 1) 최상단: 고객 성함 + 법원·사건번호 강조 카드 + 복사 -->
+      <section class="case-card" id="case-card" aria-label="고객 및 사건번호">
+        <p class="case-who" id="hero-who">홍길동 님의 개인회생</p>
+        <p class="case-label">⚖️ 법원 · 사건번호 <span class="case-tag" id="case-demo-tag" hidden>가상 예시</span></p>
+        <div class="case-row">
+          <p class="case-no" id="case-no">서울 2026개회000000</p>
+          <button type="button" class="copy-btn" id="btn-copy-case" aria-label="사건번호 복사">복사</button>
+        </div>
+      </section>
+
+      <!-- 2) 현재 사건 진행 단계 (딥네이비 6단계 스텝퍼 + 한글 날짜) -->
       <section class="hero" id="hero" aria-label="사건 진행 현황">
         <div class="hero-top">
-          <p class="hero-who" id="hero-who">홍길동 님의 개인회생</p>
+          <p class="hero-who" id="hero-caption">현재 진행 상황</p>
           <span class="live-pill"><span class="live-dot" aria-hidden="true"></span>실시간</span>
         </div>
         <p class="hero-status">
           <span>현재</span><span class="num" id="hero-step">4/6단계</span><span class="sep">·</span><span class="st" id="hero-status">법원 접수 완료</span>
         </p>
-        <p class="case-no" id="case-no">사건번호 서울 2026개회000000</p>
 
         <ol class="stepper" id="stepper" aria-label="6단계 진행 스텝">
           <li><button type="button" class="step-dot" data-step="1" aria-label="1단계 상담·계약"><span class="dot">1</span><span class="step-label">상담·계약</span></button></li>
@@ -387,13 +435,26 @@
         </ol>
         <p class="hero-note"><span aria-hidden="true">ℹ️</span><span>인가결정 이후에도 변제 수행 및 면책 절차가 이어집니다.</span></p>
 
-        <div class="hero-badges">
-          <span class="gumji-badge" id="gumji-badge" data-status="done">🛡️ 금지명령: <b id="gumji-label">결정 완료</b><em id="gumji-date"></em></span>
-        </div>
-
         <div class="hero-dates">
           <p class="hero-date-line"><span>최근 사건 진행일</span><b id="last-change">—</b></p>
           <p class="hero-date-line"><span>정보 업데이트 시간</span><b id="fetched-at">—</b></p>
+        </div>
+      </section>
+
+      <!-- 2-대체) 종료 상태 안내 화면: 기각 · 취하 · 수임계약 해지 · 종결 (진행 스텝퍼 아님) -->
+      <section class="terminal-card" id="terminal-card" hidden aria-live="polite">
+        <div class="terminal-head">
+          <span class="terminal-icon" id="terminal-icon" aria-hidden="true">⚖️</span>
+          <div class="terminal-body">
+            <p class="terminal-kicker" id="terminal-kicker">사건 상태 안내</p>
+            <h2 class="terminal-title" id="terminal-title">기각 결과 안내</h2>
+          </div>
+        </div>
+        <p class="terminal-text" id="terminal-text"></p>
+        <p class="terminal-date" id="terminal-date" hidden></p>
+        <div class="terminal-contact" id="terminal-contact">
+          <p class="terminal-contact-title">담당자 문의 안내</p>
+          <p class="terminal-contact-text">궁금한 점은 아래 <b>담당자 문의</b> 버튼으로 연락해 주세요.</p>
         </div>
       </section>
 
@@ -413,22 +474,55 @@
         </div>
       </section>
 
-      <!-- 2모드 카드: 지금은 기다려 주세요 / 고객 확인 필요(초간결 2블록) / 담당자가 확인 후 안내 -->
-      <section class="mode-card" id="mode-card" data-mode="wait" aria-live="polite">
-        <div class="mode-head">
-          <span class="mode-icon" id="mode-icon" aria-hidden="true">⏳</span>
-          <div class="mode-body">
-            <p class="mode-title" id="mode-title">지금은 기다려 주세요</p>
-            <p class="mode-text" id="mode-text">현재 고객님께서 추가로 제출하실 서류는 없습니다.</p>
+      <!-- 3) 고객이 지금 해야 할 일: 약정서 미서명(최우선) / 추가 서류 / 기다려 주세요 -->
+      <section class="action-sec stack" id="action-section" aria-label="고객이 지금 해야 할 일">
+        <h2 class="sec-title">고객이 지금 해야 할 일</h2>
+
+        <!-- 약정서 미서명 고객에게만 표시 (평소에는 숨김) -->
+        <section class="unsigned-card" id="unsigned-card" hidden aria-live="polite">
+          <div class="unsigned-head">
+            <span class="unsigned-icon" aria-hidden="true">✍️</span>
+            <div class="unsigned-body">
+              <p class="unsigned-title" id="unsigned-title">약정서 서명이 필요합니다.</p>
+              <p class="unsigned-text" id="unsigned-text">발송된 약정서가 아직 서명되지 않은 상태입니다.</p>
+              <p class="unsigned-date" id="unsigned-date" hidden></p>
+            </div>
           </div>
-        </div>
-        <p class="mode-sub" id="mode-sub"></p>
-        <div class="act-blocks" id="mode-blocks" hidden></div>
+          <div class="act-blocks" id="unsigned-blocks">
+            <div class="act-sep"></div>
+            <div class="act-block">
+              <p class="act-head">아직 서명하지 않으셨다면</p>
+              <p class="act-desc">카카오톡 또는 문자로 받으신 모두싸인 약정서에 서명해 주세요.</p>
+            </div>
+            <div class="act-sep"></div>
+            <div class="act-block">
+              <p class="act-head">이미 서명하셨다면</p>
+              <p class="act-desc">반영까지 시간이 걸릴 수 있으니 잠시 기다려 주세요.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mode-card" id="mode-card" data-mode="wait" aria-live="polite">
+          <div class="mode-head">
+            <span class="mode-icon" id="mode-icon" aria-hidden="true">✅</span>
+            <div class="mode-body">
+              <p class="mode-title" id="mode-title">지금은 기다려 주시면 됩니다</p>
+              <p class="mode-text" id="mode-text">현재 고객님께서 별도로 준비하시거나 제출하실 사항은 없습니다. 사건 진행에 필요한 사항은 담당자가 안내드릴 예정이니 안심하고 일상생활을 이어가시기 바랍니다.</p>
+            </div>
+          </div>
+          <p class="mode-sub" id="mode-sub"></p>
+          <div class="act-blocks" id="mode-blocks" hidden></div>
+          <p class="wait-stat" id="wait-stat" hidden></p>
+        </section>
       </section>
 
-      <!-- 보정 · 채권자집회 진행 일정 -->
-      <section class="card" id="schedule-card" aria-label="보정 및 채권자집회 일정">
-        <p class="card-head">📅 보정 · 채권자집회 주요 일정</p>
+      <!-- 4) 주요 법원 일정: 금지명령 · 보정 · 채권자집회 -->
+      <section class="card" id="schedule-card" aria-label="주요 법원 일정">
+        <h2 class="sec-title">주요 법원 일정</h2>
+        <div class="sched-row">
+          <span class="sched-label"><i aria-hidden="true">🛡️</i>금지명령</span>
+          <p class="sched-val gumji-pill" id="gumji-badge" data-status="done"><b id="gumji-label">결정 완료</b><em id="gumji-date"></em></p>
+        </div>
         <div class="sched-row">
           <span class="sched-label"><i aria-hidden="true">📝</i>보정</span>
           <p class="sched-val" id="sched-corr">추후 확정 시 안내</p>
@@ -439,10 +533,31 @@
         </div>
       </section>
 
-      <!-- 이번 단계 핵심 카드 -->
-      <section class="card" id="step-card" aria-label="이번 단계 핵심 안내">
+      <!-- 5) 지금까지 처리한 업무 (세로 초록 체크 타임라인 · 실제 시트 날짜만) -->
+      <section class="card" id="timeline-card" aria-label="지금까지 처리한 업무">
+        <h2 class="sec-title">지금까지 처리한 업무</h2>
+        <ol class="timeline" id="timeline-list"></ol>
+      </section>
+
+      <!-- 6) 담당 법무사 · 담당 사무장 -->
+      <section class="card" id="manager-card" aria-label="담당 법무사 및 담당 사무장">
+        <h2 class="sec-title">담당 법무사 · 담당 사무장</h2>
+        <div class="tiles">
+          <div class="tile">
+            <p class="tile-label">⚖️ 담당 법무사</p>
+            <p class="tile-val" id="tile-lawyer"></p>
+          </div>
+          <div class="tile">
+            <p class="tile-label">👤 담당 사무장</p>
+            <p class="tile-val" id="tile-mgr"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 보조) 이 단계 안내 -->
+      <section class="card" id="guide-card" aria-label="이 단계 안내">
+        <h2 class="sec-title">이 단계 안내</h2>
         <span class="kicker" id="step-kicker"></span>
-        <p class="card-label">지금 무엇을 하나요?</p>
         <p class="now-text" id="now-text"></p>
         <div class="tiles">
           <div class="tile">
@@ -453,21 +568,7 @@
             <p class="tile-label">🎒 내가 준비할 것</p>
             <p class="tile-val" id="prepare"></p>
           </div>
-          <div class="tile wide">
-            <p class="tile-label">🏛️ 법원 · 사건번호</p>
-            <p class="tile-val" id="tile-court"></p>
-          </div>
-          <div class="tile">
-            <p class="tile-label">⚖️ 담당 법무사</p>
-            <p class="tile-val" id="tile-lawyer"></p>
-          </div>
-          <div class="tile">
-            <p class="tile-label">👤 담당 사무장</p>
-            <p class="tile-val" id="tile-mgr"></p>
-          </div>
         </div>
-        <p class="dates-title" id="dates-title" hidden>📅 지금까지 진행한 날짜</p>
-        <div class="date-chips" id="dates-row" hidden></div>
         <div class="faq-list" id="faq-list"></div>
       </section>
 
@@ -623,20 +724,19 @@
     ]
   };
 
-  /* 기각 · 취하 · 폐지 → 중립 안내 (거짓 '정상 진행' 금지) */
-  var VARIANT_EXCEPTION = {
-    name: '안내 확인 중',
-    now: '현재 진행 상태를 담당자가 확인하고 있어요. 확인 후 별도로 안내드릴게요.',
-    eta: '담당자 안내 예정',
-    prepare: '따로 준비하실 것은 없어요. 담당자의 연락을 기다려 주세요.',
-    faq: [
-      ['지금 어떻게 되고 있나요?', '담당자가 사건 내용을 확인한 뒤 별도로 안내드려요.'],
-      ['전화하면 바로 알 수 있나요?', '사무소 02-6953-7972로 연락 주시면 담당자가 확인해 드려요.']
-    ]
-  };
-
-  var APP = { mode: '', token: '', data: null, demoBase: null, demoStep: 4 };
+  var APP = { mode: '', token: '', data: null, demoBase: null, demoStep: 4, demoUnsigned: false };
   var toastTimer = null;
+
+  /* ===== v2.2: 종료 상태 화면 · 상황별 안심 안내 · 타임라인 ===== */
+  var END_STATES = { rejected: 1, withdrawn: 1, closed: 1, terminated: 1 };
+  var TL_STEP = { 1: '상담·계약 완료', 2: '2차 서류 완료', 4: '법원 사건 접수 완료', 5: '개시결정', 6: '인가결정' };
+  var WAIT_NOTICE = {
+    court: { icon: '🏛️', title: '법원 심사 대기 중입니다', body: '현재 신청서 제출을 완료하고 법원의 심사를 기다리고 있습니다. 새로운 결정사항이 없는 기간에도 사건 절차는 이어질 수 있으니 너무 염려하지 않으셔도 됩니다.' },
+    long: { icon: '⏳', title: '사건 진행 상황 안내', body: '최근 전국 법원의 개인회생 신청 건수 증가로 사건 처리에 다소 시간이 소요되고 있습니다. 고객님의 사건은 정상적으로 진행 중이며, 법원의 추가 요청이나 결정사항이 확인되는 즉시 안내드리겠습니다.' },
+    corr: { icon: '✅', title: '보정서 제출이 완료되었습니다', body: '법원에서 요청한 보정서류를 제출하였으며, 현재 법원의 추가 검토를 기다리고 있습니다. 추가로 준비하실 서류가 있을 경우 별도로 안내드리겠습니다.' },
+    basic: { icon: '✅', title: '지금은 기다려 주시면 됩니다', body: '현재 고객님께서 별도로 준비하시거나 제출하실 사항은 없습니다. 사건 진행에 필요한 사항은 담당자가 안내드릴 예정이니 안심하고 일상생활을 이어가시기 바랍니다.' }
+  };
+  var WAIT_STAT = '※ 대법원 2026 사법연감·법원통계월보 기준: 전국 개인회생 접수 2022년 89,966건 → 2025년 149,147건(+65.8%), 2026년 1~9월도 전년 동기 대비 +10.7% 증가';
 
   function $(id) { return document.getElementById(id); }
 
@@ -776,12 +876,17 @@
     };
   }
 
-  function startDemo() {
+  function startDemo(unsigned) {
     APP.mode = 'demo';
     APP.demoStep = 4;
+    APP.demoUnsigned = !!unsigned;
     setView('loading');
-    apiGet({ action: 'demo' }, function (res) {
+    var params = { action: 'demo' };
+    if (unsigned) params.unsigned = '1';
+    apiGet(params, function (res) {
       if (!res || !res.ok || !res.found || !res.dates) res = demoFallback();
+      if (unsigned) { res.unsignedContract = true; if (!res.sentDate) res.sentDate = isoAddDays(todayIso(), -10); }
+      else { res.unsignedContract = false; res.sentDate = ''; }
       APP.demoBase = res;
       renderDemo(4);
     });
@@ -832,6 +937,8 @@
       gumji: gumji,
       schedule: { correction: { status: 'none', date: '' }, meeting: { date: meeting } },
       dates: dates, stepDates: stepDates,
+      decisionDate: '',
+      unsignedContract: !!base.unsignedContract, sentDate: base.sentDate || '',
       waitingDays: wd, lastChangeDate: last,
       fetchedAt: base.fetchedAt || '', today: today
     };
@@ -842,8 +949,9 @@
     renderResult(buildDemoData(step), 'demo');
   }
 
+  function isEndState(state) { return !!END_STATES[state]; }
+
   function contentFor(d) {
-    if (d.state === 'exception') return VARIANT_EXCEPTION;
     if (d.state === 'check') return VARIANT_CHECK;
     if (d.state === 'received') return VARIANT_RECEIVED;
     if (d.state === 'correction') return VARIANT_CORRECTION;
@@ -851,18 +959,32 @@
   }
 
   function modeFor(d) {
-    if (d.state === 'exception' || d.state === 'check') return 'neutral';
+    if (isEndState(d.state)) return 'none';
+    if (d.state === 'check') return 'neutral';
     if (d.state === 'correction') return 'action';
     if (d.state === 'normal' && d.step === 2) return 'action';
     return 'wait';
   }
 
+  /* 안심 안내 4종 선택: 장기 대기(30일↑) → 보정서 제출 완료 → 법원 접수 후(4단계) → 기본 */
+  function waitNoticeFor(d) {
+    var corr = ((d.schedule || {}).correction) || { status: 'none' };
+    if (d.state !== 'complete' && (d.step || 0) >= 4 && (d.waitingDays || 0) >= 30) return 'long';
+    if (corr.status === 'done' && d.state !== 'complete') return 'corr';
+    if (d.state === 'normal' && d.step === 4) return 'court';
+    return 'basic';
+  }
+
   function renderModeCard(d, c) {
     var mode = modeFor(d);
+    if (mode === 'none') return;
     var card = $('mode-card');
     card.setAttribute('data-mode', mode);
     var blocksBox = $('mode-blocks');
     blocksBox.innerHTML = '';
+    var statEl = $('wait-stat');
+    statEl.hidden = true;
+    statEl.textContent = '';
 
     if (mode === 'action') {
       var act = c.action || { title: '', body: '', blocks: [] };
@@ -895,14 +1017,111 @@
       $('mode-sub').textContent = '';
       blocksBox.hidden = true;
     } else {
-      $('mode-icon').textContent = '✅';
-      $('mode-title').textContent = '지금은 기다려 주세요';
-      $('mode-text').textContent = '현재 고객님께서 추가로 제출하실 서류는 없습니다.';
-      var sub = c.waitSub || '';
-      if (d.waitingDays > 0 && d.state !== 'complete') sub += (sub ? ' · ' : '') + '최근 사건 진행 후 ' + d.waitingDays + '일째';
+      var wk = waitNoticeFor(d);
+      var wn = WAIT_NOTICE[wk];
+      $('mode-icon').textContent = wn.icon;
+      $('mode-title').textContent = wn.title;
+      $('mode-text').textContent = wn.body;
+      var sub = '';
+      if ((d.waitingDays || 0) > 0 && d.state !== 'complete') sub = '최근 사건 진행 후 ' + d.waitingDays + '일째';
       $('mode-sub').textContent = sub;
       blocksBox.hidden = true;
+      if (wk === 'long') { statEl.textContent = WAIT_STAT; statEl.hidden = false; }
     }
+    card.classList.remove('pop');
+    void card.offsetWidth;
+    card.classList.add('pop');
+  }
+
+  /* 기각 · 취하 · 수임계약 해지 · 종결 — 진행 중 스텝퍼 대신 상태별 안내 화면 */
+  function terminalInfo(d) {
+    var k = d.exceptionKind || '';
+    if (d.state === 'rejected') return { icon: '⚖️', title: '기각 결과 안내', text: '법원에서 기각 결정이 내려졌습니다. 자세한 내용은 담당자에게 문의해 주세요.', dateLabel: '기각 결정일' };
+    if (d.state === 'withdrawn') return { icon: '📄', title: '취하 완료 안내', text: '사건 취하가 완료되었습니다. 궁금한 점은 담당자에게 문의해 주세요.', dateLabel: '취하일' };
+    if (d.state === 'terminated') return { icon: '🔒', title: '사건 진행 서비스 종료 안내', text: '수임계약이 종료되어 사건 진행 안내 서비스가 종료되었습니다. 궁금한 점은 담당자에게 문의해 주세요.', dateLabel: '' };
+    if (d.state === 'closed') {
+      var t = k === '폐지' ? '법원의 폐지 결정으로 사건이 종결되었습니다. 자세한 내용은 담당자에게 문의해 주세요.'
+        : ((k === '종국' || k === '종결') ? '사건의 최종 처리가 완료되었습니다. 자세한 내용은 담당자에게 문의해 주세요.'
+        : '사건의 최종 처리 결과가 나왔습니다. 자세한 내용은 담당자에게 문의해 주세요.');
+      return { icon: '🏁', title: '최종 처리 결과 안내', text: t, dateLabel: '처리일' };
+    }
+    return null;
+  }
+
+  function renderTerminal(d) {
+    var info = terminalInfo(d);
+    if (!info) return;
+    $('terminal-icon').textContent = info.icon;
+    $('terminal-title').textContent = info.title;
+    $('terminal-text').textContent = info.text;
+    var de = $('terminal-date');
+    if (d.decisionDate) {
+      de.textContent = (info.dateLabel ? info.dateLabel + ' · ' : '') + koDate(d.decisionDate);
+      de.hidden = false;
+    } else {
+      de.textContent = '';
+      de.hidden = true;
+    }
+  }
+
+  /* 지금까지 처리한 업무 — 실제 시트 날짜가 있는 항목만 (꾸며내기 0) */
+  function timelineFor(d) {
+    var out = [];
+    var sd = d.stepDates || [];
+    for (var i = 0; i < sd.length; i++) {
+      var st = sd[i].step, dt = sd[i].date;
+      if (!dt) continue;
+      if (d.state === 'closed' && st === 6) continue;
+      var lbl = TL_STEP[st];
+      if (!lbl) continue;
+      out.push({ date: dt, label: lbl });
+    }
+    var g = d.gumji || {};
+    if (g.status === 'done' && g.date) out.push({ date: g.date, label: '금지명령 결정 완료' });
+    var c = ((d.schedule || {}).correction) || {};
+    if (c.status === 'done' && c.date) out.push({ date: c.date, label: '보정서 제출 완료' });
+    out.sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+    return out;
+  }
+
+  function renderTimeline(d) {
+    var box = $('timeline-list');
+    box.innerHTML = '';
+    var items = timelineFor(d);
+    $('timeline-card').hidden = items.length === 0;
+    for (var i = 0; i < items.length; i++) {
+      var li = document.createElement('li');
+      li.className = 'tl-item';
+      var dot = document.createElement('span');
+      dot.className = 'tl-dot';
+      dot.setAttribute('aria-hidden', 'true');
+      dot.textContent = '✓';
+      var body = document.createElement('div');
+      body.className = 'tl-body';
+      var dte = document.createElement('p');
+      dte.className = 'tl-date';
+      dte.textContent = koDate(items[i].date);
+      var tt = document.createElement('p');
+      tt.className = 'tl-title';
+      tt.textContent = items[i].label;
+      body.appendChild(dte);
+      body.appendChild(tt);
+      li.appendChild(dot);
+      li.appendChild(body);
+      box.appendChild(li);
+    }
+  }
+
+  /* 약정서 미서명 고객에게만 — 평소엔 아예 안 보임 */
+  function renderUnsignedCard(d) {
+    var card = $('unsigned-card');
+    var on = !!d && d.unsignedContract === true && !isEndState(d.state);
+    card.hidden = !on;
+    if (!on) return;
+    var dt = $('unsigned-date');
+    var sd = String(d.sentDate || '').trim();
+    if (sd) { dt.textContent = '발송일: ' + koDate(sd); dt.hidden = false; }
+    else { dt.textContent = ''; dt.hidden = true; }
     card.classList.remove('pop');
     void card.offsetWidth;
     card.classList.add('pop');
@@ -969,53 +1188,57 @@
     $('demo-card').hidden = !isDemo;
 
     var state = d.state || 'normal';
-    var exception = (state === 'exception');
+    var terminal = isEndState(state);
     var step = d.step || 0;
-    var limit = exception ? (d.lastDoneStep || 0) : step;
     var c = contentFor(d);
 
-    // 히어로
+    // 1) 최상단 고객 성함 · 법원·사건번호 카드 (+ 복사)
     $('hero-who').textContent = d.name + ' 님의 ' + (d.kindLabel || '개인회생');
-    if (exception) {
-      $('hero-step').textContent = '확인 필요';
-      $('hero-status').textContent = '담당자 안내 예정';
+    var showCase = !!d.caseNo && (terminal || step >= 4);
+    $('case-no').textContent = showCase ? d.caseNo : (terminal ? '사건번호 없음' : '법원 접수 준비 중');
+    $('case-no').classList.toggle('pending', !showCase);
+    $('btn-copy-case').hidden = !showCase;
+    $('case-demo-tag').hidden = !(isDemo && showCase);
+
+    // 2) 현재 사건 진행 단계 / 종료 상태 안내 화면
+    $('hero').hidden = terminal;
+    $('terminal-card').hidden = !terminal;
+    $('action-section').hidden = terminal;
+    $('schedule-card').hidden = terminal;
+    $('guide-card').hidden = terminal;
+
+    if (terminal) {
+      renderTerminal(d);
     } else {
       $('hero-step').textContent = step + '/6단계';
       $('hero-status').textContent = d.statusText || '';
-    }
-    var preCourt = (step <= 3) && !exception;
-    if (d.caseNo && !preCourt) {
-      $('case-no').textContent = '사건번호 ' + d.caseNo + (isDemo ? ' · 가상 예시' : '');
-    } else {
-      $('case-no').textContent = '사건번호 · 접수 전';
+
+      // 스텝퍼 (6단계)
+      var dots = document.querySelectorAll('.step-dot');
+      for (var i = 0; i < dots.length; i++) {
+        var n = Number(dots[i].getAttribute('data-step'));
+        var li = dots[i].parentNode;
+        var isDone, isActive;
+        if (state === 'check') { isDone = (n < step); isActive = (n === step); }
+        else if (state === 'complete') { isDone = true; isActive = (n === 6); }
+        else { isDone = (n < step); isActive = (n === step); }
+        li.classList.toggle('done', isDone);
+        li.classList.toggle('active', isActive);
+        dots[i].classList.toggle('done', isDone);
+        dots[i].classList.toggle('active', isActive);
+        dots[i].querySelector('.dot').textContent = isDone ? '✓' : String(n);
+        if (isActive) dots[i].setAttribute('aria-current', 'step');
+        else dots[i].removeAttribute('aria-current');
+      }
     }
 
-    // 스텝퍼 (6단계)
-    var dots = document.querySelectorAll('.step-dot');
-    for (var i = 0; i < dots.length; i++) {
-      var n = Number(dots[i].getAttribute('data-step'));
-      var li = dots[i].parentNode;
-      var isDone, isActive;
-      if (exception) { isDone = (n <= limit); isActive = false; }
-      else if (state === 'check') { isDone = (n < limit); isActive = (n === limit); }
-      else if (state === 'complete') { isDone = true; isActive = (n === 6); }
-      else { isDone = (n < step); isActive = (n === step); }
-      li.classList.toggle('done', isDone);
-      li.classList.toggle('active', isActive);
-      dots[i].classList.toggle('done', isDone);
-      dots[i].classList.toggle('active', isActive);
-      dots[i].querySelector('.dot').textContent = isDone ? '✓' : String(n);
-      if (isActive) dots[i].setAttribute('aria-current', 'step');
-      else dots[i].removeAttribute('aria-current');
-    }
-
-    // 금지명령 별도 배지
+    // 주요 법원 일정: 금지명령 배지
     var g = d.gumji || { status: 'none', label: '미해당', date: '' };
     $('gumji-badge').setAttribute('data-status', g.status || 'none');
     $('gumji-label').textContent = g.label || '미해당';
     $('gumji-date').textContent = g.date ? ' (' + koDate(g.date) + ')' : '';
 
-    // 최근 사건 진행일 · 정보 업데이트 시간 (정직 분리)
+    // 최근 사건 진행일 · 정보 업데이트 시간
     $('last-change').textContent = d.lastChangeDate ? koDate(d.lastChangeDate) : '아직 없음';
     $('fetched-at').textContent = koDateTime(d.fetchedAt || d.today || todayIso());
 
@@ -1029,65 +1252,49 @@
       }
     }
 
-    // 2모드 카드
-    renderModeCard(d, c);
+    // 3) 고객이 지금 해야 할 일: 약정서 미서명 최우선 → 2모드 카드
+    renderUnsignedCard(d);
+    if (!terminal) renderModeCard(d, c);
 
-    // 보정 · 채권자집회 일정
+    // 4) 주요 법원 일정
     renderSchedule(d);
 
-    // 이번 단계 핵심 카드
-    $('step-kicker').textContent = exception ? '안내 확인 중' : (state === 'check' ? '법원 결정 확인 중' : (step + '단계 · ' + (c.name || STEP_LABEL[step] || '')));
-    $('now-text').textContent = c.now || '';
-    $('eta').textContent = c.eta || '';
-    $('prepare').textContent = c.prepare || '';
-    $('tile-court').textContent = (preCourt || !d.caseNo) ? (exception || state === 'check' ? '법원 접수 후 안내' : '접수 전') : d.caseNo;
+    // 5) 지금까지 처리한 업무 (세로 타임라인)
+    renderTimeline(d);
+
+    // 6) 담당 법무사 · 담당 사무장
     $('tile-lawyer').textContent = d.lawyer ? (d.lawyer + ' 법무사') : '담당자 안내 예정';
     $('tile-mgr').textContent = d.manager ? (d.manager + ' 사무장') : '담당자 안내 예정';
 
-    // 단계별 날짜 칩
-    var drow = $('dates-row');
-    drow.innerHTML = '';
-    var sd = d.stepDates || [];
-    var anyDate = false;
-    for (var k = 0; k < sd.length; k++) {
-      if (sd[k].step > limit) continue;
-      var span = document.createElement('span');
-      span.className = 'date-chip';
-      var b = document.createElement('b');
-      b.textContent = sd[k].step;
-      span.appendChild(b);
-      span.appendChild(document.createTextNode(' ' + (sd[k].label || STEP_LABEL[sd[k].step] || '') + ' '));
-      var em = document.createElement('em');
-      em.textContent = koDate(sd[k].date);
-      span.appendChild(em);
-      drow.appendChild(span);
-      anyDate = true;
-    }
-    drow.hidden = !anyDate;
-    $('dates-title').hidden = !anyDate;
+    // 보조) 이 단계 안내
+    if (!terminal) {
+      $('step-kicker').textContent = (state === 'check') ? '법원 결정 확인 중' : (step + '단계 · ' + (c.name || STEP_LABEL[step] || ''));
+      $('now-text').textContent = c.now || '';
+      $('eta').textContent = c.eta || '';
+      $('prepare').textContent = c.prepare || '';
 
-    // FAQ
-    var faqBox = $('faq-list');
-    faqBox.innerHTML = '';
-    var faq = c.faq || [];
-    for (var f = 0; f < faq.length; f++) {
-      var det = document.createElement('details');
-      det.className = 'faq';
-      var sum = document.createElement('summary');
-      var qwrap = document.createElement('span');
-      qwrap.className = 'faq-q';
-      var qm = document.createElement('span');
-      qm.className = 'qmark';
-      qm.textContent = 'Q.';
-      qwrap.appendChild(qm);
-      qwrap.appendChild(document.createTextNode(faq[f][0]));
-      sum.appendChild(qwrap);
-      var ans = document.createElement('p');
-      ans.className = 'faq-a';
-      ans.textContent = 'A. ' + faq[f][1];
-      det.appendChild(sum);
-      det.appendChild(ans);
-      faqBox.appendChild(det);
+      var faqBox = $('faq-list');
+      faqBox.innerHTML = '';
+      var faq = c.faq || [];
+      for (var f = 0; f < faq.length; f++) {
+        var det = document.createElement('details');
+        det.className = 'faq';
+        var sum = document.createElement('summary');
+        var qwrap = document.createElement('span');
+        qwrap.className = 'faq-q';
+        var qm = document.createElement('span');
+        qm.className = 'qmark';
+        qm.textContent = 'Q.';
+        qwrap.appendChild(qm);
+        qwrap.appendChild(document.createTextNode(faq[f][0]));
+        sum.appendChild(qwrap);
+        var ans = document.createElement('p');
+        ans.className = 'faq-a';
+        ans.textContent = 'A. ' + faq[f][1];
+        det.appendChild(sum);
+        det.appendChild(ans);
+        faqBox.appendChild(det);
+      }
     }
 
     // 푸터 · 돌아가기 링크
@@ -1098,6 +1305,34 @@
   }
 
   // ---- 이벤트 ----
+  function copyFallback(t) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = t;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, t.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyCaseNo() {
+    var no = (APP.data && APP.data.caseNo) || '';
+    if (!no) return;
+    var done = function (ok) {
+      showToast(ok ? '사건번호가 복사되었습니다.' : '복사에 실패했어요. 사건번호를 길게 눌러 직접 복사해 주세요.');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(no).then(function () { done(true); }, function () { done(copyFallback(no)); });
+    } else { done(copyFallback(no)); }
+  }
+  $('btn-copy-case').addEventListener('click', copyCaseNo);
+
   $('lookup-form').addEventListener('submit', function (ev) { ev.preventDefault(); doLookup(); });
 
   var stepTriggers = document.querySelectorAll('.step-dot, .chip');
@@ -1117,7 +1352,7 @@
   function boot() {
     try {
       var q = new URLSearchParams(window.location.search || '');
-      if (q.get('demo') === '1') { startDemo(); return; }
+      if (q.get('demo') === '1') { startDemo(q.get('unsigned') === '1'); return; }
       var tk = q.get('t') || q.get('token') || '';
       if (tk) { startToken(tk); return; }
       showLogin();
