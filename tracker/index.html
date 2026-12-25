@@ -1,0 +1,1141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>THE L · 내 사건 실시간 진행표</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.min.css">
+<style>
+  :root {
+    --navy: #0F172A;
+    --navy-2: #152238;
+    --gold: #F5C451;
+    --gold-soft: #FDE68A;
+    --gold-deep: #92400E;
+    --emerald: #10B981;
+    --emerald-soft: #34D399;
+    --ink: #0F172A;
+    --muted: #64748B;
+    --faint: #94A3B8;
+    --line: rgba(15, 23, 42, .08);
+    --ground: #F2F5F9;
+    --card: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #E2E8F0;
+    color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, system-ui, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  button { font-family: inherit; }
+  .app {
+    max-width: 430px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--ground);
+    padding-bottom: 118px;
+    position: relative;
+    box-shadow: 0 0 60px rgba(15, 23, 42, .12);
+  }
+
+  /* ===== 1. 상단 브랜드 헤더 ===== */
+  .top { background: #fff; padding: 15px 16px 13px; border-bottom: 1px solid var(--line); }
+  .brand-row { display: flex; align-items: center; gap: 10px; }
+  .logo {
+    flex: none; width: 44px; height: 44px; border-radius: 12px;
+    background: linear-gradient(150deg, #0F172A 0%, #1E3A5F 100%);
+    color: var(--gold); font-size: 11.5px; font-weight: 900; letter-spacing: .02em;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 0 0 1px rgba(245, 196, 81, .35);
+  }
+  .brand-name { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; line-height: 1.3; }
+  .demo-badge {
+    margin-left: auto; display: inline-flex; align-items: center; height: 22px; padding: 0 9px;
+    border-radius: 999px; background: #FEF3C7; border: 1px solid #FDE68A;
+    color: var(--gold-deep); font-size: 10.5px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap;
+  }
+  h1.title { margin: 9px 0 0; font-size: 22px; font-weight: 900; letter-spacing: -.03em; color: var(--ink); line-height: 1.25; }
+  .top-sub { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); font-weight: 500; letter-spacing: -.01em; }
+
+  .content { padding: 13px 16px 0; display: flex; flex-direction: column; gap: 12px; }
+
+  /* ===== 2. 히어로: 실시간 진행 카드 ===== */
+  .hero {
+    position: relative; overflow: hidden; border-radius: 22px; padding: 17px 15px 15px; color: #fff;
+    background:
+      radial-gradient(120% 100% at 100% 0%, rgba(245, 196, 81, .16) 0%, transparent 46%),
+      linear-gradient(158deg, #0F172A 0%, #152238 55%, #0F172A 100%);
+    box-shadow: 0 12px 26px rgba(15, 23, 42, .22);
+  }
+  .hero::after {
+    content: ""; position: absolute; right: -42px; top: -42px; width: 150px; height: 150px;
+    border-radius: 50%; background: radial-gradient(circle, rgba(52, 211, 153, .18), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; position: relative; z-index: 1; }
+  .hero-who { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.35; }
+  .live-pill {
+    flex: none; display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px;
+    border-radius: 999px; background: rgba(52, 211, 153, .14); border: 1px solid rgba(52, 211, 153, .3);
+    color: #6EE7B7; font-size: 11px; font-weight: 800; white-space: nowrap;
+  }
+  .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #34D399; animation: livePulse 1.8s infinite; }
+  @keyframes livePulse {
+    0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, .55); }
+    70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+  }
+  .hero-status {
+    margin: 9px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px;
+    font-size: 13px; font-weight: 600; color: #CBD5E1; letter-spacing: -.01em; position: relative; z-index: 1;
+  }
+  .hero-status .num { font-size: 25px; font-weight: 900; color: var(--gold); letter-spacing: -.02em; line-height: 1.15; }
+  .hero-status .sep { color: #64748B; }
+  .hero-status .st { font-size: 16.5px; font-weight: 800; color: #fff; letter-spacing: -.02em; }
+  .case-no { margin: 3px 0 0; font-size: 11.5px; color: var(--faint); letter-spacing: -.01em; position: relative; z-index: 1; }
+  .progress-row { display: flex; align-items: center; gap: 10px; margin-top: 13px; position: relative; z-index: 1; }
+  .progress-track { position: relative; flex: 1; height: 12px; border-radius: 999px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+  .progress-fill {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 57%; border-radius: 999px;
+    background: linear-gradient(90deg, #F5C451 0%, #A7F3D0 55%, #34D399 100%);
+    transition: width .65s cubic-bezier(.22, .8, .25, 1);
+  }
+  .progress-fill::after {
+    content: ""; position: absolute; right: 2px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px;
+    border-radius: 50%; background: #fff; box-shadow: 0 0 8px rgba(255, 255, 255, .9);
+  }
+  .progress-pct { flex: none; min-width: 42px; text-align: right; font-size: 13px; font-weight: 900; color: var(--gold); letter-spacing: -.01em; }
+  .stepper { list-style: none; margin: 13px 0 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); position: relative; z-index: 1; }
+  .stepper li { position: relative; display: flex; justify-content: center; }
+  .stepper li:not(:last-child)::before {
+    content: ""; position: absolute; top: 16px; left: calc(50% + 15px); width: calc(100% - 30px); height: 2px;
+    border-radius: 2px; background: rgba(255, 255, 255, .16); transition: background .3s;
+  }
+  .stepper li.done:not(:last-child)::before { background: #34D399; }
+  .step-dot {
+    display: flex; flex-direction: column; align-items: center; gap: 5px; width: 100%;
+    padding: 1px 0 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .dot {
+    width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; color: var(--faint);
+    background: rgba(255, 255, 255, .06); border: 1.5px solid rgba(255, 255, 255, .2);
+    transition: all .3s; position: relative; z-index: 1;
+  }
+  .step-dot.done .dot { background: #10B981; border-color: #34D399; color: #052E22; }
+  .step-dot.active .dot {
+    background: linear-gradient(135deg, #FDE68A, #F5C451); border-color: #FDE68A; color: #0F172A;
+    box-shadow: 0 0 0 4px rgba(245, 196, 81, .22); animation: stepPulse 2s infinite;
+  }
+  @keyframes stepPulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(245, 196, 81, .22); }
+    50% { box-shadow: 0 0 0 7px rgba(245, 196, 81, .08); }
+  }
+  .step-label { font-size: 10px; font-weight: 700; color: var(--faint); letter-spacing: -.03em; line-height: 1.2; text-align: center; word-break: keep-all; }
+  .step-dot.done .step-label { color: #A7F3D0; }
+  .step-dot.active .step-label { color: #fff; font-weight: 800; }
+
+  /* ===== 체험용 단계 칩 ===== */
+  .demo-card { background: #fff; border: 1px dashed #E2B949; border-radius: 16px; padding: 11px 12px 12px; }
+  .demo-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .demo-title { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--gold-deep); letter-spacing: -.01em; }
+  .demo-hint { font-size: 10.5px; color: #B45309; font-weight: 600; white-space: nowrap; }
+  .chips { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .chip {
+    height: 36px; border-radius: 11px; border: 1px solid #E2E8F0; background: #F8FAFC;
+    color: #475569; font-weight: 800; font-size: 13px; cursor: pointer; transition: all .18s;
+  }
+  .chip:hover { border-color: #CBD5E1; }
+  .chip.active { background: var(--navy); border-color: var(--navy); color: var(--gold); box-shadow: 0 4px 10px rgba(15, 23, 42, .2); }
+
+  /* ===== 3. 안심 배너 ===== */
+  .banner { border-radius: 18px; padding: 14px 14px 13px; display: flex; gap: 11px; align-items: flex-start; border: 1px solid transparent; }
+  .banner.pop { animation: bannerIn .38s ease; }
+  @keyframes bannerIn { from { opacity: .35; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .banner[data-tone="wait"] { background: linear-gradient(160deg, #ECFDF5 0%, #F0FDFA 100%); border-color: #A7F3D0; }
+  .banner[data-tone="wait"] .banner-icon { background: #D1FAE5; }
+  .banner[data-tone="wait"] .banner-title { color: #065F46; }
+  .banner[data-tone="wait"] .banner-text { color: #047857; }
+  .banner[data-tone="action"] { background: linear-gradient(160deg, #FFFBEB 0%, #FEF3C7 100%); border-color: #FDE68A; }
+  .banner[data-tone="action"] .banner-icon { background: #FEF08A; }
+  .banner[data-tone="action"] .banner-title { color: #78350F; }
+  .banner[data-tone="action"] .banner-text { color: #92400E; }
+  .banner[data-tone="info"] { background: linear-gradient(160deg, #EFF6FF 0%, #F0F9FF 100%); border-color: #BFDBFE; }
+  .banner[data-tone="info"] .banner-icon { background: #DBEAFE; }
+  .banner[data-tone="info"] .banner-title { color: #1E3A8A; }
+  .banner[data-tone="info"] .banner-text { color: #1D4ED8; }
+  .banner[data-tone="celebrate"] { background: linear-gradient(160deg, #FFFBEB 0%, #ECFDF5 100%); border-color: #FDE68A; }
+  .banner[data-tone="celebrate"] .banner-icon { background: #FEF3C7; }
+  .banner[data-tone="celebrate"] .banner-title { color: #92400E; }
+  .banner[data-tone="celebrate"] .banner-text { color: #065F46; }
+  .banner-icon { flex: none; width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; line-height: 1; }
+  .banner-body { flex: 1; min-width: 0; }
+  .banner-title { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.4; letter-spacing: -.02em; }
+  .banner-text { margin: 4px 0 0; font-size: 12.5px; font-weight: 600; line-height: 1.5; letter-spacing: -.01em; }
+  .last-check {
+    display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; padding: 4px 9px; border-radius: 999px;
+    background: rgba(255, 255, 255, .72); border: 1px solid rgba(15, 23, 42, .06);
+    font-size: 10.5px; font-weight: 700; color: #475569; letter-spacing: -.01em;
+  }
+  .banner-cta {
+    display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin-top: 10px;
+    height: 46px; border-radius: 13px; border: 0; cursor: pointer;
+    background: linear-gradient(135deg, #0F172A, #1E293B); color: #fff;
+    font-size: 14.5px; font-weight: 800; letter-spacing: -.01em;
+    box-shadow: 0 8px 16px rgba(15, 23, 42, .18);
+  }
+  .banner-cta:active { transform: scale(.99); }
+
+  /* ===== 4. 이번 단계 핵심 카드 ===== */
+  .card { background: var(--card); border-radius: 20px; padding: 16px 16px 14px; border: 1px solid rgba(15, 23, 42, .06); box-shadow: 0 4px 14px rgba(15, 23, 42, .05); }
+  .kicker { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px; border-radius: 999px; background: #FEF3C7; color: var(--gold-deep); font-size: 11.5px; font-weight: 800; letter-spacing: -.01em; }
+  .card-label { margin: 12px 0 0; font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: -.01em; }
+  .now-text { margin: 4px 0 0; font-size: 17px; font-weight: 800; line-height: 1.45; color: var(--ink); letter-spacing: -.025em; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .tile { background: #F8FAFC; border: 1px solid #EEF2F6; border-radius: 14px; padding: 10px 11px; min-width: 0; }
+  .tile-label { margin: 0; display: flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: -.01em; }
+  .tile-val { margin: 4px 0 0; font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.45; letter-spacing: -.015em; }
+  .faq-list { margin-top: 10px; }
+  .faq { border-top: 1px solid #EEF2F6; }
+  .faq summary {
+    list-style: none; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+    padding: 11px 0; cursor: pointer; font-size: 13.5px; font-weight: 800; color: var(--ink);
+    letter-spacing: -.02em; line-height: 1.45;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary .faq-q { flex: 1; min-width: 0; text-align: left; }
+  .faq summary .qmark { color: #B7791F; margin-right: 4px; }
+  .faq summary::after { content: "+"; flex: none; font-size: 16px; font-weight: 700; color: #B7791F; line-height: 1.2; }
+  .faq[open] summary::after { content: "−"; }
+  .faq-a { margin: 0 0 11px; padding: 10px 12px; background: #F8FAFC; border-radius: 10px; font-size: 12.5px; color: #475569; line-height: 1.55; letter-spacing: -.01em; }
+
+  /* ===== 5. 알림톡 미리보기 ===== */
+  .talk-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .talk-title { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--ink); letter-spacing: -.015em; display: flex; align-items: center; gap: 5px; }
+  .talk-badge { flex: none; font-size: 10.5px; font-weight: 800; color: #1D4ED8; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
+  .kakao-stage { margin-top: 10px; background: #B2C7D9; border-radius: 16px; padding: 11px 10px 12px; }
+  .kakao-profile { display: flex; align-items: center; gap: 6px; }
+  .kakao-avatar { width: 22px; height: 22px; border-radius: 7px; background: #FEE500; color: var(--navy); font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .kakao-name { font-size: 11.5px; font-weight: 800; color: #fff; text-shadow: 0 1px 1px rgba(0, 0, 0, .12); letter-spacing: -.01em; }
+  .kakao-tag { font-size: 9px; font-weight: 800; color: #fff; background: rgba(15, 23, 42, .25); border-radius: 4px; padding: 1px 4px; }
+  .kakao-row { display: flex; align-items: flex-end; gap: 5px; margin-top: 5px; padding-left: 4px; }
+  .kakao-bubble {
+    max-width: 86%; background: #FEE500; color: #191919; border-radius: 3px 14px 14px 14px;
+    padding: 10px 12px; font-size: 13px; font-weight: 500; line-height: 1.55; letter-spacing: -.01em;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .08);
+  }
+  .kakao-time { font-size: 9.5px; color: #fff; opacity: .92; white-space: nowrap; }
+  .talk-note { margin: 8px 2px 0; font-size: 11px; color: var(--faint); letter-spacing: -.01em; line-height: 1.45; }
+
+  /* ===== 6. 만족도 NPS ===== */
+  .nps-head { display: flex; flex-direction: column; gap: 3px; }
+  .nps-kicker { display: inline-flex; align-self: flex-start; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; background: #FEF9C3; color: #854D0E; font-size: 10.5px; font-weight: 800; letter-spacing: -.01em; }
+  .nps-title { margin: 3px 0 0; font-size: 17px; font-weight: 900; color: var(--ink); letter-spacing: -.03em; line-height: 1.3; }
+  .nps-sub { margin: 0; font-size: 12.5px; color: var(--muted); font-weight: 500; letter-spacing: -.01em; }
+  .score-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 12px; }
+  .score-btn { height: 44px; border-radius: 12px; border: 1.5px solid #E2E8F0; background: #fff; color: #334155; font-size: 15px; font-weight: 800; cursor: pointer; transition: all .15s; }
+  .score-btn:hover { border-color: var(--gold); background: #FFFBEB; }
+  .score-btn.active { background: var(--navy); border-color: var(--navy); color: var(--gold); box-shadow: 0 6px 14px rgba(15, 23, 42, .22); transform: translateY(-1px); }
+  .score-scale { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; color: var(--faint); font-weight: 600; }
+  .nps-result { margin-top: 12px; border-radius: 14px; padding: 13px 13px 12px; animation: bannerIn .3s ease; }
+  .nps-result.high { background: #ECFDF5; border: 1px solid #A7F3D0; }
+  .nps-result.low { background: #FFF7ED; border: 1px solid #FED7AA; }
+  .nps-result-title { margin: 0; font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.45; }
+  .nps-result.high .nps-result-title { color: #065F46; }
+  .nps-result.low .nps-result-title { color: #9A3412; }
+  .nps-result-body { margin: 5px 0 0; font-size: 12.5px; font-weight: 500; line-height: 1.5; letter-spacing: -.01em; }
+  .nps-result.high .nps-result-body { color: #047857; }
+  .nps-result.low .nps-result-body { color: #7C2D12; }
+  .nps-score-tag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; background: rgba(255, 255, 255, .78); font-size: 10.5px; font-weight: 800; margin-bottom: 6px; }
+  .nps-result.high .nps-score-tag { color: #047857; }
+  .nps-result.low .nps-score-tag { color: #9A3412; }
+  .review-btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin-top: 10px;
+    height: 46px; border-radius: 12px; border: 0; background: #03C75A; color: #fff;
+    font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; cursor: pointer;
+    box-shadow: 0 6px 14px rgba(3, 199, 90, .25);
+  }
+  .review-btn:active { transform: scale(.99); }
+
+  /* ===== 푸터 ===== */
+  .foot { padding: 16px 6px 4px; text-align: center; font-size: 11px; color: var(--faint); line-height: 1.6; letter-spacing: -.01em; }
+  .foot strong { color: #64748B; font-weight: 700; }
+
+  /* ===== 7. 하단 고정 빠른 버튼 ===== */
+  .quick-bar {
+    position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 50;
+    width: 100%; max-width: 430px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, .95); border-top: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .qbtn { height: 50px; border-radius: 14px; font-size: 15px; font-weight: 800; letter-spacing: -.01em; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; }
+  .qbtn.primary { border: 0; background: linear-gradient(135deg, #0F172A, #1E293B); color: #fff; box-shadow: 0 8px 16px rgba(15, 23, 42, .2); }
+  .qbtn.ghost { border: 1.5px solid #CBD5E1; background: #fff; color: var(--ink); }
+  .qbtn:active { transform: scale(.99); }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom)); z-index: 60;
+    transform: translate(-50%, 10px); opacity: 0; pointer-events: none; transition: opacity .22s, transform .22s;
+    width: max-content; max-width: calc(100% - 36px); padding: 10px 16px; border-radius: 16px;
+    background: rgba(15, 23, 42, .95); color: #fff; font-size: 12.5px; font-weight: 600; line-height: 1.45;
+    text-align: center; letter-spacing: -.01em; box-shadow: 0 10px 24px rgba(15, 23, 42, .3);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (min-width: 520px) {
+    body { padding: 26px 0; background: radial-gradient(120% 80% at 50% 0%, #1E293B 0%, #0F172A 60%, #0B1220 100%); }
+    .app { min-height: auto; border-radius: 28px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); }
+    .quick-bar { border-radius: 0 0 28px 28px; }
+  }
+</style>
+<style>
+  /* ===== 라이브 트래커 추가분 (로그인 · 토큰 · 데모 모드) ===== */
+  .readonly .step-dot { cursor: default; }
+  .progress-fill.exc { background: linear-gradient(90deg, #94A3B8 0%, #CBD5E1 100%); }
+
+  .login-card { background: var(--card); border-radius: 22px; padding: 20px 17px 17px; border: 1px solid rgba(15,23,42,.06); box-shadow: 0 8px 22px rgba(15,23,42,.07); }
+  .login-icon { width: 52px; height: 52px; border-radius: 16px; background: linear-gradient(150deg, #0F172A 0%, #1E3A5F 100%); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 12px; box-shadow: inset 0 0 0 1px rgba(245,196,81,.35); }
+  .login-title { margin: 0; font-size: 19px; font-weight: 900; letter-spacing: -.03em; line-height: 1.35; color: var(--ink); }
+  .login-sub { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); font-weight: 600; line-height: 1.55; letter-spacing: -.01em; }
+  .field { margin-top: 14px; }
+  .field label { display: block; font-size: 12.5px; font-weight: 800; color: #334155; letter-spacing: -.01em; margin-bottom: 6px; }
+  .field input { width: 100%; height: 52px; border-radius: 14px; border: 1.5px solid #CBD5E1; background: #fff; padding: 0 14px; font-family: inherit; font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -.01em; outline: none; -webkit-appearance: none; }
+  .field input:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(245,196,81,.18); }
+  .field input::placeholder { color: #94A3B8; font-weight: 500; }
+  .lookup-btn { display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; margin-top: 16px; border-radius: 14px; border: 0; background: linear-gradient(135deg, #0F172A, #1E293B); color: #fff; font-family: inherit; font-size: 16px; font-weight: 800; letter-spacing: -.01em; cursor: pointer; box-shadow: 0 8px 16px rgba(15,23,42,.2); text-decoration: none; }
+  .lookup-btn:active { transform: scale(.99); }
+  .lookup-btn:disabled { opacity: .6; cursor: default; }
+  .login-err { margin: 10px 0 0; font-size: 12.5px; font-weight: 700; color: #B91C1C; background: #FEF2F2; border: 1px solid #FECACA; border-radius: 10px; padding: 9px 11px; line-height: 1.5; }
+  .login-note { margin: 12px 0 0; font-size: 11.5px; color: var(--faint); line-height: 1.5; text-align: center; }
+  .demo-link { display: block; margin: 14px auto 0; text-align: center; font-size: 12.5px; font-weight: 800; color: #475569; text-decoration: underline; text-underline-offset: 3px; }
+  .loading-box { text-align: center; padding: 26px 8px 22px; }
+  .loading-spinner { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #E2E8F0; border-top-color: var(--gold); margin: 4px auto 14px; animation: spinSpin .8s linear infinite; }
+  @keyframes spinSpin { to { transform: rotate(360deg); } }
+  .loading-text { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }
+  .loading-sub { margin: 4px 0 0; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .error-icon { width: 52px; height: 52px; border-radius: 16px; background: #F1F5F9; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 12px; }
+  .error-text { margin: 8px 0 0; font-size: 13px; color: #475569; font-weight: 600; line-height: 1.55; }
+  .back-link { margin: 4px 0 0; text-align: center; }
+  .back-link a { display: inline-block; padding: 8px 10px; font-size: 12.5px; font-weight: 800; color: #475569; text-decoration: underline; text-underline-offset: 3px; }
+  .dates-title { margin: 12px 0 0; font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: -.01em; }
+  .date-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  .date-chip { display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 10px; border-radius: 999px; background: #F0FDF4; border: 1px solid #BBF7D0; color: #166534; font-size: 11.5px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
+  .date-chip b { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: #10B981; color: #fff; font-size: 10px; font-weight: 900; }
+  .date-chip em { font-style: normal; color: #047857; font-weight: 800; }
+  .foot p { margin: 0; }
+</style>
+
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- 상단 브랜드 헤더 -->
+  <header class="top">
+    <div class="brand-row">
+      <div class="logo" aria-hidden="true">THE L</div>
+      <p class="brand-name">THE L 법무사사무소</p>
+      <span class="demo-badge" id="demo-badge" hidden>예시 화면 · 가상 데이터</span>
+    </div>
+    <h1 class="title">내 사건 실시간 진행표</h1>
+    <p class="top-sub" id="top-sub">카톡 링크 하나로 지금 어디쯤인지 한눈에 봐요</p>
+  </header>
+
+  <main class="content">
+
+    <!-- ===== 불러오는 중 ===== -->
+    <section class="login-card" id="view-loading" hidden aria-live="polite">
+      <div class="loading-box">
+        <div class="loading-spinner" aria-hidden="true"></div>
+        <p class="loading-text">진행 상황을 불러오고 있어요</p>
+        <p class="loading-sub">잠시만 기다려 주세요…</p>
+      </div>
+    </section>
+
+    <!-- ===== 1) 공용 링크: 성함 + 휴대폰 뒤 4자리 입력 ===== -->
+    <section class="login-card" id="view-login" hidden>
+      <div class="login-icon" aria-hidden="true">🍕</div>
+      <h2 class="login-title">내 사건은 지금 어디쯤일까요?</h2>
+      <p class="login-sub">성함과 휴대폰 번호 뒤 4자리만 입력하면<br>지금 단계를 바로 확인할 수 있어요.</p>
+      <form id="lookup-form" autocomplete="off" novalidate>
+        <div class="field">
+          <label for="in-name">성함</label>
+          <input id="in-name" name="name" type="text" inputmode="text" placeholder="예) 홍길동" maxlength="20" autocapitalize="off" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="in-last4">휴대폰 번호 뒤 4자리</label>
+          <input id="in-last4" name="last4" type="tel" inputmode="numeric" pattern="[0-9]*" placeholder="숫자 4자리" maxlength="4" autocomplete="off">
+        </div>
+        <p class="login-err" id="login-err" role="alert" hidden></p>
+        <button type="submit" class="lookup-btn" id="lookup-btn">내 진행 상황 확인하기</button>
+      </form>
+      <p class="login-note">🔒 입력하신 정보는 저장되지 않아요 · 공용 휴대폰에서도 안전하게 볼 수 있어요</p>
+      <a class="demo-link" href="?demo=1" id="demo-link">예시 화면 먼저 보기 →</a>
+    </section>
+
+    <!-- ===== 오류 / 안내 ===== -->
+    <section class="login-card" id="view-error" hidden>
+      <div class="error-icon" aria-hidden="true">🔎</div>
+      <h2 class="login-title" id="error-title">조회할 수 없어요</h2>
+      <p class="error-text" id="error-text"></p>
+      <a class="lookup-btn" href="./">성함으로 조회하기</a>
+    </section>
+
+    <!-- ===== 결과 (실데이터 / 예시) ===== -->
+    <section id="view-result" hidden>
+
+      <!-- 실시간 진행 카드 (히어로) -->
+      <section class="hero" id="hero" aria-label="사건 진행 현황">
+        <div class="hero-top">
+          <p class="hero-who" id="hero-who">홍길동 님의 개인회생</p>
+          <span class="live-pill"><span class="live-dot" aria-hidden="true"></span>실시간</span>
+        </div>
+        <p class="hero-status">
+          <span>현재</span><span class="num" id="hero-step">4/7단계</span><span class="sep">·</span><span class="st" id="hero-status">법원 접수 완료</span>
+        </p>
+        <p class="case-no" id="case-no">사건번호 2026개회000000</p>
+
+        <div class="progress-row">
+          <div class="progress-track" id="progress-track" role="progressbar" aria-label="사건 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="57">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <span class="progress-pct" id="progress-pct">57%</span>
+        </div>
+
+        <ol class="stepper" id="stepper" aria-label="7단계 진행 스텝">
+          <li><button type="button" class="step-dot" data-step="1" aria-label="1단계 상담·계약 완료"><span class="dot">1</span><span class="step-label">상담·계약</span></button></li>
+          <li><button type="button" class="step-dot" data-step="2" aria-label="2단계 2차 서류 접수"><span class="dot">2</span><span class="step-label">2차 서류</span></button></li>
+          <li><button type="button" class="step-dot" data-step="3" aria-label="3단계 부채증명서 발급"><span class="dot">3</span><span class="step-label">부채증명</span></button></li>
+          <li><button type="button" class="step-dot" data-step="4" aria-label="4단계 법원 사건 접수"><span class="dot">4</span><span class="step-label">법원 접수</span></button></li>
+          <li><button type="button" class="step-dot" data-step="5" aria-label="5단계 금지명령 결정"><span class="dot">5</span><span class="step-label">금지명령</span></button></li>
+          <li><button type="button" class="step-dot" data-step="6" aria-label="6단계 개시결정"><span class="dot">6</span><span class="step-label">개시결정</span></button></li>
+          <li><button type="button" class="step-dot" data-step="7" aria-label="7단계 인가결정·새 출발"><span class="dot">7</span><span class="step-label">인가·출발</span></button></li>
+        </ol>
+      </section>
+
+      <!-- 예시 모드: 체험용 단계 칩 -->
+      <section class="demo-card" id="demo-card" aria-label="체험용 단계 선택" hidden>
+        <div class="demo-head">
+          <p class="demo-title">🍕 체험용: 단계 눌러보기 (1~7)</p>
+          <span class="demo-hint">화면이 바로 바뀌어요</span>
+        </div>
+        <div class="chips" id="chips">
+          <button type="button" class="chip" data-step="1" aria-label="1단계 보기">1</button>
+          <button type="button" class="chip" data-step="2" aria-label="2단계 보기">2</button>
+          <button type="button" class="chip" data-step="3" aria-label="3단계 보기">3</button>
+          <button type="button" class="chip" data-step="4" aria-label="4단계 보기">4</button>
+          <button type="button" class="chip" data-step="5" aria-label="5단계 보기">5</button>
+          <button type="button" class="chip" data-step="6" aria-label="6단계 보기">6</button>
+          <button type="button" class="chip" data-step="7" aria-label="7단계 보기">7</button>
+        </div>
+      </section>
+
+      <!-- 무소식 대기 기간 자동 안심 배너 -->
+      <section class="banner" id="safety-banner" data-tone="wait" aria-live="polite">
+        <div class="banner-icon" id="banner-icon" aria-hidden="true">⚖️</div>
+        <div class="banner-body">
+          <p class="banner-title" id="banner-title"></p>
+          <p class="banner-text" id="banner-text"></p>
+          <span class="last-check" id="last-check"></span>
+          <button type="button" class="banner-cta" id="banner-cta" hidden>📄 2차 서류 제출 바로가기 →</button>
+        </div>
+      </section>
+
+      <!-- 이번 단계 핵심 카드 -->
+      <section class="card" id="step-card" aria-label="이번 단계 핵심 안내">
+        <span class="kicker" id="step-kicker"></span>
+        <p class="card-label">지금 무엇을 하나요?</p>
+        <p class="now-text" id="now-text"></p>
+        <div class="tiles">
+          <div class="tile">
+            <p class="tile-label">⏳ 예상 소요 기간</p>
+            <p class="tile-val" id="eta"></p>
+          </div>
+          <div class="tile">
+            <p class="tile-label">🎒 내가 준비할 것</p>
+            <p class="tile-val" id="prepare"></p>
+          </div>
+          <div class="tile">
+            <p class="tile-label">🏛️ 법원 · 사건번호</p>
+            <p class="tile-val" id="tile-court"></p>
+          </div>
+          <div class="tile">
+            <p class="tile-label">👤 담당팀 · 담당자</p>
+            <p class="tile-val" id="tile-mgr"></p>
+          </div>
+        </div>
+        <p class="dates-title" id="dates-title" hidden>📅 지금까지 진행한 날짜</p>
+        <div class="date-chips" id="dates-row" hidden></div>
+        <div class="faq-list" id="faq-list"></div>
+      </section>
+
+      <!-- 이번 단계 알림톡 미리보기 -->
+      <section class="card" id="alimtalk" aria-label="이번 단계 알림톡 미리보기">
+        <div class="talk-head">
+          <p class="talk-title">💬 이번 단계 알림톡 미리보기</p>
+          <span class="talk-badge">자동 발송 예시</span>
+        </div>
+        <div class="kakao-stage">
+          <div class="kakao-profile">
+            <span class="kakao-avatar" aria-hidden="true">T</span>
+            <span class="kakao-name">더엘법무사사무소</span>
+            <span class="kakao-tag">알림톡</span>
+          </div>
+          <div class="kakao-row">
+            <div class="kakao-bubble" id="talk-text"></div>
+            <span class="kakao-time">오전 10:00</span>
+          </div>
+        </div>
+        <p class="talk-note">※ 단계가 바뀌면 고객님께 이런 알림톡이 발송돼요. 실제 문구는 사건에 따라 조금 달라질 수 있어요.</p>
+      </section>
+
+      <!-- 만족도 1~10점 → 9~10점만 리뷰 유도 -->
+      <section class="card" id="nps-card" aria-label="만족도 체크" hidden>
+        <div class="nps-head">
+          <span class="nps-kicker">만족도 체크 · 1~10점</span>
+          <p class="nps-title">오늘 진행 소식, 기분은 어떠세요?</p>
+          <p class="nps-sub">솔직하게 눌러 주세요. 담당자가 더 잘 챙기기 위해 여쭤봐요.</p>
+        </div>
+        <div class="score-grid" id="score-grid">
+          <button type="button" class="score-btn" data-score="1" aria-label="1점">1</button>
+          <button type="button" class="score-btn" data-score="2" aria-label="2점">2</button>
+          <button type="button" class="score-btn" data-score="3" aria-label="3점">3</button>
+          <button type="button" class="score-btn" data-score="4" aria-label="4점">4</button>
+          <button type="button" class="score-btn" data-score="5" aria-label="5점">5</button>
+          <button type="button" class="score-btn" data-score="6" aria-label="6점">6</button>
+          <button type="button" class="score-btn" data-score="7" aria-label="7점">7</button>
+          <button type="button" class="score-btn" data-score="8" aria-label="8점">8</button>
+          <button type="button" class="score-btn" data-score="9" aria-label="9점">9</button>
+          <button type="button" class="score-btn" data-score="10" aria-label="10점">10</button>
+        </div>
+        <div class="score-scale"><span>1 · 많이 아쉬워요</span><span>10 · 정말 만족해요</span></div>
+
+        <div class="nps-result high" id="nps-high" hidden>
+          <span class="nps-score-tag" id="high-score-tag">10점</span>
+          <p class="nps-result-title">정말 감사해요! 네이버 리뷰 한 줄이 큰 힘이 됩니다</p>
+          <p class="nps-result-body">따뜻한 후기 한 줄을 남겨 주시면 저희에게 정말 큰 힘이 돼요.</p>
+          <a class="review-btn" id="review-btn" href="https://m.place.naver.com/place/1997502714/review/visitor" target="_blank" rel="noopener">⭐ 네이버 리뷰 남기기 →</a>
+        </div>
+
+        <div class="nps-result low" id="nps-low" hidden>
+          <span class="nps-score-tag" id="low-score-tag">5점</span>
+          <p class="nps-result-title">불편하셨던 점을 알려 주시면 담당자가 먼저 연락드려 바로 챙길게요!</p>
+          <p class="nps-result-body">남겨 주신 점수는 담당자에게만 조용히 전달돼요. 작은 불편도 놓치지 않고 챙길게요.</p>
+        </div>
+      </section>
+
+      <p class="back-link" id="back-link" hidden><a id="back-link-a" href="./">다른 분 조회하기 →</a></p>
+
+      <p class="foot" id="foot-demo" hidden>
+        이 화면은 <strong>가상 데이터</strong>로 만든 예시 화면이에요.<br>
+        실제 사건 정보는 본인 확인 후에만 보여요. · © THE L 법무사사무소
+      </p>
+      <p class="foot" id="foot-live" hidden>
+        이 화면은 <strong>실시간 사건 정보</strong>예요. 다른 사람과 링크를 공유하지 마세요.<br>
+        © THE L 법무사사무소
+      </p>
+    </section>
+
+  </main>
+
+  <!-- 하단 고정 빠른 버튼 -->
+  <nav class="quick-bar" id="quick-bar" aria-label="빠른 버튼" hidden>
+    <button type="button" class="qbtn primary" id="btn-submit">📄 서류 제출하기</button>
+    <button type="button" class="qbtn ghost" id="btn-contact">💬 담당자 문의</button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var API_URL = 'https://script.google.com/macros/s/AKfycbw0wM2IxJStosnc-0NbpDFFjFraJ0_QgvGkYWAawp-oKh3RAhYnBi_5DGxKgtFXe2NVFg/exec';
+  var REVIEW_URL = 'https://m.place.naver.com/place/1997502714/review/visitor';
+  var DOCS_URL = 'https://duswldi8928-prog.github.io/thellaw-ops/docs/?lock=1';
+  var TEL_URL = 'tel:0269537972';
+
+  var STEP_PCT = { 1: 14, 2: 29, 3: 43, 4: 57, 5: 71, 6: 86, 7: 100 };
+  var STEP_STATUS = { 1: '상담·계약 완료', 2: '2차 서류 접수 중', 3: '부채증명서 발급 중', 4: '법원 접수 완료', 5: '금지명령 결정 완료', 6: '개시결정 완료', 7: '인가결정 완료 · 새 출발' };
+  var STEP_LABEL = { 1: '상담·계약', 2: '2차 서류', 3: '부채증명서', 4: '법원 접수', 5: '금지명령', 6: '개시결정', 7: '인가·출발' };
+
+  var STEPS = {
+    1: {
+      name: '상담 · 계약 완료', tone: 'info', icon: '🤝',
+      bannerTitle: '상담·계약이 끝났어요!',
+      bannerText: '이제 2차 서류를 준비할 차례예요. 아래 ‘서류 제출하기’ 버튼으로 바로 시작할 수 있어요.',
+      cta: false,
+      now: '상담과 계약을 마쳤어요. 이제 개인회생 신청에 필요한 2차 서류를 준비하는 단계예요.',
+      eta: '보통 1~3일',
+      prepare: '안내받은 2차 서류 (신분증, 소득·재산 서류 등)',
+      faq: [
+        ['계약금을 냈는데 다음은 뭐예요?', '담당자가 2차 서류 안내를 보내드려요. 안내대로 준비해 주시면 다음 단계로 넘어가요.'],
+        ['서류가 너무 많은데 어디서부터 해야 하나요?', '제출 페이지에 순서대로 나와 있어요. 하나씩 사진만 찍어 올리면 돼요.']
+      ],
+      talk: '홍길동 님, 상담·계약이 완료되었어요. 다음 단계는 2차 서류 준비예요. 안내 링크를 확인해 주세요.'
+    },
+    2: {
+      name: '2차 서류 접수', tone: 'action', icon: '📋',
+      bannerTitle: '2차 서류를 아직 안 내셨다면 지금 내주세요!',
+      bannerText: '사진만 찍어 올리면 끝나요. 5분이면 충분해요.',
+      cta: true,
+      now: '2차 서류를 사무소에 내는 단계예요. 아직 안 내셨다면 아래 버튼으로 지금 바로 제출할 수 있어요.',
+      eta: '보통 1~2일',
+      prepare: '신분증, 소득·재산 확인 서류 등 안내받은 서류',
+      faq: [
+        ['서류를 어떻게 보내나요?', '간편 제출 페이지에서 사진만 찍어 올리면 돼요. 종이 우편이나 방문은 필요 없어요.'],
+        ['없는 서류가 있어도 괜찮나요?', '있는 것부터 먼저 내 주세요. 빠진 서류는 담당자가 하나씩 알려드려요.']
+      ],
+      talk: '홍길동 님, 2차 서류 접수가 확인되었어요. 빠진 서류가 있으면 담당자가 따로 안내드릴게요.'
+    },
+    3: {
+      name: '부채증명서 발급', tone: 'wait', icon: '🧾',
+      bannerTitle: '지금은 부채증명서를 모으는 중이에요 (평균 3~7일)',
+      bannerText: '이번 주에도 정상 진행 중이며 담당자가 변동사항을 확인하고 있습니다!',
+      cta: false,
+      now: '은행·카드사 같은 금융기관에서 부채증명서를 받아 정리하고 있어요.',
+      eta: '보통 3~7일',
+      prepare: '따로 준비하실 것은 없어요. 편하게 기다려 주세요.',
+      faq: [
+        ['부채증명서가 뭐예요?', '내가 갚아야 할 빚이 얼마인지 금융기관이 확인해 주는 서류예요. 법원에 내는 서류의 바탕이 돼요.'],
+        ['제가 기관에 전화해야 하나요?', '아니요. 사무소에서 발급을 진행하고 있어요. 궁금한 점은 담당자에게 물어보세요.']
+      ],
+      talk: '홍길동 님, 지금은 부채증명서를 모으고 있어요. 기관에서 서류가 오는 대로 담당자가 하나씩 확인하고 있어요.'
+    },
+    4: {
+      name: '법원 사건 접수', tone: 'wait', icon: '⚖️',
+      bannerTitle: '지금은 법원 심사 대기 중이에요 (평균 2~4주)',
+      bannerText: '이번 주에도 정상 진행 중이며 담당자가 변동사항을 확인하고 있습니다!',
+      cta: false,
+      now: '개인회생 신청서를 법원에 냈어요. 이제 법원이 서류를 살펴보는 단계예요.',
+      eta: '법원 심사 평균 2~4주',
+      prepare: '따로 준비하실 것은 없어요. 법원이나 사무소에서 연락이 오면 받아 주세요.',
+      faq: [
+        ['접수됐는데 왜 아무 연락이 없나요?', '법원 심사는 보통 2~4주 걸려요. 기다리는 동안에도 담당자가 진행 상황을 확인하고 있어요.'],
+        ['접수만으로 독촉이 멈추나요?', '접수 뒤 금지명령이 나오면 추심·독촉이 멈출 수 있어요. 결정이 나오는 대로 바로 알려드릴게요.']
+      ],
+      talk: '홍길동 님, 개인회생 신청서가 법원에 접수되었어요. 법원 심사는 보통 2~4주 걸려요. 궁금한 점은 담당자에게 문의해 주세요.'
+    },
+    5: {
+      name: '금지명령 결정 (독촉 중단)', tone: 'wait', icon: '🛡️',
+      bannerTitle: '지금은 법원 심사 대기 중이에요 (개시결정까지 평균 2~4주)',
+      bannerText: '이번 주에도 정상 진행 중이며 담당자가 변동사항을 확인하고 있습니다!',
+      cta: false,
+      now: '법원이 금지명령을 내렸어요. 이제 채권자의 추심·독촉이 멈춰요.',
+      eta: '결정문 확인 후 보통 1~2일 안에 안내',
+      prepare: '독촉 전화나 문자가 오면 ‘법원 금지명령이 결정됐다’고 말해 주세요.',
+      faq: [
+        ['금지명령이 뭐예요?', '채권자가 직접 전화하거나 찾아와서 빚을 받아가지 못하게 법원이 막아 주는 결정이에요.'],
+        ['전화가 계속 오면 어떡하죠?', '담당자에게 알려 주세요. 어떻게 대응하면 되는지 차근차근 안내해 드릴게요.']
+      ],
+      talk: '홍길동 님, 법원의 금지명령 결정이 나왔어요! 이제 추심·독촉은 멈춥니다. 다음 단계는 개시결정이에요.'
+    },
+    6: {
+      name: '개시결정', tone: 'wait', icon: '🌱',
+      bannerTitle: '지금은 법원 심사 대기 중이에요 (인가결정까지 평균 2~3개월)',
+      bannerText: '이번 주에도 정상 진행 중이며 담당자가 변동사항을 확인하고 있습니다!',
+      cta: false,
+      now: '법원이 개인회생 절차를 시작하기로 결정했어요. 이제 변제 계획에 따라 인가를 기다려요.',
+      eta: '인가결정까지 평균 2~3개월',
+      prepare: '변제금을 낼 준비를 해 주세요. 납부 금액과 날짜는 담당자가 알려드려요.',
+      faq: [
+        ['개시결정이 뭐예요?', '법원이 ‘개인회생 절차를 진행하겠다’고 공식으로 결정한 거예요.'],
+        ['이제 제가 뭘 해야 하나요?', '변제 계획에 따라 매달 변제금을 내면 돼요. 세부 일정은 담당자가 안내드려요.']
+      ],
+      talk: '홍길동 님, 개시결정이 나왔어요. 이제 변제 계획에 따라 진행됩니다. 다음은 인가결정이에요.'
+    },
+    7: {
+      name: '인가결정 · 새 출발', tone: 'celebrate', icon: '🎉',
+      bannerTitle: '인가결정이 나왔어요! 정말 축하드려요 🎉',
+      bannerText: '힘든 시간을 잘 버텨내셨어요. 이제 새 출발을 응원합니다!',
+      cta: false,
+      now: '법원이 변제 계획을 받아들였어요(인가결정). 이제 정해진 기간 동안 변제금을 내면 돼요.',
+      eta: '인가 후 변제 기간 (보통 3년)',
+      prepare: '정해진 날짜에 맞춰 매달 변제금을 내 주세요.',
+      faq: [
+        ['인가결정이 뭐예요?', '법원이 ‘이 변제 계획대로 진행하라’고 최종으로 결정한 거예요.'],
+        ['변제를 다 내면 어떻게 되나요?', '변제를 마치면 면책 신청을 해서 남은 빚을 정리해요. 자세한 절차는 담당자가 안내드려요.']
+      ],
+      talk: '홍길동 님, 인가결정이 나왔어요! 정말 축하드려요. 남은 절차와 변제 일정은 담당자가 안내드릴게요.'
+    }
+  };
+
+  /* 성함 확인은 됐지만 아직 승인·서류 확인 중인 단계 (미승인 대기) */
+  var VARIANT_RECEIVED = {
+    name: '상담·계약 접수', tone: 'info', icon: '🤝',
+    bannerTitle: '상담·계약이 접수되었어요!',
+    bannerText: '담당자가 확인하고 있어요. 다음 단계는 담당자가 직접 안내드릴게요.',
+    cta: false,
+    now: '상담과 계약이 접수되어 확인 중이에요. 확인되는 대로 담당자가 다음 단계를 안내드려요.',
+    eta: '보통 1~2일',
+    prepare: '아직 준비하실 것은 없어요. 담당자 연락을 기다려 주세요.',
+    faq: [
+      ['다음은 어떻게 되나요?', '담당자가 확인을 마치면 2차 서류 안내를 보내드려요.'],
+      ['서류를 미리 준비해도 되나요?', '신분증과 소득·재산 서류를 미리 챙겨 두시면 좋아요.']
+    ],
+    talk: '홍길동 님, 상담·계약이 접수되었어요. 담당자가 확인 후 다음 단계를 안내드릴게요.'
+  };
+
+  /* 금지명령 기각 → 중립 안내 (거짓 '정상 진행' 금지) */
+  var VARIANT_REVIEW = {
+    name: '법원 결정 확인 중', tone: 'info', icon: '⚖️',
+    bannerTitle: '법원 결정 확인 중 · 담당자 안내 예정',
+    bannerText: '담당자가 확인 후 별도 안내드립니다. 궁금한 점은 사무소로 연락 주세요.',
+    cta: false,
+    now: '법원의 결정 내용을 담당자가 확인하고 있어요. 확인되는 대로 차분히 안내드릴게요.',
+    eta: '담당자 안내 예정',
+    prepare: '따로 준비하실 것은 없어요. 담당자의 연락을 기다려 주세요.',
+    faq: [
+      ['결과가 언제 나오나요?', '담당자가 결정문을 확인한 뒤 문자나 전화로 안내드려요.'],
+      ['제가 뭘 해야 하나요?', '따로 준비하실 것은 없어요. 연락을 받아 주시면 돼요.']
+    ],
+    talk: null
+  };
+
+  /* 기각 · 취하 · 폐지 → 중립 안내 (거짓 '정상 진행' 금지) */
+  var VARIANT_EXCEPTION = {
+    name: '안내 확인 중', tone: 'info', icon: '📋',
+    bannerTitle: '법원 결정 확인 중 · 담당자 안내 예정',
+    bannerText: '담당자가 확인 후 별도 안내드립니다. 궁금한 점은 사무소로 연락 주세요.',
+    cta: false,
+    now: '현재 진행 상태를 담당자가 확인하고 있어요. 확인 후 별도로 안내드릴게요.',
+    eta: '담당자 안내 예정',
+    prepare: '따로 준비하실 것은 없어요. 담당자의 연락을 기다려 주세요.',
+    faq: [
+      ['지금 어떻게 되고 있나요?', '담당자가 사건 내용을 확인한 뒤 별도로 안내드려요.'],
+      ['전화하면 바로 알 수 있나요?', '사무소 02-6953-7972로 연락 주시면 담당자가 확인해 드려요.']
+    ],
+    talk: null
+  };
+
+  var APP = { mode: '', token: '', data: null, demoBase: null, demoStep: 4 };
+  var toastTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+
+  function showToast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2800);
+  }
+
+  function todayIso() {
+    var d = new Date();
+    var y = d.getFullYear(), m = d.getMonth() + 1, dd = d.getDate();
+    return y + '-' + (m < 10 ? '0' + m : m) + '-' + (dd < 10 ? '0' + dd : dd);
+  }
+  function isoAddDays(iso, days) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(iso))) return '';
+    var t = Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) + days * 86400000;
+    var d = new Date(t);
+    var y = d.getUTCFullYear(), m = d.getUTCMonth() + 1, dd = d.getUTCDate();
+    return y + '-' + (m < 10 ? '0' + m : m) + '-' + (dd < 10 ? '0' + dd : dd);
+  }
+  function daysBetween(a, b) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(a) || !/^\d{4}-\d{2}-\d{2}$/.test(b)) return null;
+    var ta = Date.UTC(+a.slice(0, 4), +a.slice(5, 7) - 1, +a.slice(8, 10));
+    var tb = Date.UTC(+b.slice(0, 4), +b.slice(5, 7) - 1, +b.slice(8, 10));
+    return Math.round((tb - ta) / 86400000);
+  }
+  function fmtDateShort(iso) {
+    iso = String(iso || '');
+    if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) return (+iso.slice(5, 7)) + '.' + (+iso.slice(8, 10));
+    if (/^\d{4}-\d{2}$/.test(iso)) return iso.slice(0, 4) + '.' + iso.slice(5, 7);
+    return iso;
+  }
+
+  function apiGet(params, cb) {
+    var qs = [];
+    for (var k in params) {
+      if (Object.prototype.hasOwnProperty.call(params, k) && params[k] != null) qs.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k]));
+    }
+    var url = API_URL + (API_URL.indexOf('?') >= 0 ? '&' : '?') + qs.join('&');
+    var done = false;
+    function once(r) { if (done) return; done = true; cb(r); }
+    try {
+      fetch(url, { method: 'GET', cache: 'no-store' })
+        .then(function (r) { return r.text(); })
+        .then(function (t) {
+          var j = null;
+          try { j = JSON.parse(t); } catch (e) {}
+          once(j || { ok: false, message: '연결이 잠시 불안정해요. 잠시 후 다시 시도해 주세요.' });
+        })
+        .catch(function () { once({ ok: false, message: '연결이 잠시 불안정해요. 잠시 후 다시 시도해 주세요.' }); });
+    } catch (e) { once({ ok: false, message: '연결이 잠시 불안정해요. 잠시 후 다시 시도해 주세요.' }); }
+  }
+
+  function setView(name) {
+    var map = { loading: 'view-loading', login: 'view-login', error: 'view-error', result: 'view-result' };
+    for (var k in map) { var el = $(map[k]); if (el) el.hidden = (k !== name); }
+    $('quick-bar').hidden = (name !== 'result');
+  }
+
+  function showLogin() {
+    APP.mode = 'login';
+    APP.data = null;
+    $('demo-badge').hidden = true;
+    setView('login');
+  }
+
+  function showError(msg) {
+    APP.mode = 'error';
+    $('demo-badge').hidden = true;
+    $('error-text').textContent = msg || '페이지를 불러올 수 없어요. 잠시 후 다시 시도해 주세요.';
+    setView('error');
+  }
+
+  function showLoginErr(msg) {
+    var el = $('login-err');
+    if (msg) { el.textContent = msg; el.hidden = false; }
+    else { el.textContent = ''; el.hidden = true; }
+  }
+
+  function doLookup() {
+    var nameEl = $('in-name'), l4El = $('in-last4');
+    var nm = nameEl.value.replace(/\s+/g, ' ').trim();
+    var l4 = l4El.value.replace(/\D/g, '').slice(-4);
+    if (!nm) { showLoginErr('성함을 입력해 주세요.'); nameEl.focus(); return; }
+    if (l4.length !== 4) { showLoginErr('휴대폰 번호 뒤 4자리를 숫자 4자리로 입력해 주세요.'); l4El.focus(); return; }
+    showLoginErr('');
+    var btn = $('lookup-btn');
+    btn.disabled = true;
+    btn.textContent = '확인하고 있어요…';
+    apiGet({ action: 'lookup', name: nm, last4: l4 }, function (res) {
+      btn.disabled = false;
+      btn.textContent = '내 진행 상황 확인하기';
+      if (res && res.ok && res.found) {
+        renderResult(res, 'lookup');
+      } else {
+        showLoginErr((res && res.message) || '일치하는 사건을 찾지 못했어요. 입력하신 성함과 휴대폰 뒷자리 4자리를 확인해 주세요.');
+      }
+    });
+  }
+
+  function startToken(t) {
+    APP.token = t;
+    APP.mode = 'token';
+    $('demo-badge').hidden = true;
+    setView('loading');
+    apiGet({ action: 'byToken', t: t }, function (res) {
+      if (res && res.ok && res.found) {
+        renderResult(res, 'token');
+      } else {
+        showError((res && res.message) || '링크가 만료되었거나 올바르지 않아요. 성함과 뒤 4자리로 다시 조회해 주세요.');
+      }
+    });
+  }
+
+  function demoFallback() {
+    var today = todayIso();
+    var off = function (d) { return isoAddDays(today, d); };
+    return {
+      ok: true, found: true, demo: true, name: '홍길동', kindLabel: '개인회생',
+      court: '서울', caseNo: '서울 2026개회000000', team: '1팀', manager: '김경화',
+      dates: { '1': off(-25), '2': off(-22), '3': off(-18), '4': off(-9), '5': off(-5), '6': off(-2), '7': off(0) },
+      today: today
+    };
+  }
+
+  function startDemo() {
+    APP.mode = 'demo';
+    APP.demoStep = 4;
+    setView('loading');
+    apiGet({ action: 'demo' }, function (res) {
+      if (!res || !res.ok || !res.found || !res.dates) res = demoFallback();
+      APP.demoBase = res;
+      renderDemo(4);
+    });
+  }
+
+  function renderDemo(step) {
+    APP.demoStep = step;
+    var base = APP.demoBase || demoFallback();
+    APP.demoBase = base;
+    var dates = {}, stepDates = [], last = '';
+    for (var i = 1; i <= step; i++) {
+      var v = base.dates[String(i)];
+      if (v) {
+        dates[String(i)] = v;
+        stepDates.push({ step: i, label: STEP_LABEL[i], date: v });
+        if (v > last) last = v;
+      }
+    }
+    var today = base.today || todayIso();
+    var wd = 0;
+    if (last) { var dd = daysBetween(last, today); if (dd != null && dd > 0) wd = dd; }
+    var state = (step === 7) ? 'complete' : 'normal';
+    var d = {
+      ok: true, found: true, demo: true, mode: 'demo',
+      name: base.name, kindLabel: '개인회생', court: base.court, caseNo: base.caseNo,
+      team: base.team, manager: base.manager,
+      stage: step, state: state, exceptionKind: '', statusText: STEP_STATUS[step],
+      lastDoneStep: step - 1, progressPct: STEP_PCT[step],
+      dates: dates, stepDates: stepDates, waitingDays: wd, lastUpdate: last,
+      lastChecked: today, today: today, npsKey: 'demo'
+    };
+    renderResult(d, 'demo');
+  }
+
+  function contentFor(d) {
+    if (d.state === 'exception') return VARIANT_EXCEPTION;
+    if (d.state === 'review') return VARIANT_REVIEW;
+    if (d.state === 'received') return VARIANT_RECEIVED;
+    return STEPS[d.stage] || STEPS[4];
+  }
+
+  function resetNps() {
+    var btns = document.querySelectorAll('.score-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.remove('active');
+      btns[i].setAttribute('aria-pressed', 'false');
+    }
+    $('nps-high').hidden = true;
+    $('nps-low').hidden = true;
+  }
+
+  function setScore(score) {
+    var btns = document.querySelectorAll('.score-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = Number(btns[i].getAttribute('data-score')) === score;
+      btns[i].classList.toggle('active', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var high = score >= 9;
+    if (high) {
+      $('high-score-tag').textContent = score + '점';
+      $('nps-high').hidden = false;
+      $('nps-low').hidden = true;
+    } else {
+      $('low-score-tag').textContent = score + '점';
+      $('nps-low').hidden = false;
+      $('nps-high').hidden = true;
+    }
+    var res = high ? $('nps-high') : $('nps-low');
+    if (res.scrollIntoView) res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (APP.mode === 'demo') return;
+    var ident = (APP.mode === 'token') ? APP.token : ((APP.data && APP.data.npsKey) || '');
+    if (!ident) return;
+    apiGet({ action: 'nps', token_or_key: ident, score: score, stage: (APP.data && APP.data.stage) || 0 }, function (r) {
+      if (!r || !r.ok) showToast('점수를 저장하지 못했어요. 잠시 후 다시 시도해 주세요.');
+    });
+  }
+
+  function renderResult(d, mode) {
+    APP.data = d;
+    APP.mode = mode;
+    setView('result');
+
+    var isDemo = (mode === 'demo');
+    $('demo-badge').hidden = !isDemo;
+    $('hero').classList.toggle('readonly', !isDemo);
+    $('demo-card').hidden = !isDemo;
+
+    var stage = d.stage || 0;
+    var state = d.state || 'normal';
+    var exception = (state === 'exception');
+    var c = contentFor(d);
+    var limit = exception ? (d.lastDoneStep || 0) : stage;
+
+    // 히어로
+    $('hero-who').textContent = d.name + ' 님의 ' + (d.kindLabel || '개인회생');
+    $('hero-step').textContent = exception ? '확인 필요' : (stage + '/7단계');
+    $('hero-status').textContent = exception ? '담당자 안내 예정' : (d.statusText || STEP_STATUS[stage] || '');
+    if (d.caseNo) $('case-no').textContent = '사건번호 ' + d.caseNo + (isDemo ? ' · 가상 예시' : '');
+    else $('case-no').textContent = isDemo ? '사건번호 2026개회000000 · 가상 예시' : '사건번호는 법원 접수 후 안내드려요';
+
+    var pct = (typeof d.progressPct === 'number') ? d.progressPct : (STEP_PCT[stage] || 0);
+    $('progress-fill').style.width = pct + '%';
+    $('progress-fill').classList.toggle('exc', exception);
+    $('progress-pct').textContent = pct + '%';
+    $('progress-track').setAttribute('aria-valuenow', String(pct));
+
+    // 스텝퍼
+    var dots = document.querySelectorAll('.step-dot');
+    for (var i = 0; i < dots.length; i++) {
+      var n = Number(dots[i].getAttribute('data-step'));
+      var li = dots[i].parentNode;
+      var isDone, isActive;
+      if (exception) { isDone = (n <= limit); isActive = false; }
+      else { isDone = (n < stage); isActive = (n === stage); }
+      li.classList.toggle('done', isDone);
+      li.classList.toggle('active', isActive);
+      dots[i].classList.toggle('done', isDone);
+      dots[i].classList.toggle('active', isActive);
+      dots[i].querySelector('.dot').textContent = isDone ? '✓' : String(n);
+      if (isActive) dots[i].setAttribute('aria-current', 'step');
+      else dots[i].removeAttribute('aria-current');
+    }
+
+    // 예시 모드 단계 칩
+    if (isDemo) {
+      var chips = document.querySelectorAll('.chip');
+      for (var c2 = 0; c2 < chips.length; c2++) {
+        var on = Number(chips[c2].getAttribute('data-step')) === stage;
+        chips[c2].classList.toggle('active', on);
+        chips[c2].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    }
+
+    // 안심 배너
+    var banner = $('safety-banner');
+    banner.setAttribute('data-tone', exception ? 'info' : (c.tone || 'wait'));
+    $('banner-icon').textContent = c.icon || '⚖️';
+    var bTitle = c.bannerTitle || '';
+    if (!exception && !isDemo && (d.waitingDays || 0) > 28) bTitle = bTitle.replace(/\s*\([^)]*평균[^)]*\)/g, '');
+    $('banner-title').textContent = bTitle;
+    $('banner-text').textContent = c.bannerText || '';
+
+    var lc = '✓ 마지막 확인: 오늘(' + (d.lastChecked || d.today || todayIso()) + ')';
+    if (!exception && d.waitingDays > 0) lc += ' · 마지막 진행 후 ' + d.waitingDays + '일째';
+    $('last-check').textContent = lc;
+
+    var showCta = (state === 'normal' && stage === 2);
+    $('banner-cta').hidden = !showCta;
+    banner.classList.remove('pop');
+    void banner.offsetWidth;
+    banner.classList.add('pop');
+
+    // 이번 단계 핵심 카드
+    $('step-kicker').textContent = exception ? '안내 확인 중' : (stage + '단계 · ' + (c.name || STEP_LABEL[stage] || ''));
+    $('now-text').textContent = c.now || '';
+    $('eta').textContent = c.eta || '';
+    $('prepare').textContent = c.prepare || '';
+    $('tile-court').textContent = d.caseNo ? d.caseNo : (isDemo ? '서울 2026개회000000' : '법원 접수 후 안내');
+    var mgrTxt = '';
+    if (d.team) mgrTxt += d.team;
+    if (d.manager) mgrTxt += (mgrTxt ? ' · ' : '') + d.manager + ' 사무장';
+    $('tile-mgr').textContent = mgrTxt || '담당자 안내 예정';
+
+    // 단계별 날짜 칩
+    var drow = $('dates-row');
+    drow.innerHTML = '';
+    var sd = d.stepDates || [];
+    var anyDate = false;
+    for (var k = 0; k < sd.length; k++) {
+      if (sd[k].step > limit) continue;
+      var span = document.createElement('span');
+      span.className = 'date-chip';
+      var b = document.createElement('b');
+      b.textContent = sd[k].step;
+      span.appendChild(b);
+      span.appendChild(document.createTextNode(' ' + (sd[k].label || STEP_LABEL[sd[k].step] || '') + ' '));
+      var em = document.createElement('em');
+      em.textContent = fmtDateShort(sd[k].date);
+      span.appendChild(em);
+      drow.appendChild(span);
+      anyDate = true;
+    }
+    drow.hidden = !anyDate;
+    $('dates-title').hidden = !anyDate;
+
+    // FAQ
+    var faqBox = $('faq-list');
+    faqBox.innerHTML = '';
+    var faq = c.faq || [];
+    for (var f = 0; f < faq.length; f++) {
+      var det = document.createElement('details');
+      det.className = 'faq';
+      var sum = document.createElement('summary');
+      var qwrap = document.createElement('span');
+      qwrap.className = 'faq-q';
+      var qm = document.createElement('span');
+      qm.className = 'qmark';
+      qm.textContent = 'Q.';
+      qwrap.appendChild(qm);
+      qwrap.appendChild(document.createTextNode(faq[f][0]));
+      sum.appendChild(qwrap);
+      var ans = document.createElement('p');
+      ans.className = 'faq-a';
+      ans.textContent = 'A. ' + faq[f][1];
+      det.appendChild(sum);
+      det.appendChild(ans);
+      faqBox.appendChild(det);
+    }
+
+    // 알림톡 미리보기
+    if (!c.talk) {
+      $('alimtalk').hidden = true;
+    } else {
+      $('alimtalk').hidden = false;
+      $('talk-text').textContent = String(c.talk).replace(/홍길동/g, d.name);
+    }
+
+    // 만족도(NPS): 5단계(금지명령) · 7단계(인가) 정상 진행일 때만
+    var npsOn = (state === 'normal' && (stage === 5 || stage === 7)) || (state === 'complete');
+    $('nps-card').hidden = !npsOn;
+    resetNps();
+
+    // 푸터 · 돌아가기 링크
+    $('foot-demo').hidden = !isDemo;
+    $('foot-live').hidden = isDemo;
+    $('back-link').hidden = false;
+    $('back-link-a').textContent = isDemo ? '실제 조회 화면으로 →' : (mode === 'token' ? '성함으로 조회하기 →' : '다른 분 조회하기 →');
+  }
+
+  // ---- 이벤트 ----
+  $('lookup-form').addEventListener('submit', function (ev) { ev.preventDefault(); doLookup(); });
+
+  var stepTriggers = document.querySelectorAll('.step-dot, .chip');
+  for (var t = 0; t < stepTriggers.length; t++) {
+    stepTriggers[t].addEventListener('click', function () {
+      if (APP.mode !== 'demo') return;
+      var step = Number(this.getAttribute('data-step'));
+      if (STEPS[step]) renderDemo(step);
+    });
+  }
+
+  var scoreBtns = document.querySelectorAll('.score-btn');
+  for (var sb = 0; sb < scoreBtns.length; sb++) {
+    scoreBtns[sb].addEventListener('click', function () {
+      setScore(Number(this.getAttribute('data-score')));
+    });
+  }
+
+  $('review-btn').addEventListener('click', function (ev) {
+    if (APP.mode === 'demo') {
+      ev.preventDefault();
+      showToast('예시 화면이에요 · 실제 서비스에서는 네이버 리뷰 작성 화면으로 이동해요');
+    }
+  });
+
+  function goDocs() {
+    if (APP.mode === 'demo') { showToast('예시 화면이에요 · 실제 서비스에서는 2차 서류 간편 제출 페이지로 이동해요'); return; }
+    window.location.href = DOCS_URL;
+  }
+  $('banner-cta').addEventListener('click', goDocs);
+  $('btn-submit').addEventListener('click', goDocs);
+  $('btn-contact').addEventListener('click', function () {
+    if (APP.mode === 'demo') { showToast('예시 화면이에요 · 실제 서비스에서는 담당자에게 바로 전화가 연결돼요'); return; }
+    window.location.href = TEL_URL;
+  });
+
+  function boot() {
+    try {
+      var q = new URLSearchParams(window.location.search || '');
+      if (q.get('demo') === '1') { startDemo(); return; }
+      var tk = q.get('t') || q.get('token') || '';
+      if (tk) { startToken(tk); return; }
+      showLogin();
+    } catch (e) { showLogin(); }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
