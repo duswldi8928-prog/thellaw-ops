@@ -1994,7 +1994,7 @@ function beDetailHtml(){
   var f = SNAP.finance.fixedCost, be = SNAP.finance.breakeven, t = beTiers();
   var parts = f.items.map(function(x){ return esc(x.label) + ' ' + manShort(x.amt); }).join(' + ');
   return '<p class="note">' + esc(f.note) + '</p>' +
-    '<p class="note"><b>① 기본 고정비</b> ' + manShort(t.base) + ' 원 = ' + parts + ' → ÷ 건당 수입(수당 후) 약 ' + manShort(t.unit) + ' 원 = ' + (t.base/t.unit).toFixed(1) + '건 → 올림 <b>' + t.baseCnt + '건</b> (' + t.baseCnt + '건↑ 흑자 · ' + (t.baseCnt-1) + '건이면 ' + fmtInt(Math.round((t.base - (t.baseCnt-1)*t.unit)/10000)) + '만 원 적자)</p>' +
+    '<p class="note"><b>① 기본 고정비</b> ' + manShort(t.base) + ' 원 = ' + parts + ' → ÷ 건당 수입(수당 후) 약 ' + manShort(t.unit) + ' 원 = ' + (t.base/t.unit).toFixed(1) + '건 → 올림 <b>' + t.baseCnt + '건</b> (' + t.baseCnt + '건↑ 흑자 · 한 건 적으면 ' + fmtInt(Math.round((t.base - (t.baseCnt-1)*t.unit)/10000)) + '만 원 적자)</p>' +
     '<p class="note"><b>② 세금·기타경비 포함</b> + ' + esc(t.extraLabel) + ' 약 ' + manShort(t.extra) + ' 원 + ' + esc(t.vatLabel) + ' ' + manShort(t.vmin) + '~' + manShort(t.vmax) + ' 원 = 약 ' + manShort(t.taxMin) + '~' + manShort(t.taxMax) + ' 원 → <b>' + t.taxCntMin + '~' + t.taxCntMax + '건</b> (종소세·퇴직연금·환수 별도)</p>' +
     '<p class="note"><b>③ 예비비·잉여자금 포함</b> + ' + manShort(t.reserve) + ' 원 = 약 ' + manShort(t.allMin) + '~' + manShort(t.allMax) + ' 원 → <b>' + t.allCntMin + '~' + t.allCntMax + '건</b> (현장 마지노선 ' + be.fieldLine + '~65건과 일치)</p>' +
     '<p class="note">수학적 손익분기 월 ' + t.baseCnt + '건 (기본 고정비 ÷ 건당 수입, 올림) · 현장 마지노선 ' + be.fieldLine + '~65건 (현장 기준 80건 이하 주의)</p>';
