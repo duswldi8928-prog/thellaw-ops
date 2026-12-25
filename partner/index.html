@@ -93,17 +93,6 @@ button{font-family:inherit}
 .sum-num{display:flex; align-items:baseline; gap:2px; line-height:1}
 .sum-num b{font-size:30px; font-weight:800; letter-spacing:-.03em; color:var(--navy); font-variant-numeric:tabular-nums}
 .sum-num small{font-size:12px; font-weight:600; color:var(--faint)}
-.summary-bar{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; padding:10px 13px; background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:0 4px 14px rgba(15,30,58,.05)}
-.bar-rate{display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 6px; min-width:0}
-.bar-lab{font-size:12px; font-weight:700; color:var(--sub); letter-spacing:-.02em}
-.bar-val{display:inline-flex; align-items:baseline; gap:1px; line-height:1}
-.bar-val b{font-size:20px; font-weight:800; letter-spacing:-.03em; color:var(--navy); font-variant-numeric:tabular-nums}
-.bar-val small{font-size:11.5px; font-weight:700; color:var(--faint)}
-.bar-sub{font-size:11px; font-weight:600; color:var(--faint); letter-spacing:-.01em; white-space:nowrap}
-.settled-chip{display:inline-flex; align-items:center; gap:5px; flex:0 0 auto; font-size:12px; font-weight:700; color:var(--set-fg); background:var(--set-bg); border-radius:999px; padding:5px 11px; letter-spacing:-.01em}
-.settled-chip svg{width:12px; height:12px}
-.settled-chip b{font-weight:800}
-
 .chips{display:flex; gap:7px; margin-top:16px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{
@@ -170,8 +159,6 @@ button{font-family:inherit}
 .pill-ok{background:var(--ok-bg); color:var(--ok-fg)}
 .pill-wait{background:var(--wait-bg); color:var(--wait-fg)}
 .pill-cancel{background:var(--cx-bg); color:var(--cx-fg)}
-.set-chip{display:inline-flex; align-items:center; gap:3px; font-size:11.5px; font-weight:700; color:var(--set-fg); letter-spacing:-.01em; white-space:nowrap}
-.set-chip svg{width:11px; height:11px}
 
 .empty{padding:34px 16px 30px; text-align:center; background:#fff; border:1px solid var(--line); border-radius:18px}
 .empty-t{display:block; font-size:15px; font-weight:700; color:var(--sub)}
@@ -282,14 +269,6 @@ button{font-family:inherit}
           <span class="sum-num"><b id="nCancel">0</b><small>건</small></span>
         </button>
       </section>
-      <div class="summary-bar" aria-label="수납률 · 정산 요약">
-        <div class="bar-rate">
-          <span class="bar-lab">평균 수납률</span>
-          <span class="bar-val"><b id="avgRate">—</b><small id="avgPct" hidden>%</small></span>
-          <span class="bar-sub" id="avgSub"></span>
-        </div>
-        <span class="settled-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>정산 완료 <b id="nSettled">0</b>건</span>
-      </div>
 
       <div class="chips" role="group" aria-label="상태 필터">
         <button type="button" class="chip active" data-f="all" aria-pressed="true">전체 <span class="cn" id="cAll">0</span></button>
@@ -391,10 +370,6 @@ button{font-family:inherit}
     var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(String(s||''));
     return m ? (parseInt(m[2],10) + '월 ' + parseInt(m[3],10) + '일 ' + m[4] + ':' + m[5]) : String(s||'');
   }
-  function asOfShort(iso){
-    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
-    return m ? (parseInt(m[2], 10) + '.' + m[3]) : '';
-  }
   function stageCls(st){
     if (st === '계약 완료') return 'st-0';
     if (st === '접수 준비') return 'st-1';
@@ -481,17 +456,6 @@ button{font-family:inherit}
     $('nOk').textContent = num(s.approved);
     $('nWait').textContent = num(s.waiting);
     $('nCancel').textContent = num(s.canceled);
-    $('nSettled').textContent = num(s.settled);
-    var avg = (s.avgRate == null) ? null : Number(s.avgRate);
-    var hasAvg = (avg != null && isFinite(avg));
-    $('avgRate').textContent = hasAvg ? String(Math.round(avg)) : '—';
-    $('avgPct').hidden = !hasAvg;
-    if (!hasAvg) $('avgSub').textContent = '수납 데이터 집계 중';
-    else {
-      var sub = '기표 ' + num(s.rateCount) + '건';
-      var ao = asOfShort(d.paymentAsOf);
-      $('avgSub').textContent = sub + (ao ? (' · ' + ao + ' 기준') : ' 기준');
-    }
     var c = { all: rows.length, ok:0, wait:0, cancel:0 };
     for (var i=0;i<rows.length;i++) c[stKey(rows[i].status)]++;
     $('cAll').textContent = c.all; $('cOk').textContent = c.ok; $('cWait').textContent = c.wait; $('cCancel').textContent = c.cancel;
@@ -547,7 +511,6 @@ button{font-family:inherit}
         + (x.l4 ? '<span class="row-l4">뒤 4자리 ' + esc(x.l4) + '</span>' : '') + '</div>'
         + '<div class="row-date">' + esc(dateText(x)) + '</div></div>'
         + '<div class="row-side"><span class="pill pill-' + kk + '">' + esc(x.status) + '</span>'
-        + (x.settled ? '<span class="set-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>정산 완료</span>' : '')
         + '</div></div>'
         + '<div class="row-meta">'
         + '<span class="meta-itm"><span class="meta-lab">진행 단계</span><span class="stage-txt ' + stageCls(x.stage) + '"><i class="stage-dot" aria-hidden="true"></i>' + esc(x.stage || '—') + '</span></span>'
