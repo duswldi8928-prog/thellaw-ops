@@ -154,6 +154,12 @@ table.ftab code{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospac
 .toast{ position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(20px); background:var(--navy); color:#fff; padding:11px 18px; border-radius:999px; font-size:13px; font-weight:800; box-shadow:0 10px 26px rgba(8,18,34,.35); opacity:0; transition:opacity .2s, transform .2s; pointer-events:none; z-index:80; white-space:nowrap; max-width:92vw; overflow:hidden; text-overflow:ellipsis; }
 .toast.on{ opacity:1; transform:translateX(-50%) translateY(0); }
 
+@media (min-width:760px){
+  .board-head{ display:grid; grid-template-columns:auto 1fr; align-items:center; gap:4px 14px; }
+  .board-head h1{ grid-column:1; grid-row:1; }
+  .board-actions{ grid-column:2; grid-row:1; justify-content:flex-end; }
+  .board-sub{ grid-column:1 / -1; grid-row:2; min-width:0; }
+}
 @media (max-width:560px){
   .board{ padding:16px 14px 12px; }
   .board-head h1{ font-size:22px; }
