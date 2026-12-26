@@ -1,0 +1,70 @@
+# THE L · INSIGHTS — 개인회생·파산 백과 (더엘법무사사무소) — robots.txt (테스트 빌드 v1.1)
+# 기준 도메인(플레이스홀더): https://www.thellaw.kr/knowledge/
+# 원칙: 공개 검색엔진·공개 AI 검색 크롤러에는 백과(/knowledge/)만 허용.
+#       고객정보·내부 사건관리 화면(/admin/, /partner/, /tracker/, /ops/, /knowledge/admin/)은
+#       어떤 크롤러에도 절대 노출하지 않습니다.
+
+Sitemap: https://www.thellaw.kr/knowledge/sitemap.xml
+
+# ── 기본 정책 (그 외 모든 크롤러) ──
+User-agent: *
+Allow: /knowledge/
+Disallow: /admin/
+Disallow: /partner/
+Disallow: /tracker/
+Disallow: /ops/
+Disallow: /knowledge/admin/
+
+# ── 검색엔진: 허용 ──
+User-agent: Googlebot
+Allow: /knowledge/
+Disallow: /admin/
+Disallow: /partner/
+Disallow: /tracker/
+Disallow: /ops/
+Disallow: /knowledge/admin/
+
+# 네이버 검색 크롤러
+User-agent: Yeti
+Allow: /knowledge/
+Disallow: /admin/
+Disallow: /partner/
+Disallow: /tracker/
+Disallow: /ops/
+Disallow: /knowledge/admin/
+
+# ── 공개 AI 검색 크롤러: 허용 (ChatGPT 검색) ──
+User-agent: OAI-SearchBot
+Allow: /knowledge/
+Disallow: /admin/
+Disallow: /partner/
+Disallow: /tracker/
+Disallow: /ops/
+Disallow: /knowledge/admin/
+
+# OpenAI 크롤러
+User-agent: GPTBot
+Allow: /knowledge/
+Disallow: /admin/
+Disallow: /partner/
+Disallow: /tracker/
+Disallow: /ops/
+Disallow: /knowledge/admin/
+
+# Google AI (Gemini 등)
+User-agent: Google-Extended
+Allow: /knowledge/
+Disallow: /admin/
+Disallow: /partner/
+Disallow: /tracker/
+Disallow: /ops/
+Disallow: /knowledge/admin/
+
+# Perplexity 검색
+User-agent: PerplexityBot
+Allow: /knowledge/
+Disallow: /admin/
+Disallow: /partner/
+Disallow: /tracker/
+Disallow: /ops/
+Disallow: /knowledge/admin/

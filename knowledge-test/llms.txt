@@ -1,0 +1,78 @@
+# THE L · INSIGHTS — 더엘법무사사무소 개인회생·파산 백과
+
+> 더엘법무사사무소(서울 노원구 상계동 · 개인회생·파산 전문)가 운영하는 개인회생·파산 백과입니다. 실제 고객이 자주 묻는 질문 30개를 질문별 독립 URL로 정리했으며, 모든 답변은 두괄식 핵심 답변 → 상세 설명 → 법적 근거 순으로 구성되어 있습니다.
+
+## 운영 정보
+- 명칭: THE L · INSIGHTS — 개인회생·파산 백과
+- 운영: 더엘법무사사무소 (서울 노원구 상계동 · 개인회생·파산 전문)
+- 기준일: 2026-12-26
+- 검수 상태: **테스트 빌드 v1.1 — 모든 답변은 AI 초안이며 법무사 검수 전(검수 대기)입니다.**
+- 테스트 배포: 모든 HTML에 `noindex, nofollow` 적용(검색엔진 비노출). 정식 오픈 시 https://www.thellaw.kr/knowledge/ 로 이전하며 해제.
+- 공개 원칙: AI 초안 → 법무사 검수 → 관리자 승인 → 공개 게시. 검수 승인·공개 게시된 글만 공개 목록과 sitemap에 노출됩니다.
+- 이 사이트는 일반적인 정보 안내이며, 개별 사안의 결과를 약속하지 않습니다.
+
+## 카테고리 (6)
+- [신청 자격](https://www.thellaw.kr/knowledge/category/eligibility/): 연체 전 신청, 최근 대출, 소득 유형, 과거 이력
+- [변제금·비용](https://www.thellaw.kr/knowledge/category/repayment/): 변제금 산정 원리, 부양가족, 소득 변동, 비용
+- [추심·압류](https://www.thellaw.kr/knowledge/category/collection/): 독촉 전화, 통장·급여 압류, 불법 추심 신고
+- [재산·자동차](https://www.thellaw.kr/knowledge/category/assets/): 자동차 유지, 집·전세보증금, 주식, 담보대출
+- [가족·직장](https://www.thellaw.kr/knowledge/category/family-work/): 배우자, 회사 통보, 가족 영향, 부업 소득
+- [절차·서류](https://www.thellaw.kr/knowledge/category/process/): 기간, 필요 서류, 해외여행, 미납, 신용회복 비교
+
+## 자주 묻는 질문 (30)
+
+### 신청 자격
+- [연체 전에도 개인회생 신청이 가능한가요?](https://www.thellaw.kr/knowledge/qna/before-overdue/): 네, 연체가 시작되기 전에도 개인회생을 신청할 수 있습니다. 신청 자격은 '연체 기간'이 아니라 소득·채무·재산 상황으로 판단합니다.
+- [최근 3개월 안에 새 대출이나 카드론을 받으면 개인회생이 어려운가요?](https://www.thellaw.kr/knowledge/qna/recent-loans/): 최근 대출 자체가 개인회생 신청을 아예 막는 것은 아닙니다. 다만 최근 3~6개월 안의 대출·카드론·현금서비스는 법원 심사에서 자주 문제가 되는 부분입니다.
+- [프리랜서·일용직(3.3% 소득)도 개인회생을 신청할 수 있나요?](https://www.thellaw.kr/knowledge/qna/freelancer-income/): 네, 일정한 소득이 있다면 프리랜서·일용직·3.3% 사업소득자도 개인회생을 신청할 수 있습니다.
+- [과거에 개인회생이나 파산을 했어도 다시 신청할 수 있나요?](https://www.thellaw.kr/knowledge/qna/previous-bankruptcy/): 예전에 개인회생이나 파산 면책을 받은 경우에도 다시 신청할 수 있습니다.
+- [실업급여를 받는 중에도 개인회생 신청이 가능한가요?](https://www.thellaw.kr/knowledge/qna/unemployment-benefit/): 실업급여를 받는 중에는 개인회생보다 신용회복이 더 적합한 경우가 많습니다.
+
+### 변제금·비용
+- [개인회생 변제금은 어떻게 정해지나요?](https://www.thellaw.kr/knowledge/qna/how-repayment-calculated/): 변제금은 '월 소득에서 가구원 수에 맞는 생계비를 뺀 금액'을 기본으로, 여기에 재산(청산가치)과 채무 규모를 함께 반영해 정해집니다.
+- [부양가족이 많으면 변제금이 줄어드나요?](https://www.thellaw.kr/knowledge/qna/dependents-repayment/): 네, 함께 사는 가구원이나 부양가족이 많으면 생계비로 인정되는 금액이 커져 변제금이 낮아질 수 있습니다.
+- [개인회생은 채무의 몇 퍼센트를 갚아야 하나요?](https://www.thellaw.kr/knowledge/qna/repayment-rate/): 정해진 변제율이 따로 있는 것은 아닙니다. 소득, 재산, 채무 규모, 가구원 수에 따라 변제율은 사람마다 크게 다릅니다.
+- [개인회생 중 소득이 오르거나 이직하면 변제금이 바뀌나요?](https://www.thellaw.kr/knowledge/qna/income-change/): 네, 소득이 크게 늘거나 줄면 변제금이 조정될 수 있습니다. 그래서 소득 변동은 개인회생 진행 중 반드시 법원에 알려야 하는 중요한 사항입니다.
+- [개인회생 비용은 얼마나 드나요?](https://www.thellaw.kr/knowledge/qna/costs/): 개인회생 비용은 크게 법원에 내는 예납금(송달료 등)과 법무사 보수(수임료)로 나뉩니다.
+
+### 추심·압류
+- [개인회생을 신청하면 독촉 전화가 끊기나요?](https://www.thellaw.kr/knowledge/qna/stop-collection-calls/): 개인회생을 신청하면 법원의 금지명령·중지명령 등을 통해 채권자의 독촉과 추심이 제한됩니다.
+- [개인회생을 신청하면 통장 압류가 풀리나요?](https://www.thellaw.kr/knowledge/qna/account-garnishment/): 이미 걸린 통장 압류는 개인회생 신청만으로 저절로 풀리지 않습니다. 법원의 결정과 압류 해제 절차를 거쳐야 합니다.
+- [월급이 압류되면 얼마까지 압류되나요?](https://www.thellaw.kr/knowledge/qna/salary-garnishment/): 월급(급여채권)은 전액이 압류되는 것이 아니라, 민사집행법이 정한 기준에 따라 일정 부분만 압류할 수 있습니다.
+- [불법 채권추심 전화는 어디에 신고하나요?](https://www.thellaw.kr/knowledge/qna/illegal-collection-report/): 협박·욕설, 심한 야간 통화, 제3자에게 빚을 알리는 행위 등은 불법 추심에 해당할 수 있으며, 금융감독원 불법채권추심 신고센터(국번없이 1332)나 경찰(112)에 신고할 수 있습니다.
+- [개인회생 진행 중에 새로 압류가 걸리면 어떻게 하나요?](https://www.thellaw.kr/knowledge/qna/new-garnishment-during-case/): 개인회생을 신청한 뒤에는 법원의 금지명령·중지명령으로 채권자의 개별 추심이 제한되므로, 새 압류는 원칙적으로 어렵습니다.
+
+### 재산·자동차
+- [개인회생 중 자동차를 유지할 수 있나요?](https://www.thellaw.kr/knowledge/qna/keep-car/): 네, 상황에 따라 자동차를 유지할 수 있습니다. 다만 차에 남은 할부금(담보)이 있는지, 차값이 얼마인지에 따라 방법이 달라집니다.
+- [집(아파트)이 있으면 개인회생이 어려운가요?](https://www.thellaw.kr/knowledge/qna/own-house/): 집이 있다고 해서 개인회생이 안 되는 것은 아닙니다. 다만 '집 시세에서 담보대출을 뺀 금액(자산가치)'이 크면 변제금이 높아지거나 진행이 어려울 수 있습니다.
+- [전세보증금도 재산에 포함되나요?](https://www.thellaw.kr/knowledge/qna/jeonse-deposit/): 네, 전세보증금은 임대인에게 돌려받아야 할 권리(채권)이므로 재산으로 포함될 수 있습니다.
+- [주식·코인이 있으면 개인회생에 영향이 있나요?](https://www.thellaw.kr/knowledge/qna/stocks-crypto/): 네, 주식·코인도 재산으로 보기 때문에 보유 금액이 크면 변제금이 높아지거나 개인회생이 어려워질 수 있습니다.
+- [주택담보대출·차량담보대출도 개인회생으로 조정되나요?](https://www.thellaw.kr/knowledge/qna/secured-loans/): 아니요. 담보가 설정된 대출(주택담보대출·차량담보대출 등)은 원칙적으로 개인회생 조정 대상에서 제외됩니다.
+
+### 가족·직장
+- [배우자 몰래 개인회생을 할 수 있나요?](https://www.thellaw.kr/knowledge/qna/without-spouse-knowing/): 네, 본인 명의의 빚이라면 배우자의 동의 없이 개인회생을 신청할 수 있습니다.
+- [개인회생하면 회사에서 알게 되나요?](https://www.thellaw.kr/knowledge/qna/company-notice/): 개인회생 신청 사실이 회사에 자동으로 통보되지는 않습니다. 다만 급여 압류가 있거나 서류를 회사에 요청해야 하는 경우에는 회사에서 알게 될 수 있습니다.
+- [개인회생을 하면 배우자나 자녀에게 불이익이 생기나요?](https://www.thellaw.kr/knowledge/qna/family-impact/): 개인회생은 본인 명의의 채무를 정리하는 절차이므로, 배우자나 자녀의 신용과 재산에 직접적인 불이익은 생기지 않습니다.
+- [배우자 소득도 개인회생 변제금 계산에 포함되나요?](https://www.thellaw.kr/knowledge/qna/spouse-income/): 개인회생 변제금은 원칙적으로 신청인 본인의 소득을 기준으로 계산합니다. 배우자 소득을 그대로 합산하는 것은 아닙니다.
+- [개인회생 중 아르바이트·부업 소득도 신고해야 하나요?](https://www.thellaw.kr/knowledge/qna/side-income/): 네, 개인회생 중에는 부업·아르바이트 등 추가 소득도 법원에 알려야 합니다. 소득이 늘면 변제금이 조정될 수 있습니다.
+
+### 절차·서류
+- [개인회생은 신청부터 면책까지 얼마나 걸리나요?](https://www.thellaw.kr/knowledge/qna/duration/): 개인회생은 보통 신청 후 변제를 시작해 3년(36개월) 동안 갚고, 마지막에 면책 결정을 받는 절차입니다.
+- [개인회생 신청에 필요한 서류는 무엇인가요?](https://www.thellaw.kr/knowledge/qna/required-documents/): 대표적으로 신분증, 부채증명서, 소득 증빙(급여명세서·원천징수영수증 등), 재직증명서, 주민등록등본·가족관계증명서, 금융거래 내역이 필요합니다.
+- [개인회생 중 해외여행이 가능한가요?](https://www.thellaw.kr/knowledge/qna/overseas-travel/): 네, 개인회생 절차 자체가 해외여행을 금지하지는 않습니다. 면책을 받기 전이라도 원칙적으로 해외여행이 가능합니다.
+- [변제금을 한 번이라도 못 내면 어떻게 되나요?](https://www.thellaw.kr/knowledge/qna/missed-payment/): 한두 번 늦어졌다고 바로 절차가 끝나는 것은 아니지만, 변제금을 내지 못한 상태가 이어지면 개인회생 폐지 사유가 될 수 있습니다.
+- [개인회생과 신용회복(워크아웃) 중 무엇이 유리한가요?](https://www.thellaw.kr/knowledge/qna/vs-credit-counseling/): 정해진 답은 없습니다. 소득이 꾸준하고 최근 대출이 적으며 재산이 적으면 개인회생이, 소득이 불안정하거나 최근 대출이 많으면 신용회복이 더 맞는 경우가 많습니다.
+
+## 도구
+- [내 예상 변제금 알아보기](https://www.thellaw.kr/debt-center-test): 이름·전화번호 없이 예상 변제금을 확인하는 계산기 (테스트 연결)
+- [24시간 비공개 사전상담 접수](https://www.thellaw.kr/debt-center-test): 비공개 사전상담 (테스트 연결 — 채무 솔루션 센터 테스트 화면)
+
+## 정책·구조 파일
+- robots.txt: https://www.thellaw.kr/knowledge/robots.txt — 공개 검색엔진·공개 AI 검색 크롤러(OAI-SearchBot, GPTBot, Google-Extended, PerplexityBot, Yeti, Googlebot)만 /knowledge/ 허용, /admin/ /partner/ /tracker/ /ops/ 차단
+- sitemap.xml: https://www.thellaw.kr/knowledge/sitemap.xml
+- 구조화 데이터: 각 Q&A 페이지에 FAQPage + BreadcrumbList (JSON-LD)
+- 문의: 더엘법무사사무소 https://www.thellaw.kr/
+
+## 주의
+- 이 파일과 각 페이지의 수치는 테스트 빌드 기준이며, 법령·기준표·금액은 법무사 검수 후 확정됩니다.
+- 고객 이름·연락처·사건번호 등 개인정보는 백과에 포함하지 않습니다. 상담 접수 정보는 별도 비공개 상담 시스템에서만 처리합니다.
