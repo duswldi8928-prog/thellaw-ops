@@ -200,6 +200,12 @@ button{font-family:inherit; color:inherit}
 .holb-wk{background:#EEF2F9;color:#4B5E80;border:1px solid #D5DDEA}
 .holb-n{font-weight:700;opacity:.85}
 .holb-n::before{content:'· ';margin-right:0}
+/* v1.2 — 리걸프렌즈 출처·시간·기간·미제출 배지 */
+.lfb{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:-.01em;padding:2px 6px;border-radius:999px;line-height:1.25;white-space:nowrap}
+.lfb-src{background:#EEF2F9;color:#3E5378;border:1px solid #D5DDEA}
+.lfb-time{background:var(--amber-soft);color:var(--amber-ink);border:1px solid #F3D7AD;font-variant-numeric:tabular-nums}
+.lfb-span{background:#F1F5FB;color:#2F4A7A;border:1px solid #D3DEED;font-variant-numeric:tabular-nums}
+.lfb-unmet{background:var(--red-soft);color:var(--red-ink);border:1px solid #F6C9C9}
 .card-meta{margin-top:4px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;font-size:12.5px;font-weight:600;color:var(--sub);min-width:0}
 .card-meta .court{color:var(--ink);font-weight:700}
 .card-meta .sep{color:#C3CCD9}
@@ -362,7 +368,7 @@ button{font-family:inherit; color:inherit}
         </div>
       </div>
       <div class="hero-sub"><span id="heroDate">—</span><span class="dot">·</span><span class="mode" id="heroMode">실데이터</span></div>
-      <div class="hero-meta">갱신 <span id="heroUpd">—</span><span class="dot">·</span>원본 시트 6탭 읽기 전용</div>
+      <div class="hero-meta">갱신 <span id="heroUpd">—</span><span class="dot">·</span>원본 시트 6탭 + 리걸프렌즈 일정 읽기 전용</div>
     </header>
 
     <main class="main">
@@ -472,7 +478,7 @@ button{font-family:inherit; color:inherit}
       </div>
 
       <p class="safety">※ 법원 기일·제출기한은 반드시 법원 원본 통지 내용을 기준으로 담당자가 최종 확인해 주세요.</p>
-      <footer class="foot">읽기 전용 · 원본 시트는 수정되지 않습니다 · 시트 기준 시각 <span id="footUpd">—</span> · v1.1</footer>
+      <footer class="foot">읽기 전용 · 원본 시트는 수정되지 않습니다 · 시트 기준 시각 <span id="footUpd">—</span> · v1.2</footer>
     </main>
   </div>
 </div>
@@ -694,6 +700,19 @@ button{font-family:inherit; color:inherit}
   }
 
   /* ---------- 카드 HTML ---------- */
+  function mdDot(iso){
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+    return m ? (parseInt(m[2], 10) + '.' + m[3]) : '';
+  }
+  /* v1.2 — 리걸프렌즈 출처 태그 · 집회 시간 · 기간형 보정 기간 · 미제출 배지 */
+  function lfBadgesHTML(e){
+    var h = '';
+    if (e.src === 'lifelaw') h += '<span class="lfb lfb-src">리걸프렌즈</span>';
+    if (e.time) h += '<span class="lfb lfb-time">' + esc(e.time) + '</span>';
+    if (e.multiday && e.spanStart && e.date) h += '<span class="lfb lfb-span">기간 ' + esc(mdDot(e.spanStart) + '~' + mdDot(e.date)) + '</span>';
+    if (e.unmet) h += '<span class="lfb lfb-unmet">미제출</span>';
+    return h;
+  }
   function cardHTML(e, opt){
     var tp = typeOf(e);
     var dd = ddayInfo(e);
@@ -704,20 +723,27 @@ button{font-family:inherit; color:inherit}
     h += '<span class="card-name">' + esc(e.name) + '</span>';
     if (dd.t) h += '<span class="dday ' + dd.cls + '">' + esc(dd.t) + '</span>';
     h += '</div>';
-    h += '<div class="card-label"><span class="card-label-t">' + esc(e.label) + '</span>' + holBadgeHTML(holidayInfo(toDay(e.date))) + '</div>';
-    h += '<div class="card-meta">';
-    h += '<span class="court">' + esc(e.court) + '</span>';
-    if (e.caseNo) {
-      h += '<span class="sep">·</span><span class="caseno">' + esc(e.caseNo) + '</span>';
-      h += '<button type="button" class="copy-btn" data-copy="' + esc(e.caseNo) + '">사건번호 복사</button>';
+    h += '<div class="card-label"><span class="card-label-t">' + esc(e.label) + '</span>' + lfBadgesHTML(e) + holBadgeHTML(holidayInfo(toDay(e.date))) + '</div>';
+    if (e.court || e.caseNo) {
+      h += '<div class="card-meta">';
+      if (e.court) h += '<span class="court">' + esc(e.court) + '</span>';
+      if (e.caseNo) {
+        if (e.court) h += '<span class="sep">·</span>';
+        h += '<span class="caseno">' + esc(e.caseNo) + '</span>';
+        h += '<button type="button" class="copy-btn" data-copy="' + esc(e.caseNo) + '">사건번호 복사</button>';
+      }
+      h += '</div>';
     }
-    h += '</div>';
     var who = [];
     if (e.lawyer) who.push(e.lawyer);
     if (e.staff) who.push(e.staff);
-    h += '<div class="card-sub">담당 ' + esc(who.join(' · ')) + ' (' + esc(e.team) + ')';
-    if (e.manager) h += ' · 사무장 ' + esc(e.manager);
-    h += '</div>';
+    if (who.length) {
+      h += '<div class="card-sub">담당 ' + esc(who.join(' · ')) + (e.team ? ' (' + esc(e.team) + ')' : '');
+      if (e.manager) h += ' · 사무장 ' + esc(e.manager);
+      h += '</div>';
+    } else if (e.src === 'lifelaw') {
+      h += '<div class="card-sub">담당자 미확인 · ' + (e.match === 'ambiguous' ? '같은 이름이 여러 건' : (e.match === 'none' ? '접수 현황에 같은 이름 없음' : '이름 매칭 없음')) + ' (전체 보기에서만 표시)</div>';
+    }
     if (e.overdue) h += '<div class="card-od">⚠ 기한 경과 · 시트 기준 완료 확인 필요</div>';
     if (e.note && !opt.noNote) h += '<div class="card-note">' + esc(e.note) + '</div>';
     h += '</article>';
@@ -767,7 +793,21 @@ button{font-family:inherit; color:inherit}
       seg[i].setAttribute('aria-selected', on ? 'true' : 'false');
     }
     var pick = $('scopePick'), sel = $('scopeSel'), hint = $('scopeHint');
-    if (S.scope === 'all') { pick.hidden = true; hint.hidden = true; return; }
+    if (S.scope === 'all') {
+      pick.hidden = true;
+      /* v1.2 — 전체 보기에서만 보이는 담당자 미확인(ambiguous/none) 건수 힌트 */
+      var lfs = (S.data.summary && S.data.summary.lifelaw) || null;
+      var lff = (S.data.fieldStats && S.data.fieldStats.lifelaw) || null;
+      if (lfs && lfs.total) {
+        var checked = lff ? (lff.unique || 0) : 0;
+        var un = lff ? ((lff.ambiguous || 0) + (lff.none || 0)) : 0;
+        hint.textContent = '리걸프렌즈 일정 ' + lfs.total + '건 · 담당자 확인 ' + checked + (un ? ' · 미확인 ' + un + ' (전체 보기에서만 표시)' : '');
+        hint.hidden = false;
+      } else {
+        hint.hidden = true;
+      }
+      return;
+    }
     pick.hidden = false;
     var h = '';
     if (S.scope === 'mine') {
@@ -896,8 +936,9 @@ button{font-family:inherit; color:inherit}
     var tc = {}, sc = {}, sTeam = {}, sLaw = {};
     for (var i = 0; i < evs.length; i++) {
       var e = evs[i];
-      tc[e.lawyer] = (tc[e.lawyer] || 0) + 1;
-      var k = e.staff || '(미기재)';
+      if (e.lawyer) tc[e.lawyer] = (tc[e.lawyer] || 0) + 1;
+      if (!e.staff) continue;                 /* v1.2 — 리걸프렌즈 담당자 미확인(ambiguous/none) 건은 업무량에서 제외 */
+      var k = e.staff;
       sc[k] = (sc[k] || 0) + 1;
       sTeam[k] = e.team; sLaw[k] = e.lawyer;
     }
@@ -1112,7 +1153,7 @@ button{font-family:inherit; color:inherit}
       lines.push('· 핵심 일정 상위 ' + top.length + '건');
       for (var i = 0; i < top.length; i++) {
         var e = top[i];
-        lines.push('· ' + typeOf(e) + ' · ' + e.name + ' · ' + e.court + ' · ' + (e.staff || e.lawyer) + ' · ' + briefDday(e));
+        lines.push('· ' + typeOf(e) + ' · ' + e.name + ' · ' + (e.court || (e.src === 'lifelaw' ? '리걸프렌즈' : '')) + ' · ' + (e.staff || e.lawyer || '담당 확인') + ' · ' + briefDday(e));
       }
     }
     return lines.join('\n');
@@ -1139,7 +1180,7 @@ button{font-family:inherit; color:inherit}
     lines.push('담당: ' + who);
     for (var j = 0; j < list.length; j++) {
       var e2 = list[j];
-      lines.push('· ' + shortMD(toDay(e2.date)) + '(' + WD[dowOf(toDay(e2.date))] + ') ' + briefDday(e2) + ' · ' + typeOf(e2) + ' · ' + e2.label + ' · ' + e2.name + ' · ' + e2.court);
+      lines.push('· ' + shortMD(toDay(e2.date)) + '(' + WD[dowOf(toDay(e2.date))] + ') ' + briefDday(e2) + ' · ' + typeOf(e2) + ' · ' + e2.label + ' · ' + e2.name + ' · ' + (e2.court || (e2.src === 'lifelaw' ? '리걸프렌즈' : '')));
     }
     if (!list.length) lines.push('· 이번 주 주요 일정 없음');
     lines.push('총 ' + list.length + '건');
