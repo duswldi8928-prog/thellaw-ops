@@ -1328,6 +1328,18 @@
   }
   .housing-owner-next:active { transform: scale(0.985); background: #0A3046; }
   .housing-view .type-back-btn { margin-top: 2px; min-height: 38px; }
+  /* v41: 짧은 화면(예: Apps Script /exec 상단 안내 배너 때문에 iframe 높이 757px)에서도 플로팅 버튼이 전화 카드에 겹치지 않게 살짝 줄임 — 390×844에서는 적용 안 됨 */
+  @media (max-height: 800px) {
+    .type-view .login-panel { padding-top: 16px; padding-bottom: 14px; }
+    .login-title.type-title { font-size: 21px; line-height: 1.28; }
+    .type-view .login-sub { margin-bottom: 10px; }
+    .type-view .type-grid { gap: 8px; }
+    .type-choice { min-height: 128px; padding: 10px 6px; gap: 3px; }
+    .housing-view .login-panel { padding-top: 14px; padding-bottom: 12px; }
+    .login-title.housing-title { font-size: 22px; line-height: 1.28; }
+    .housing-view .login-sub { margin-bottom: 8px; }
+    .housing-view .housing-choice { min-height: 64px; padding: 8px 11px 8px 12px; }
+  }
 </style>
 </head>
 <body>
