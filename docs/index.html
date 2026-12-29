@@ -1249,8 +1249,8 @@
   .collect-fab {
     appearance: none;
     position: fixed;
-    right: 12px;
-    bottom: calc(84px + env(safe-area-inset-bottom));
+    right: 14px;
+    bottom: calc(24px + env(safe-area-inset-bottom));
     z-index: 45;
     display: flex;
     flex-direction: column;
@@ -1287,6 +1287,47 @@
   @media (min-width: 1100px) {
     .collect-fab { right: calc((100vw - 720px) / 2 - 128px); bottom: 40px; }
   }
+
+  /* ===== v41: 거주 형태 선택 화면 — 4개 선택지 · 가족·지인 집 계약자 입력칸 ===== */
+  .housing-view .login-panel { padding: 16px 16px 14px; }
+  .login-title.housing-title { font-size: 24px; line-height: 1.3; letter-spacing: -0.04em; }
+  .housing-view .login-sub { margin: 4px 0 10px; }
+  .housing-view .type-who { margin-bottom: 8px; }
+  .housing-list { gap: 8px; }
+  .housing-choice { min-height: 68px; padding: 10px 11px 10px 12px; gap: 11px; border-radius: 18px; }
+  .housing-choice .type-choice-icon { width: 42px; height: 42px; border-radius: 13px; }
+  .housing-choice .type-choice-icon svg { width: 23px; height: 23px; }
+  .housing-choice-label { font-size: 19px; }
+  .housing-choice-sub { font-size: 12.5px; }
+  .housing-choice-chev { transition: transform 140ms ease-out, color 140ms ease-out; }
+  .housing-choice[aria-expanded="true"] { border-color: #0D3B54; background: #EEF6FC; box-shadow: 0 0 0 1.5px #0D3B54 inset, 0 4px 14px rgba(13, 59, 84, 0.12); }
+  .housing-choice[aria-expanded="true"] .housing-choice-chev { transform: rotate(90deg); color: #0D3B54; }
+  .housing-owner-panel {
+    display: none;
+    flex-direction: column; gap: 7px;
+    margin-top: 8px; padding: 11px 12px;
+    border: 1.5px solid #0D3B54; border-radius: 18px;
+    background: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(13, 59, 84, 0.12);
+  }
+  .housing-owner-panel.open { display: flex; animation: ownerPanelIn 180ms ease-out; }
+  @keyframes ownerPanelIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+  .housing-owner-title { margin: 0; font-size: 15px; font-weight: 800; color: #0D3B54; letter-spacing: -0.02em; line-height: 1.35; }
+  .housing-owner-row { display: flex; gap: 8px; }
+  .housing-owner-field { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .housing-owner-field label { font-size: 13px; font-weight: 800; color: #1E293B; letter-spacing: -0.01em; line-height: 1.35; }
+  .housing-owner-field input { min-height: 44px; padding: 0 12px; font-size: 17px; font-weight: 700; }
+  .housing-owner-field input.err { box-shadow: 0 0 0 2px #DC2626; }
+  .housing-owner-error { margin: 0 2px; font-size: 13px; font-weight: 700; color: #B91C1C; line-height: 1.4; }
+  .housing-owner-next {
+    appearance: none; border: 0; width: 100%; min-height: 46px;
+    border-radius: 13px; background: #0D3B54; color: #FFFFFF;
+    font: inherit; font-size: 17px; font-weight: 800; letter-spacing: -0.01em;
+    cursor: pointer; box-shadow: 0 4px 12px rgba(13, 59, 84, 0.2);
+    transition: transform 120ms ease-out, background 140ms ease-out;
+  }
+  .housing-owner-next:active { transform: scale(0.985); background: #0A3046; }
+  .housing-view .type-back-btn { margin-top: 2px; min-height: 38px; }
 </style>
 </head>
 <body>
@@ -1364,36 +1405,60 @@
   <section id="housing-view" class="housing-view" aria-label="거주 형태 선택">
     <div class="login-panel">
       <p class="login-brand">더엘법무사사무소</p>
-      <h1 class="login-title">지금 사시는 집은<br>누구 명의인가요?</h1>
-      <p class="login-sub">해당하는 곳을 하나만 눌러 주세요.</p>
+      <h1 class="login-title housing-title">현재 거주 중인 곳은 <br>어디에 해당하나요?</h1>
+      <p class="login-sub">하나만 선택 해주세요.</p>
       <p class="type-who" id="housing-who"></p>
       <div class="housing-list" role="group" aria-label="거주 형태 선택 버튼">
         <button type="button" class="housing-choice" data-housing="lease" id="housing-choice-lease">
           <span class="type-choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2.2"/><path d="M8.5 8.5h7M8.5 12.5h7M8.5 16.5h4"/></svg></span>
           <span class="housing-choice-body">
-            <span class="housing-choice-label">전·월세예요</span>
-            <span class="housing-choice-sub">내 이름 임대차계약서 있어요</span>
+            <span class="housing-choice-label">전·월세</span>
+            <span class="housing-choice-sub">본인 명의 계약서 있음</span>
           </span>
           <span class="housing-choice-chev" aria-hidden="true">›</span>
         </button>
-        <button type="button" class="housing-choice" data-housing="free" id="housing-choice-free">
+        <button type="button" class="housing-choice" data-housing="free" id="housing-choice-free" aria-expanded="false" aria-controls="housing-owner-panel">
           <span class="type-choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4.5l8 7"/><path d="M6 10.5V19a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-8.5"/><path d="M10 20v-5h4v5"/></svg></span>
           <span class="housing-choice-body">
-            <span class="housing-choice-label">가족·지인 집이에요</span>
-            <span class="housing-choice-sub">무상거주 · 다른 사람 명의</span>
+            <span class="housing-choice-label">가족·지인 집</span>
+            <span class="housing-choice-sub">타인 명의 무상거주</span>
+          </span>
+          <span class="housing-choice-chev" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="housing-choice" data-housing="dorm" id="housing-choice-dorm">
+          <span class="type-choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8.5 8.2h2M13.5 8.2h2M8.5 12h2M13.5 12h2"/><path d="M10.2 20.5v-4h3.6v4"/></svg></span>
+          <span class="housing-choice-body">
+            <span class="housing-choice-label">사택·기숙사</span>
+            <span class="housing-choice-sub">회사 제공 숙소 · 고시원 등</span>
           </span>
           <span class="housing-choice-chev" aria-hidden="true">›</span>
         </button>
         <button type="button" class="housing-choice" data-housing="own" id="housing-choice-own">
           <span class="type-choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4.5l8 7"/><path d="M6 10.5V19a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-8.5"/><path d="m9.3 14.6 1.9 1.9 3.6-3.8"/></svg></span>
           <span class="housing-choice-body">
-            <span class="housing-choice-label">내 집이에요</span>
-            <span class="housing-choice-sub">본인 소유 · 집 서류 생략</span>
+            <span class="housing-choice-label">자가</span>
+            <span class="housing-choice-sub">본인·배우자 명의 소유</span>
           </span>
           <span class="housing-choice-chev" aria-hidden="true">›</span>
         </button>
       </div>
-      <button type="button" class="type-back-btn" id="housing-back"><span aria-hidden="true">‹</span> 이전 단계</button>
+      <!-- v41: 가족·지인 집을 누르면 펼쳐지는 계약자 입력칸 (성함·관계) -->
+      <div id="housing-owner-panel" class="housing-owner-panel" aria-label="계약자와의 관계">
+        <p class="housing-owner-title">계약자와의 관계</p>
+        <div class="housing-owner-row">
+          <div class="housing-owner-field">
+            <label for="owner-name">성함</label>
+            <input id="owner-name" type="text" placeholder="예: 김동건" autocomplete="off" maxlength="30">
+          </div>
+          <div class="housing-owner-field">
+            <label for="owner-relation">관계</label>
+            <input id="owner-relation" type="text" placeholder="예: 부" autocomplete="off" maxlength="20">
+          </div>
+        </div>
+        <p id="owner-error" class="housing-owner-error hidden" role="alert"></p>
+        <button type="button" class="housing-owner-next" id="owner-next">다음으로</button>
+      </div>
+      <button type="button" class="type-back-btn" id="housing-back"><span aria-hidden="true">‹</span> 뒤로가기</button>
     </div>
     <div class="login-help">
       <a class="login-call" id="housing-call" href="tel:0269537972" target="_top">
@@ -2134,17 +2199,23 @@
   var typeSelectMode = false; /* 공용 링크에서 유형 선택 화면을 보여야 하면 true */
   /* v36: 공용 링크 전용 거주 형태 선택 — 유형 선택 직후 질문 · 이름+뒤4자리 기준으로 localStorage에 기억 */
   var HOUSING_CHOICES = {
-    lease: { label: '전·월세예요', sub: '내 이름 임대차계약서 있어요', type: 'lease', start: '전·월세로 설정했어요' },
-    free: { label: '가족·지인 집이에요', sub: '무상거주 · 다른 사람 명의', type: 'free', start: '무상거주로 설정했어요' },
-    own: { label: '내 집이에요', sub: '본인 소유 · 집 서류 생략', type: 'own', start: '자가로 설정했어요' }
+    lease: { label: '전·월세', sub: '본인 명의 계약서 있음', type: 'lease', start: '전·월세로 설정했어요' },
+    free: { label: '가족·지인 집', sub: '타인 명의 무상거주', type: 'free', start: '가족·지인 집으로 설정했어요' },
+    dorm: { label: '사택·기숙사', sub: '회사 제공 숙소 · 고시원 등', type: 'dorm', start: '사택·기숙사로 설정했어요' },
+    own: { label: '자가', sub: '본인·배우자 명의 소유', type: 'own', start: '자가로 설정했어요' }
   };
   var HOUSING_CHOICE_KEY = 'dl_secondary_housing_v36_';
   var hasHousingParam = false;   /* URL에 ?housing=lease|free|own 이 있으면 true (거주 형태 질문 화면 안 씀) */
   var housingChoice = '';        /* 공용 링크에서 고른 거주 형태: lease | free | own */
   var housingSelectMode = false; /* 공용 링크에서 거주 형태 선택 화면을 보여야 하면 true */
   var HOUSING_KEY = 'dl_secondary_housing_v17';
-  var HOUSING_TYPES = { lease: '본인 명의 전·월세', own: '본인 소유', free: '가족·타인 명의 거주' };
-  var HOUSING_SHORT = { lease: '전·월세', own: '자가', free: '무상거주' };
+  var HOUSING_TYPES = { lease: '본인 명의 전·월세', own: '본인 소유', free: '가족·지인 집 거주', dorm: '사택·기숙사 거주' };
+  var HOUSING_SHORT = { lease: '전·월세', own: '자가', free: '가족·지인 집', dorm: '사택·기숙사' };
+  /* v41: 가족·지인 집 계약자 정보(성함·관계) — 신청인(성명+뒤4자리)별 localStorage에만 기억, 현황판·서버로는 보내지 않는다 */
+  var OWNER_KEY = 'dl_secondary_owner_v41_';
+  var ownerInfo = { ownerName: '', ownerRelation: '' };
+  var ownerFieldKey = '';
+  var ownerPanelOpen = false;
   var customerType = 'emp';
   var housingType = 'lease';
   /* 성명 + 연락처 뒤4자리만 저장 (주민등록번호 절대 저장 안 함) */
@@ -2247,6 +2318,9 @@
   }
 
   function housingLabelOf(h) {
+    if (h === 'free' && ownerInfo && ownerInfo.ownerName) {
+      return '가족·지인 집 (' + ownerInfo.ownerName + (ownerInfo.ownerRelation ? ' · ' + ownerInfo.ownerRelation : '') + ')';
+    }
     return HOUSING_SHORT[h] || HOUSING_SHORT.lease;
   }
 
@@ -2447,7 +2521,7 @@
 
   /* ---------------------------------------------------------------
    * v36: 공용 링크 전용 거주 형태 선택
-   *   - 유형 선택 직후 [전·월세예요 / 가족·지인 집이에요 / 내 집이에요] 3개 큰 버튼
+   *   - 유형 선택 직후 [전·월세 / 가족·지인 집 / 사택·기숙사 / 자가] 4개 큰 버튼 (v41)
    *   - 매핑: lease → 임대차계약서 사진 · free → 무상임대 확인서 · own → housing 카드 자동 생략
    *   - 선택은 localStorage 에 '이름+뒤4자리' 기준(dl_secondary_housing_v36_…)으로 기억해 재방문 때 건너뛴다
    *   - ?type= 직접 링크는 이 화면을 묻지 않는다(기존 v17 저장값·기본 전·월세 그대로)
@@ -2474,11 +2548,108 @@
     try { window.localStorage.setItem(key, choice); } catch (e) {}
   }
 
+  /* v41: 가족·지인 집 계약자(성함·관계) — 신청인 키로 localStorage에 기억 */
+  function ownerKeyFor(a) {
+    var base = housingChoiceKeyFor(a);
+    return base ? (OWNER_KEY + base.slice(HOUSING_CHOICE_KEY.length)) : '';
+  }
+
+  function loadOwnerFor(a) {
+    var out = { ownerName: '', ownerRelation: '' };
+    var key = ownerKeyFor(a);
+    if (!key) return out;
+    try {
+      var o = JSON.parse(window.localStorage.getItem(key) || 'null');
+      if (o && typeof o === 'object') {
+        out.ownerName = String(o.ownerName || '').trim().slice(0, 30);
+        out.ownerRelation = String(o.ownerRelation || '').trim().slice(0, 20);
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function saveOwnerFor(a, info) {
+    var key = ownerKeyFor(a);
+    if (!key || !info) return;
+    try {
+      window.localStorage.setItem(key, JSON.stringify({
+        ownerName: String(info.ownerName || '').trim().slice(0, 30),
+        ownerRelation: String(info.ownerRelation || '').trim().slice(0, 20)
+      }));
+    } catch (e) {}
+  }
+
+  function clearOwnerError() {
+    var err = $('owner-error');
+    if (err) { err.textContent = ''; err.classList.add('hidden'); }
+    var nEl = $('owner-name'), rEl = $('owner-relation');
+    if (nEl) nEl.classList.remove('err');
+    if (rEl) rEl.classList.remove('err');
+  }
+
+  /* 가족·지인 집을 누르면 아래에 계약자 성함·관계 입력칸을 펼친다 (저장값이 있으면 복원) */
+  function openOwnerPanel() {
+    var panel = $('housing-owner-panel');
+    var freeBtn = $('housing-choice-free');
+    if (!panel) return;
+    ownerPanelOpen = true;
+    panel.classList.add('open');
+    if (freeBtn) freeBtn.setAttribute('aria-expanded', 'true');
+    var a = readApplicant();
+    var saved = loadOwnerFor(a);
+    if (saved.ownerName || saved.ownerRelation) ownerInfo = saved;
+    var nEl = $('owner-name'), rEl = $('owner-relation');
+    if (nEl && !nEl.value && ownerInfo.ownerName) nEl.value = ownerInfo.ownerName;
+    if (rEl && !rEl.value && ownerInfo.ownerRelation) rEl.value = ownerInfo.ownerRelation;
+    clearOwnerError();
+    applyStepLayout();
+  }
+
+  function closeOwnerPanel() {
+    var panel = $('housing-owner-panel');
+    var freeBtn = $('housing-choice-free');
+    ownerPanelOpen = false;
+    if (panel) panel.classList.remove('open');
+    if (freeBtn) freeBtn.setAttribute('aria-expanded', 'false');
+    clearOwnerError();
+  }
+
+  /* 다음으로 — 성함·관계가 모두 있어야 저장하고 서류 홈으로 (빈 칸은 친절한 안내) */
+  function confirmOwnerNext() {
+    var nEl = $('owner-name'), rEl = $('owner-relation');
+    if (!nEl || !rEl) return;
+    var nm = String(nEl.value || '').trim().slice(0, 30);
+    var rel = String(rEl.value || '').trim().slice(0, 20);
+    var missingName = !nm, missingRel = !rel;
+    nEl.classList.toggle('err', missingName);
+    rEl.classList.toggle('err', missingRel);
+    if (missingName || missingRel) {
+      var err = $('owner-error');
+      if (err) {
+        err.textContent = (missingName && missingRel) ? '성함과 관계를 모두 입력해 주세요.'
+          : (missingName ? '계약자 성함을 입력해 주세요.' : '계약자와의 관계를 입력해 주세요.');
+        err.classList.remove('hidden');
+      }
+      try { (missingName ? nEl : rEl).focus(); } catch (e) {}
+      return;
+    }
+    var a = readApplicant();
+    if (!a.name || !/^\d{4}$/.test(a.phone4)) return;
+    ownerInfo = { ownerName: nm, ownerRelation: rel };
+    saveOwnerFor(a, ownerInfo);
+    applyHousingChoice('free', true);
+    closeOwnerPanel();
+    renderHomeState();
+    switchView('home');
+    toast(HOUSING_CHOICES.free.start);
+  }
+
   /* 선택한 거주 형태 적용 — 내부 housingType 은 기존 lease|free|own 그대로 사용 */
   function applyHousingChoice(choice, save) {
     if (!HOUSING_CHOICES[choice]) return false;
     housingChoice = choice;
     housingType = HOUSING_CHOICES[choice].type;
+    ownerInfo = loadOwnerFor(readApplicant());
     if (save) saveHousingChoiceFor(readApplicant(), choice);
     housingSelectMode = false;
     return true;
@@ -2544,18 +2715,20 @@
     toast(TYPE_CHOICES[choice].start);
   }
 
-  /* 거주 형태 선택 버튼 탭 → 저장 후 서류 홈으로 */
+  /* 거주 형태 선택 버튼 탭 → 저장 후 서류 홈으로 (가족·지인 집은 계약자 입력칸을 먼저 펼친다) */
   function chooseHousingFromScreen(choice) {
     if (!HOUSING_CHOICES[choice]) return;
     var a = readApplicant();
     if (!a.name || !/^\d{4}$/.test(a.phone4)) return;
+    if (choice === 'free') { openOwnerPanel(); return; }
+    closeOwnerPanel();
     applyHousingChoice(choice, true);
     renderHomeState();
     switchView('home');
     toast(HOUSING_CHOICES[choice].start);
   }
 
-  /* 거주 형태 선택 화면 → ‹ 이전 단계 (유형 선택 화면으로 되돌아가기 · 이전 유형 선택 저장값은 지운다) */
+  /* 거주 형태 선택 화면 → ‹ 뒤로가기 (유형 선택 화면으로 되돌아가기 · 이전 유형 선택 저장값은 지운다) */
   function backToTypeFromHousing() {
     var a = readApplicant();
     if (!a.name || !/^\d{4}$/.test(a.phone4)) return;
@@ -2563,6 +2736,7 @@
       var tk = typeChoiceKeyFor(a);
       if (tk) window.localStorage.removeItem(tk);
     } catch (e) {}
+    closeOwnerPanel();
     typeChoice = '';
     typeSelectMode = true;
     housingSelectMode = false;
@@ -2597,6 +2771,15 @@
     var a = readApplicant();
     if (!a.name || !/^\d{4}$/.test(a.phone4)) { who.textContent = ''; return; }
     who.textContent = '✓ ' + a.name + '님 (' + a.phone4 + ') · ' + typeLabelOf(customerType);
+    /* v41: 저장된 계약자 정보(성함·관계)를 입력칸에 복원 — 신청인이 바뀔 때만 다시 채운다 */
+    var oKey = ownerKeyFor(a);
+    if (oKey !== ownerFieldKey) {
+      ownerFieldKey = oKey;
+      var savedOwner = loadOwnerFor(a);
+      var nEl = $('owner-name'), rEl = $('owner-relation');
+      if (nEl) nEl.value = savedOwner.ownerName || '';
+      if (rEl) rEl.value = savedOwner.ownerRelation || '';
+    }
   }
 
   /* ---------------------------------------------------------------
@@ -2710,6 +2893,7 @@
     hasHousingParam = true;
     housingChoice = hv;
     housingType = HOUSING_CHOICES[hv].type;
+    ownerInfo = loadOwnerFor(readApplicant());
     housingSelectMode = false;
   }
 
@@ -2777,7 +2961,7 @@
     var housingMode = !loginMode && !typeMode && housingSelectMode && !hasTypeParam;
     home.classList.toggle('housing-mode', housingMode);
     var fab = $('collect-fab');
-    if (fab) fab.classList.toggle('hidden', !(loginMode || typeMode || housingMode));
+    if (fab) fab.classList.toggle('hidden', !(loginMode || typeMode || housingMode) || ownerPanelOpen);
     renderTypeView();
     renderHousingView();
   }
@@ -2796,7 +2980,12 @@
       if (key === 'housing') {
         if (housingType === 'free') {
           itemTitle = '무상임대 확인서';
-          itemSub = '가족·타인 명의 거주 · 양식에 맞춰 작성';
+          itemSub = (ownerInfo && ownerInfo.ownerName)
+            ? ('계약자 ' + ownerInfo.ownerName + (ownerInfo.ownerRelation ? '(' + ownerInfo.ownerRelation + ')' : '') + ' · 양식에 맞춰 작성')
+            : '가족·타인 명의 거주 · 양식에 맞춰 작성';
+        } else if (housingType === 'dorm') {
+          itemTitle = '입실·거주 확인서 또는 계약서';
+          itemSub = '회사 제공 숙소·기숙사·고시원 (해당 시 제출)';
         } else {
           itemTitle = (customerType === 'biz') ? '임대차계약서 (사업장·거주지)' : '임대차계약서';
           itemSub = '본인 명의 전·월세 계약서';
@@ -2907,11 +3096,25 @@
     if (!DOC_META[key]) key = 'bank';
     docState.key = key;
     var meta = DOC_META[key];
-    $('doc-title').textContent = meta.title;
-    $('doc-sample').innerHTML = '<div class="sample-card"><span class="sample-label">이렇게 생긴 서류예요</span>' + meta.sample + '</div>';
-    $('doc-notice').innerHTML = meta.notice;
+    var docTitle = meta.title;
+    var docNotice = meta.notice;
+    var isDorm = (key === 'lease' && housingType === 'dorm');
+    if (isDorm) {
+      /* v41: 사택·기숙사 — 입실·거주 확인서 또는 계약서도 같은 사진 업로드 칸으로 받는다 */
+      docTitle = '입실·거주 확인서 또는 계약서';
+      docNotice = '<div class="photo-notice" role="note">'
+        + '<p class="photo-notice-title">입실·거주 확인서 또는 계약서를 올려 주세요</p>'
+        + '<p class="photo-notice-desc">회사 제공 숙소·기숙사·고시원 입실/거주 확인서 또는 계약서 (해당 시 제출)</p>'
+        + '<p class="photo-notice-note">여러 장이면 한 장씩 올려 주세요.</p>'
+        + '</div>';
+    }
+    docState.displayTitle = docTitle;
+    var docSample = isDorm ? meta.sample.replace(/임대차계약서/g, '입실·거주 확인서') : meta.sample;
+    $('doc-title').textContent = docTitle;
+    $('doc-sample').innerHTML = '<div class="sample-card"><span class="sample-label">이렇게 생긴 서류예요</span>' + docSample + '</div>';
+    $('doc-notice').innerHTML = docNotice;
     var link = $('doc-lease-link');
-    if (link) link.classList.toggle('hidden', key !== 'lease');
+    if (link) link.classList.toggle('hidden', key !== 'lease' || isDorm);
     renderDocPanel();
     switchView('doc');
   }
@@ -3018,7 +3221,7 @@
         if (res && res.ok) {
           docPhotos[key] = [];
           renderDocPanel();
-          showSuccess(meta.title + ' 사진 ' + imgs.length + '장이 더엘법무사사무소로 안전하게 전달되었습니다.', res.fileName, meta.doneKey, 'doc');
+          showSuccess((docState.displayTitle || meta.title) + ' 사진 ' + imgs.length + '장이 더엘법무사사무소로 안전하게 전달되었습니다.', res.fileName, meta.doneKey, 'doc');
         } else {
           toast('제출에 실패했어요. 잠시 후 다시 시도해 주세요');
         }
@@ -3735,6 +3938,14 @@
       btn.addEventListener('click', function () { chooseHousingFromScreen(btn.getAttribute('data-housing')); });
     });
     $('housing-back').addEventListener('click', backToTypeFromHousing);
+    /* v41: 가족·지인 집 계약자 입력칸 — 다음으로 / 입력하면 오류 지우기 / Enter 로 다음으로 */
+    $('owner-next').addEventListener('click', confirmOwnerNext);
+    ['owner-name', 'owner-relation'].forEach(function (id) {
+      $(id).addEventListener('input', clearOwnerError);
+      $(id).addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); confirmOwnerNext(); }
+      });
+    });
     $('login-name').addEventListener('input', clearLoginError);
     $('login-phone4').addEventListener('input', function () {
       this.value = String(this.value || '').replace(/[^0-9]/g, '').slice(0, 4);
@@ -3825,6 +4036,7 @@
     loadApplicant();
     loadCompleted();
     loadHousing();
+    ownerInfo = loadOwnerFor(readApplicant());
     initTypeFromUrl();
     renderHomeState();
 
