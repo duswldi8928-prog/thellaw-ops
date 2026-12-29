@@ -258,127 +258,6 @@
   .check-edit svg { width: 11px; height: 11px; display: block; }
   .check-chev { font-size: 22px; line-height: 1; color: #94A3B8; margin-top: -2px; }
 
-  /* ===== v29: 1번 완료 전 잠금 (lock=1 링크에서만) ===== */
-  .lock-banner {
-    display: flex; align-items: center; gap: 11px;
-    padding: 12px 14px; border-radius: 14px;
-    background: #EEF2F7; border: 1px solid #D9E2EC;
-  }
-  .lock-banner-icon {
-    flex: 0 0 auto; width: 34px; height: 34px; border-radius: 10px;
-    display: flex; align-items: center; justify-content: center;
-    background: #FFFFFF; color: #475569;
-  }
-  .lock-banner-icon svg { width: 19px; height: 19px; display: block; }
-  .lock-banner-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .lock-banner-title { font-size: 14px; font-weight: 800; color: #1E293B; letter-spacing: -0.01em; line-height: 1.4; }
-  .lock-banner-sub { font-size: 12.5px; font-weight: 500; color: #64748B; line-height: 1.45; }
-  .check-row.locked {
-    background: #F8FAFC;
-    border-color: #E5EBF1;
-    box-shadow: none;
-  }
-  .check-row.locked .check-title { color: #8A99A8; }
-  .check-row.locked .check-sub { color: #94A3B8; }
-  .check-row.locked .check-icon { background: #EEF2F6; color: #94A3B8; }
-  .check-row.locked .check-pill { background: #EEF2F6; color: #7C8B9A; }
-  .check-row.locked:active { transform: scale(0.99); background: #F1F5F9; }
-  .check-row.first-step:not(.done):not(.locked) .check-pill { background: #E4EEF5; color: #0D3B54; }
-  .check-row.attention { animation: lockAttention 1.15s ease-out 1; }
-  @keyframes lockAttention {
-    0% { box-shadow: 0 0 0 0 rgba(13, 59, 84, 0.36); border-color: #0D3B54; }
-    70% { box-shadow: 0 0 0 10px rgba(13, 59, 84, 0); border-color: #0D3B54; }
-    100% { box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); }
-  }
-
-  /* ===== v30: lock=1 1단계·2단계 분리 (Step 1 전용 큰 카드) ===== */
-  .step1-card {
-    appearance: none;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    margin: 4px 0 2px;
-    padding: 28px 20px 20px;
-    border: 1.5px solid #CFE2F0;
-    border-radius: 22px;
-    background: #FFFFFF;
-    box-shadow: 0 10px 28px rgba(13, 59, 84, 0.10);
-    color: var(--navy-ink);
-    font: inherit;
-    text-align: center;
-    cursor: pointer;
-    transition: transform 120ms ease-out, background 140ms ease-out;
-  }
-  .step1-card:active { transform: scale(0.99); background: #F8FAFC; }
-  .step1-badge {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 6px 14px; border-radius: 999px;
-    background: #0D3B54; color: #FFFFFF;
-    font-size: 13px; font-weight: 800; letter-spacing: 0.01em; line-height: 1.2;
-  }
-  .step1-dots { display: inline-flex; align-items: center; gap: 4px; }
-  .step1-dots i { width: 6px; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.38); }
-  .step1-dots i.on { width: 16px; border-radius: 999px; background: #4FD1C5; }
-  .step1-icon {
-    width: 72px; height: 72px; border-radius: 22px; margin-top: 4px;
-    display: flex; align-items: center; justify-content: center;
-    background: #EAF3FC; color: #0D3B54;
-  }
-  .step1-icon svg { width: 36px; height: 36px; display: block; }
-  .step1-title { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; color: var(--navy-ink); line-height: 1.3; }
-  .step1-sub { margin: 0; font-size: 14.5px; font-weight: 600; color: #47617A; letter-spacing: -0.01em; line-height: 1.6; }
-  .step1-cta {
-    display: flex; align-items: center; justify-content: center; gap: 4px;
-    width: 100%; min-height: 54px; margin-top: 6px;
-    border-radius: 15px;
-    background: #0D3B54; color: #FFFFFF;
-    font-size: 17px; font-weight: 800; letter-spacing: -0.01em;
-    box-shadow: 0 6px 16px rgba(13, 59, 84, 0.20);
-  }
-  .step1-cta-arrow { font-size: 22px; line-height: 1; margin-top: -2px; }
-
-  /* Step 1: 잠긴 2차 서류 카드·진행률·불필요한 도구를 숨겨 한 화면을 단순하게 */
-  .home-view.step1-mode .hero-progress,
-  .home-view.step1-mode #complete-notice,
-  .home-view.step1-mode .section-head,
-  .home-view.step1-mode #lock-banner,
-  .home-view.step1-mode #checklist,
-  .home-view.step1-mode #checklist .check-row.locked,
-  .home-view.step1-mode #tools-menu,
-  .home-view.step1-mode #applicant-check { display: none !important; }
-
-  /* Step 1: 하단 도움말 2개만 작고 단정하게 */
-  .home-view.step1-mode #tool-collection {
-    order: 10;
-    gap: 10px;
-    padding: 10px 12px;
-    border-radius: 13px;
-    border-color: #DCE7F0;
-    background: #F5F9FC;
-    box-shadow: none;
-  }
-  .home-view.step1-mode #tool-collection .collect-quick-icon { width: 32px; height: 32px; border-radius: 9px; }
-  .home-view.step1-mode #tool-collection .collect-quick-icon svg { width: 18px; height: 18px; }
-  .home-view.step1-mode #tool-collection .collect-quick-title { font-size: 14px; }
-  .home-view.step1-mode #tool-collection .collect-quick-sub { font-size: 11.5px; color: #64748B; }
-  .home-view.step1-mode #tool-collection .collect-quick-chev { font-size: 20px; color: #55738B; }
-  .home-view.step1-mode #tool-office-call {
-    order: 11;
-    min-height: 46px;
-    padding: 10px 12px;
-    border: 1px solid #DCE7F0;
-    border-radius: 13px;
-    background: #F5F9FC;
-    color: #0D3B54;
-    box-shadow: none;
-    font-size: 13.5px;
-    font-weight: 700;
-  }
-  .home-view.step1-mode #tool-office-call .office-call-ico,
-  .home-view.step1-mode #tool-office-call .office-call-ico svg { width: 16px; height: 16px; }
-
   /* ===== 추가 도구 ===== */
   #tools-menu { display: flex; flex-direction: column; gap: 10px; padding: 8px 0 0; }
   .tools-title { margin: 0 4px; font-size: 15px; font-weight: 800; color: var(--quiet); letter-spacing: -0.01em; }
@@ -783,25 +662,6 @@
     font: inherit; font-size: 14px; font-weight: 700; min-width: 56px; min-height: 52px; border-radius: 13px; cursor: pointer;
   }
 
-  /* 진술서 이유 선택 */
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .reason-chip {
-    appearance: none;
-    border: 1.5px solid var(--line);
-    background: var(--card);
-    color: var(--text);
-    font: inherit;
-    font-size: 15.5px;
-    font-weight: 700;
-    min-height: 48px;
-    padding: 0 15px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
-  }
-  .reason-chip:active { transform: scale(0.96); }
-  .reason-chip.on { background: var(--key); color: var(--on-key); border-color: var(--key); }
-
   .panel { display: none; flex-direction: column; gap: 14px; }
   .panel.active { display: flex; }
 
@@ -861,78 +721,6 @@
     max-width: calc(100vw - 32px); text-align: center; z-index: 60;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-  /* ===== 신청인 정보 카드 안의 채권사 목록 ===== */
-  .cred-section {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    border-top: 1px solid var(--line);
-    padding-top: 14px;
-  }
-  .cred-submit-btn { min-height: 50px; font-size: 16.5px; border-radius: 15px; }
-  .cred-notice {
-    background: #EFF6FF;
-    border: 1.5px solid #BFDBFE;
-    border-radius: 16px;
-    padding: 13px 16px;
-    font-size: 14.5px;
-    font-weight: 700;
-    color: #1E3A8A;
-    line-height: 1.55;
-  }
-  .cred-search-wrap { position: relative; }
-  .cred-dropdown {
-    display: none;
-    position: absolute;
-    top: calc(100% + 6px);
-    left: 0; right: 0;
-    z-index: 35;
-    background: #FFFFFF;
-    border: 1.5px solid #CBD5E1;
-    border-radius: 14px;
-    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
-    max-height: 290px;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-  .cred-dropdown.open { display: block; }
-  .cred-drop-item {
-    appearance: none; border: 0; background: #FFFFFF; color: var(--text);
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    width: 100%; text-align: left; font: inherit; font-size: 16px; font-weight: 700;
-    min-height: 50px; padding: 8px 14px; cursor: pointer;
-    border-bottom: 1px solid rgba(17, 18, 20, 0.08);
-  }
-  .cred-drop-item:last-child { border-bottom: 0; }
-  .cred-drop-item:active { background: var(--fill); }
-  .cred-drop-name { flex: 1; min-width: 0; }
-  .cred-drop-group { font-size: 12px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
-  .cred-drop-item.cred-drop-add { color: #1D4ED8; font-weight: 800; background: #EFF6FF; }
-  .cred-drop-empty { padding: 13px 14px; font-size: 14px; color: var(--quiet); line-height: 1.5; }
-  .cred-selected-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .cred-selected-title { margin: 0; font-size: 16px; font-weight: 800; }
-  .cred-count { font-size: 14px; font-weight: 800; color: #1D4ED8; background: #EFF6FF; border-radius: 999px; padding: 4px 11px; white-space: nowrap; }
-  .cred-empty { font-size: 14.5px; color: var(--quiet); background: var(--fill); border-radius: 14px; padding: 15px; text-align: center; line-height: 1.5; }
-  .cred-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .cred-item { background: var(--fill); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
-  .cred-item-top { display: flex; align-items: center; gap: 8px; }
-  .cred-num { font-size: 15px; font-weight: 800; color: var(--quiet); min-width: 22px; }
-  .cred-name { flex: 1; min-width: 0; font-size: 17px; font-weight: 800; word-break: break-word; }
-  .cred-del {
-    appearance: none; border: 0; background: #FFFFFF; color: var(--quiet);
-    width: 36px; height: 36px; border-radius: 999px; font-size: 19px; font-weight: 700;
-    cursor: pointer; line-height: 1; flex: 0 0 auto;
-  }
-  .cred-del:active { transform: scale(0.94); }
-  .cred-memos { display: flex; flex-wrap: wrap; gap: 5px; padding-left: 30px; align-items: center; }
-  .cred-memo-label { font-size: 12px; font-weight: 700; color: var(--quiet); }
-  .cred-memo-chip {
-    appearance: none; border: 1.5px solid var(--line); background: var(--card); color: var(--quiet);
-    font: inherit; font-size: 12.5px; font-weight: 700; min-height: 32px; padding: 0 10px;
-    border-radius: 999px; cursor: pointer;
-  }
-  .cred-memo-chip.on { background: #2563EB; border-color: #2563EB; color: #FFFFFF; }
 
   .lease-only-note {
     background: #FFF7ED; border: 1.5px solid #FED7AA; color: #9A3412;
@@ -1239,8 +1027,6 @@
   .office-call-text { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; text-align: left; }
   .office-call-kicker { font-size: 12.5px; font-weight: 600; color: rgba(255, 255, 255, 0.84); letter-spacing: -0.01em; line-height: 1.35; }
   .office-call-btn .office-call-label { font-size: 16px; font-weight: 800; line-height: 1.35; }
-  .home-view.step1-mode #tool-office-call .office-call-kicker { font-size: 11px; color: #55738B; }
-  .home-view.step1-mode #tool-office-call .office-call-label { font-size: 13px; }
 
   /* ===== v32: 초단순 첫 화면 (신청인 정보가 저장되기 전 첫 방문 전용) ===== */
   .login-view { display: flex; flex-direction: column; gap: 12px; }
@@ -1351,9 +1137,8 @@
   .housing-choice-sub { font-size: 13.5px; font-weight: 600; color: #47617A; letter-spacing: -0.02em; line-height: 1.4; }
   .housing-choice-chev { flex: 0 0 auto; font-size: 26px; font-weight: 600; line-height: 1; color: #8FA9BD; margin-top: -2px; }
 
-  /* ===== v32: 안심 한 줄 · 기한·접수 안내 (서류 목록 상단, Step 2 · 기본 화면) ===== */
+  /* ===== v32: 안심 한 줄 · 기한·접수 안내 (서류 목록 상단) ===== */
   .guide-boxes { display: flex; flex-direction: column; gap: 10px; }
-  .home-view.step1-mode .guide-boxes { display: none !important; }
   .reassure-box {
     display: flex; align-items: flex-start; gap: 10px;
     padding: 13px 14px; border-radius: 16px;
@@ -1617,21 +1402,12 @@
     <div class="hero-progress">
       <div class="progress-head">
         <span class="progress-title">서류 제출 현황</span>
-        <span class="progress-count" id="progress-count">0 / 7개</span>
+        <span class="progress-count" id="progress-count">0 / 5개</span>
       </div>
       <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-      <p class="hero-remaining" id="hero-remaining">남은 서류 7개 · 나중에 이어서 할 수 있어요.</p>
+      <p class="hero-remaining" id="hero-remaining">남은 서류 5개 · 나중에 이어서 할 수 있어요.</p>
     </div>
   </section>
-
-  <!-- v30: Step 1 전용 카드 (lock=1 · 1번 채권사 목록 완료 전에만 표시) -->
-  <button type="button" class="step1-card hidden" id="step1-card" aria-label="1단계 · 채권사 목록 제출하기">
-    <span class="step1-badge"><span>1단계</span><span class="step1-dots" aria-hidden="true"><i class="on"></i><i></i></span></span>
-    <span class="step1-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
-    <span class="step1-title">채권사 목록 제출하기</span>
-    <span class="step1-sub">먼저 채권사 목록만 제출하시면<br>2차 서류 화면이 바로 열려요.</span>
-    <span class="step1-cta">채권사 목록 제출하러 가기 <span class="step1-cta-arrow" aria-hidden="true">›</span></span>
-  </button>
 
   <!-- 100% 완료 안내 (모든 서류 제출 완료 시 표시) -->
   <div id="complete-notice" class="complete-notice hidden" role="status" aria-live="polite">
@@ -1654,7 +1430,7 @@
     <h2 class="section-title">준비하실 서류</h2>
     <p class="section-sub">서류 이름을 눌러 촬영하거나 작성하세요.</p>
   </section>
-  <!-- v32: 안심 한 줄 + 기한·접수 안내 (Step 2 · 기본 화면) -->
+  <!-- v32: 안심 한 줄 + 기한·접수 안내 (서류 목록 상단) -->
   <div id="guide-boxes" class="guide-boxes">
     <div class="reassure-box" role="note">
       <span class="reassure-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 12.4 3.6 3.6 7.4-8"/></svg></span>
@@ -1667,13 +1443,6 @@
         <li>모든 필요 서류 준비 후 사건 접수가 진행됩니다.</li>
       </ul>
     </div>
-  </div>
-  <div id="lock-banner" class="lock-banner hidden" role="status" aria-live="polite">
-    <span class="lock-banner-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg></span>
-    <span class="lock-banner-text">
-      <span class="lock-banner-title">1번 '채권사 목록 확인'을 완료하면 나머지 서류가 열려요</span>
-      <span class="lock-banner-sub">아래 서류는 1번을 완료한 뒤 제출할 수 있어요.</span>
-    </span>
   </div>
   <section id="checklist" class="checklist-list" aria-label="보내실 서류 목록"></section>
 
@@ -1700,34 +1469,6 @@
     </span>
   </a>
   </div><!-- /home-view -->
-
-  <!-- ===================== 채권사 목록 확인 ===================== -->
-  <section id="panel-creditors" class="panel">
-    <div class="step-top">
-      <button type="button" class="back-btn" data-back><span class="back-arrow" aria-hidden="true">‹</span> 전체 목록으로 돌아가기</button>
-      <h2 class="step-title">채권사 목록 확인</h2>
-    </div>
-    <div class="card">
-      <div class="field">
-        <label for="cred-search">채권사 목록 <span class="tag opt">선택</span></label>
-        <div class="cred-search-wrap">
-          <input id="cred-search" type="search" placeholder="예: 삼성, 국민, 신한, 카카오..." autocomplete="off" enterkeyhint="search">
-          <div id="cred-dropdown" class="cred-dropdown" role="listbox" aria-label="채권사 추천 목록"></div>
-        </div>
-        <span class="field-hint">이름을 2글자만 쳐도 추천 목록이 바로 떠요. 목록에 없으면 직접 추가할 수 있어요.</span>
-      </div>
-      <div class="cred-notice">
-        은행연합회는 자동으로 조회하므로, 작성하신 채권사 외에 누락된 곳이 있으면 별도로 안내드리겠습니다. (주말·공휴일 제외 약 7영업일 소요)
-      </div>
-      <div class="cred-selected-head">
-        <span class="cred-selected-title">선택한 채권자</span>
-        <span class="cred-count" id="cred-count">총 0개사</span>
-      </div>
-      <div id="cred-empty" class="cred-empty">아직 추가한 채권사가 없어요.<br>위에서 검색해 추가해 주세요.</div>
-      <ol id="cred-list" class="cred-list"></ol>
-      <button type="button" class="primary-btn cred-submit-btn" id="cred-submit">채권자 목록 제출하기</button>
-    </div>
-  </section>
 
   <!-- ===================== 단일 서류 사진 업로드 ===================== -->
   <section id="panel-doc" class="panel">
@@ -1898,88 +1639,6 @@
     </div>
 
     <button type="button" class="primary-btn" id="resume-submit">이력서 제출하기</button>
-  </section>
-
-  <!-- ===================== 4. 진술서 (채무증대경위서) ===================== -->
-  <section id="panel-statement" class="panel">
-    <div class="step-top">
-      <button type="button" class="back-btn" data-back><span class="back-arrow" aria-hidden="true">‹</span> 전체 목록으로 돌아가기</button>
-      <h2 class="step-title">✍️ 진술서</h2>
-    </div>
-    <div class="card">
-      <h2 class="card-title">기본 정보</h2>
-      <div class="row-2">
-        <div class="field">
-          <label for="s-birth6">생년월일 (주민번호 앞 6자리) <span class="tag req">필수</span></label>
-          <input id="s-birth6" type="text" inputmode="numeric" maxlength="6" placeholder="예: 900101" autocomplete="off">
-        </div>
-        <div class="field">
-          <label for="s-date">작성일</label>
-          <input id="s-date" type="date">
-        </div>
-      </div>
-      <div class="field">
-        <label for="s-addr">주소 <span class="tag req">필수</span></label>
-        <input id="s-addr" type="text" placeholder="예: 서울특별시 노원구 상계로 00, 101동 204호">
-      </div>
-      <div class="field">
-        <span class="field-hint">생년월일 6자리만 적어 주세요. 주민번호 뒷자리는 받지 않아요 (완성된 PDF에만 표시됩니다).</span>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2 class="card-title">1. 성장 배경 · 학력 <span class="tag req">필수</span></h2>
-      <textarea id="s-background" rows="3" placeholder="예: 서울에서 태어나 ○○고등학교 졸업 후 직장생활을 시작했습니다."></textarea>
-    </div>
-
-    <div class="card">
-      <h2 class="card-title">2. 가족 관계 <span class="tag req">필수</span></h2>
-      <textarea id="s-family" rows="3" placeholder="예: 배우자, 자녀 1명과 함께 살고 있습니다. (부모님 부양 없음)"></textarea>
-    </div>
-
-    <div class="card">
-      <h2 class="card-title">3. 빚이 늘어난 이유 <span class="tag req">필수 · 여러 개 선택</span></h2>
-      <div class="chips" id="reason-chips">
-        <button type="button" class="reason-chip" aria-pressed="false" data-value="생활비 부족">생활비 부족</button>
-        <button type="button" class="reason-chip" aria-pressed="false" data-value="병원비·치료비">병원비·치료비</button>
-        <button type="button" class="reason-chip" aria-pressed="false" data-value="가족·부모님 부양">가족·부모님 부양</button>
-        <button type="button" class="reason-chip" aria-pressed="false" data-value="사업 실패·폐업">사업 실패·폐업</button>
-        <button type="button" class="reason-chip" aria-pressed="false" data-value="대출·카드 돌려막기">대출·카드 돌려막기</button>
-        <button type="button" class="reason-chip" aria-pressed="false" data-value="보증·사기 피해">보증·사기 피해</button>
-        <button type="button" class="reason-chip" aria-pressed="false" data-value="기타">기타</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2 class="card-title">4. 언제부터, 어떻게 늘었는지 <span class="tag req">필수</span></h2>
-      <textarea id="s-timeline" rows="4" placeholder="예: 2023년 병원비로 첫 대출을 받은 뒤 월급으로 이자가 감당되지 않아 카드론으로 돌려막다 채무가 늘었습니다."></textarea>
-    </div>
-
-    <div class="card">
-      <h2 class="card-title">현재 직장·월 소득 / 총 채무 금액 <span class="tag req">필수</span></h2>
-      <div class="field">
-        <input id="s-income" type="text" placeholder="예: OO회사 근무(월 250만 원), 총 채무 약 5,000만 원">
-      </div>
-    </div>
-
-    <div class="card">
-      <h2 class="card-title">5. 현재 상황 및 앞으로의 다짐 <span class="tag req">필수</span></h2>
-      <textarea id="s-situation" rows="4" placeholder="예: 빚 독촉으로 직장생활이 너무 힘듭니다. 기회를 주시면 성실히 일하며 끝까지 갚겠습니다."></textarea>
-    </div>
-
-    <div class="card">
-      <div class="sig-actions">
-        <h2 class="card-title">신청인 서명 (인) <span class="tag req">필수</span></h2>
-        <button type="button" class="chip-btn" id="clear-statement">지우기</button>
-      </div>
-      <div class="sig-box">
-        <canvas id="sig-statement"></canvas>
-        <div class="sig-hint" id="hint-statement">여기에 손가락으로 서명해 주세요</div>
-      </div>
-      <span class="sig-status" id="status-statement">서명 전</span>
-    </div>
-
-    <button type="button" class="primary-btn" id="statement-submit">진술서 제출하기</button>
   </section>
 
   <!-- ===================== v33: 사업자 최근 1년 매출·지출 현황 ===================== -->
@@ -2256,32 +1915,29 @@
     });
   }
   /* ===== 최종판(v12): 고객 유형별 체크리스트 · 단일 서류 업로드 ===== */
+  /* v39: 첫 단계 관문 없이 유형·거주형태 선택 후 바로 2차 서류 목록 (기존 첫 항목·작성 서류 2종 제외 — 진행률 5/5/3) */
   var CHECKLISTS = {
-    emp: ['creditors', 'bank', 'housing', 'employ', 'pay', 'resume', 'statement'],
+    emp: ['bank', 'housing', 'employ', 'pay', 'resume'],
     /* v33: 사업자(biz) 전용 '최근 1년 매출·지출 현황'(biz_sales) — 직장인·무직자에는 절대 표시하지 않는다 */
-    biz: ['creditors', 'biz_reg', 'bank', 'housing', 'resume', 'statement', 'biz_sales'],
-    none: ['creditors', 'bank', 'housing', 'resume', 'statement']
+    biz: ['biz_reg', 'bank', 'housing', 'resume', 'biz_sales'],
+    none: ['bank', 'housing', 'resume']
   };
   var CHECK_ITEMS = {
-    creditors: { title: '채권사 목록 확인', sub: '빚 있는 은행·카드·캐피탈 등을 체크' },
     biz_reg: { title: '사업자등록증', sub: '사업자등록증 전체가 잘 보이게' },
     bank: { title: '통장사본', sub: '대출·자동이체 없는 곳 · 신협·수협·새마을금고·농축협 추천' },
     housing: { title: '임대차계약서 (또는 무상임대)', bizTitle: '임대차계약서 (사업장·거주지 / 또는 무상임대)', sub: '전·월세가 아니면 무상임대 확인서로' },
     employ: { title: '재직증명서', sub: '회사 직인이 보이게 사진 찍어 주세요' },
     pay: { title: '급여명세서·거래내역서', sub: '급여명세서 또는 급여 입금 거래내역서 (최근 1년치)' },
     resume: { title: '이력서', sub: '전 직장 · 현 직장 정보만 간단히' },
-    statement: { title: '진술서', sub: '질문에 답하면 법원 제출용으로 완성' },
     biz_sales: { title: '최근 1년 매출·지출 현황', sub: '한 달 평균 금액만 간단히 입력' }
   };
   var CHECK_ICONS = {
-    creditors: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
     biz_reg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1z"/><path d="M14 3.5v4h4"/><path d="M9 12h6M9 15.5h4"/></svg>',
     bank: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 12.5h8M12 16h4"/></svg>',
     housing: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4.5l8 7"/><path d="M6 10.5V19a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-8.5"/><path d="M10 20v-5h4v5"/></svg>',
     employ: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="11" r="1.8"/><path d="M6.3 16c.5-1.4 1.5-2 2.7-2s2.2.6 2.7 2"/><path d="M14.5 10h3.5M14.5 13.5h3"/></svg>',
     pay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5 8 17.5l4-8.5 4 8.5 3.5-11"/><path d="M4 10.5h16M4 13.5h16"/></svg>',
     resume: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4.5"/></svg>',
-    statement: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.2-4.2L16.4 4.6a1.8 1.8 0 0 1 2.5 0l.5.5a1.8 1.8 0 0 1 0 2.5L8.2 18.8 4 20z"/><path d="M14.8 6.2l3 3"/></svg>',
     biz_sales: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 4v16h15"/><rect x="7.2" y="12.2" width="2.7" height="4.8" rx="0.6"/><rect x="11.6" y="9" width="2.7" height="8" rx="0.6"/><rect x="16" y="6" width="2.7" height="11" rx="0.6"/></svg>'
   };
   var SAMPLE_SVG_BANK = '<svg viewBox="0 0 300 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="통장사본 예시 그림">'
@@ -2408,15 +2064,8 @@
   var lastSubmitStep = '';
   var lastAgainView = '';
   /* 완료 표시(boolean)만 저장 — 주민등록번호·입력 내용은 어디에도 저장하지 않음 */
-  var completedDocs = { creditors: false, biz_reg: false, bank: false, housing: false, employ: false, pay: false, resume: false, statement: false, biz_sales: false };
+  var completedDocs = { biz_reg: false, bank: false, housing: false, employ: false, pay: false, resume: false, biz_sales: false };
   var COMPLETED_KEY = 'dl_secondary_done_v12';
-  /* v29: URL에 lock=1 이 있을 때만 1번(채권사 목록) 완료 전까지 나머지 서류를 잠근다 */
-  var LOCK_PARAM = 'lock';
-  var lockMode = false;
-  var UNLOCK_KEY = 'dl_secondary_creditors_unlocked_v29';
-  var LOCK_SUB = '1번 채권사 목록을 먼저 완료해 주세요';
-  var LOCK_TOAST = "먼저 1번 '채권사 목록 확인'을 완료해 주세요!";
-  var LOCK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg>';
   /* v31: 완료된 서류 카드의 '수정' 배지 아이콘(연필) */
   var EDIT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>';
   /* v31: 완료 상태 영구 저장(localStorage) — 신청인(성명+뒤4자리)별 키 */
@@ -2457,178 +2106,8 @@
 
   var sigState = {
     landlord: { hasInk: false, drawing: false, dataUrl: '' },
-    tenant: { hasInk: false, drawing: false, dataUrl: '' },
-    statement: { hasInk: false, drawing: false, dataUrl: '' }
+    tenant: { hasInk: false, drawing: false, dataUrl: '' }
   };
-
-  /* ---------------------------------------------------------------
-   * 1. 채권자 목록 (채권사 디렉토리 + 자동완성)
-   * --------------------------------------------------------------- */
-  var CREDIT_MEMO_TAGS = ['담보', '차량', '신용카드', '개인채무'];
-  var CREDITORS = [
-    /* 은행 */
-    { name: 'KB국민은행', group: '은행', keys: ['국민은행', 'KB'] },
-    { name: '신한은행', group: '은행' },
-    { name: '우리은행', group: '은행' },
-    { name: '하나은행', group: '은행' },
-    { name: 'NH농협은행', group: '은행', keys: ['농협은행'] },
-    { name: 'IBK기업은행', group: '은행', keys: ['기업은행'] },
-    { name: 'SC제일은행', group: '은행', keys: ['제일은행'] },
-    { name: '한국씨티은행', group: '은행', keys: ['씨티은행', 'citibank'] },
-    { name: '카카오뱅크', group: '은행' },
-    { name: '케이뱅크', group: '은행' },
-    { name: '토스뱅크', group: '은행' },
-    { name: '부산은행', group: '은행', keys: ['BNK부산은행'] },
-    { name: 'iM뱅크(대구은행)', group: '은행', keys: ['대구은행', '아이엠뱅크'] },
-    { name: '경남은행', group: '은행', keys: ['BNK경남은행'] },
-    { name: '광주은행', group: '은행' },
-    { name: '전북은행', group: '은행' },
-    { name: '제주은행', group: '은행' },
-    { name: 'Sh수협은행', group: '은행', keys: ['수협은행'] },
-
-    /* 카드 */
-    { name: '신한카드', group: '카드' },
-    { name: '삼성카드', group: '카드' },
-    { name: '현대카드', group: '카드' },
-    { name: 'KB국민카드', group: '카드', keys: ['국민카드', 'KB카드'] },
-    { name: '롯데카드', group: '카드' },
-    { name: '하나카드', group: '카드' },
-    { name: '우리카드', group: '카드' },
-    { name: 'NH농협카드', group: '카드', keys: ['농협카드'] },
-    { name: 'BC카드', group: '카드', keys: ['비씨카드'] },
-
-    /* 저축은행 */
-    { name: 'SBI저축은행', group: '저축은행', keys: ['에스비아이저축은행'] },
-    { name: 'OK저축은행', group: '저축은행' },
-    { name: '웰컴저축은행', group: '저축은행' },
-    { name: '한국저축은행', group: '저축은행' },
-    { name: 'KB저축은행', group: '저축은행' },
-    { name: '신한저축은행', group: '저축은행' },
-    { name: '하나저축은행', group: '저축은행' },
-    { name: 'NH저축은행', group: '저축은행', keys: ['농협저축은행'] },
-    { name: '우리금융저축은행', group: '저축은행' },
-    { name: '애큐온저축은행', group: '저축은행' },
-    { name: '유진저축은행', group: '저축은행' },
-    { name: 'OSB저축은행', group: '저축은행' },
-    { name: '스마트저축은행', group: '저축은행' },
-    { name: '상상인저축은행', group: '저축은행' },
-    { name: '상상인플러스저축은행', group: '저축은행' },
-    { name: '페퍼저축은행', group: '저축은행' },
-    { name: '키움예스저축은행', group: '저축은행' },
-    { name: '대신저축은행', group: '저축은행' },
-    { name: 'DB저축은행', group: '저축은행', keys: ['디비저축은행'] },
-    { name: 'IBK저축은행', group: '저축은행' },
-    { name: 'BNK저축은행', group: '저축은행' },
-    { name: '부산저축은행', group: '저축은행' },
-    { name: 'JT저축은행', group: '저축은행' },
-    { name: '드림저축은행', group: '저축은행' },
-    { name: '금화저축은행', group: '저축은행' },
-    { name: '솔브레인저축은행', group: '저축은행' },
-    { name: '세람저축은행', group: '저축은행' },
-    { name: '머스트저축은행', group: '저축은행' },
-    { name: '라온저축은행', group: '저축은행' },
-    { name: '참저축은행', group: '저축은행' },
-    { name: '한성저축은행', group: '저축은행' },
-    { name: '고려저축은행', group: '저축은행' },
-    { name: '조흥저축은행', group: '저축은행' },
-    { name: '진주저축은행', group: '저축은행' },
-    { name: '국제저축은행', group: '저축은행' },
-    { name: '오성저축은행', group: '저축은행' },
-    { name: '아산저축은행', group: '저축은행' },
-    { name: '예가람저축은행', group: '저축은행' },
-    { name: '인성저축은행', group: '저축은행' },
-
-    /* 캐피탈 */
-    { name: '현대캐피탈', group: '캐피탈' },
-    { name: '기아캐피탈', group: '캐피탈', keys: ['KIA캐피탈'] },
-    { name: '신한캐피탈', group: '캐피탈' },
-    { name: 'KB캐피탈', group: '캐피탈' },
-    { name: '하나캐피탈', group: '캐피탈' },
-    { name: '우리금융캐피탈', group: '캐피탈' },
-    { name: '롯데캐피탈', group: '캐피탈' },
-    { name: '메리츠캐피탈', group: '캐피탈' },
-    { name: 'NH농협캐피탈', group: '캐피탈', keys: ['농협캐피탈'] },
-    { name: 'IBK캐피탈', group: '캐피탈' },
-    { name: '한국캐피탈', group: '캐피탈' },
-    { name: '제일캐피탈', group: '캐피탈' },
-    { name: '아주캐피탈', group: '캐피탈' },
-    { name: '애큐온캐피탈', group: '캐피탈' },
-    { name: 'JB우리캐피탈', group: '캐피탈' },
-    { name: '미래에셋캐피탈', group: '캐피탈' },
-    { name: '삼부캐피탈', group: '캐피탈' },
-    { name: '효성캐피탈', group: '캐피탈' },
-
-    /* 보험 (약관대출) */
-    { name: '삼성생명', group: '보험' },
-    { name: '한화생명', group: '보험' },
-    { name: '교보생명', group: '보험' },
-    { name: '신한라이프', group: '보험', keys: ['신한생명', '오렌지라이프'] },
-    { name: 'KB라이프생명', group: '보험', keys: ['KB생명'] },
-    { name: 'DB생명', group: '보험', keys: ['디비생명'] },
-    { name: '미래에셋생명', group: '보험' },
-    { name: '동양생명', group: '보험' },
-    { name: '흥국생명', group: '보험' },
-    { name: 'ABL생명', group: '보험' },
-    { name: '라이나생명', group: '보험' },
-    { name: 'AIA생명', group: '보험' },
-    { name: 'NH농협생명', group: '보험', keys: ['농협생명'] },
-    { name: '교보라이프플래닛', group: '보험' },
-    { name: '하나생명', group: '보험' },
-    { name: '삼성화재', group: '보험' },
-    { name: '현대해상', group: '보험' },
-    { name: 'DB손해보험', group: '보험', keys: ['디비손해보험', 'DB손보'] },
-    { name: 'KB손해보험', group: '보험', keys: ['KB손보'] },
-    { name: '메리츠화재', group: '보험' },
-    { name: '한화손해보험', group: '보험' },
-    { name: '롯데손해보험', group: '보험' },
-    { name: '흥국화재', group: '보험' },
-    { name: 'NH농협손해보험', group: '보험', keys: ['농협손해보험'] },
-
-    /* 정책기관 */
-    { name: '서민금융진흥원', group: '정책기관' },
-    { name: '한국주택금융공사', group: '정책기관', keys: ['주택금융공사', 'HF'] },
-    { name: '소상공인시장진흥공단', group: '정책기관', keys: ['소진공'] },
-    { name: '신용보증기금', group: '정책기관' },
-    { name: '기술보증기금', group: '정책기관' },
-    { name: '한국자산관리공사', group: '정책기관', keys: ['캠코', 'KAMCO'] },
-    { name: '근로복지공단', group: '정책기관' },
-    { name: '한국장학재단', group: '정책기관' },
-    { name: '서울신용보증재단', group: '정책기관' },
-    { name: '경기신용보증재단', group: '정책기관' },
-    { name: '인천신용보증재단', group: '정책기관' },
-    { name: '부산신용보증재단', group: '정책기관' },
-    { name: '대구신용보증재단', group: '정책기관' },
-    { name: '지역신용보증재단', group: '정책기관', keys: ['신용보증재단'] },
-
-    /* 대부업 */
-    { name: '리드코프', group: '대부' },
-    { name: '러시앤캐시(아프로파이낸셜대부)', group: '대부', keys: ['러시앤캐시', '아프로'] },
-    { name: '웰컴크레디라인대부', group: '대부', keys: ['웰컴크레디라인'] },
-    { name: '바로크레디트대부', group: '대부', keys: ['바로크레디트'] },
-    { name: '태강대부', group: '대부' },
-    { name: '산와대부', group: '대부' },
-    { name: '엠메이드대부', group: '대부' },
-    { name: '애니원캐피탈', group: '대부' },
-
-    /* 통신 */
-    { name: 'SK텔레콤', group: '통신', keys: ['SKT', '에스케이텔레콤'] },
-    { name: 'KT', group: '통신', keys: ['케이티'] },
-    { name: 'LG유플러스', group: '통신', keys: ['엘지유플러스', 'LGU+'] },
-    { name: 'SK브로드밴드', group: '통신' },
-    { name: 'KT스카이라이프', group: '통신' },
-    { name: 'LG헬로비전', group: '통신' },
-
-    /* 세금·공과금 */
-    { name: '국세청', group: '세금·공과금' },
-    { name: '지방세(시·군·구)', group: '세금·공과금', keys: ['지방세'] },
-    { name: '국민건강보험공단', group: '세금·공과금', keys: ['건강보험공단'] },
-    { name: '국민연금공단', group: '세금·공과금' },
-    { name: '한국전력공사', group: '세금·공과금', keys: ['한전'] },
-    { name: '한국가스공사', group: '세금·공과금' },
-    { name: '한국도로공사', group: '세금·공과금' },
-    { name: '한국수자원공사', group: '세금·공과금' }
-  ];
-  var credState = { items: [], open: false };
 
   /* 보험사 고객센터 전화번호 (2026-12 기준 각 보험사 공식 고객센터 안내 확인값)
      ars 값은 공식/최신 안내에서 확인된 경우에만 넣고, 확인되지 않은 곳은 비워 둡니다. */
@@ -2806,8 +2285,7 @@
    * v32: 초단순 첫 화면 (로그인)
    *   - 저장된 신청인이 없는 첫 방문에는 이 화면만 보인다.
    *   - 성함 + 휴대폰 번호 뒤 4자리 → [서류 제출 시작하기]
-   *   - lock=1 이고 1번(채권사 목록) 완료 전이면 바로 채권사 목록 확인 화면으로,
-   *     1번을 이미 완료한 고객은 Step 2(2차 서류 전체) 홈으로 열린다.
+   *   - 확인 후에는 2차 서류 홈(유형·거주 형태 선택 또는 서류 목록)으로 열린다.
    * --------------------------------------------------------------- */
   function showLoginError(msg, fieldId) {
     var err = $('login-error');
@@ -2875,13 +2353,7 @@
     /* v36: 직접 링크(?type=)도 이 신청인의 저장된 거주 형태(v36)가 있으면 쓰고, 없으면 v17 저장값 그대로 */
     refreshHousingChoiceForCurrent();
     renderHomeState();
-    if (lockMode && completedDocs.creditors !== true) {
-      /* ?lock=1 미완료: 바로 1번 채권사 목록 확인 단계로 이동 */
-      switchView('creditors');
-    } else {
-      /* 1번을 이미 완료한 고객(Step 2) · lock 없는 기본 링크: 서류 홈으로 */
-      switchView('home');
-    }
+    switchView('home');
     toast(a.name + '님 (' + a.phone4 + ') 확인했어요');
   }
 
@@ -3023,7 +2495,7 @@
     toast(TYPE_CHOICES[choice].start);
   }
 
-  /* 거주 형태 선택 버튼 탭 → 저장 후 Step 1 / Step 2 / 기본 홈으로 */
+  /* 거주 형태 선택 버튼 탭 → 저장 후 서류 홈으로 */
   function chooseHousingFromScreen(choice) {
     if (!HOUSING_CHOICES[choice]) return;
     var a = readApplicant();
@@ -3083,8 +2555,8 @@
    * v31: sessionStorage → localStorage, 신청인(성명+뒤4자리)별 키에 영구 저장
    *   키 예) dl_secondary_completed_v31_홍길동_1234
    *   - 창을 완전히 닫았다 다시 열어도 '제출 완료'가 그대로 유지된다.
-   *   - v30 이하의 세션값(dl_secondary_done_v12)·v29 잠금해제 키는 처음 한 번만
-   *     물려받아(마이그레이션) 기존 고객이 다시 잠기지 않게 한다.
+   *   - v30 이하의 세션값(dl_secondary_done_v12)은 처음 한 번만 물려받아(마이그레이션)
+   *     기존 고객의 '제출 완료' 표시가 그대로 이어지게 한다.
    * --------------------------------------------------------------- */
   function completedKeyFor(a) {
     if (!a) return '';
@@ -3124,17 +2596,11 @@
     var saved = null;
     try { saved = parseCompletedRaw(window.localStorage.getItem(key)); } catch (e) {}
     if (saved) { applyCompletedMap(saved); return; }
-    /* v30 이하 → v31 첫 이전: 이 탭의 sessionStorage 완료값 + v29 잠금해제 키를 한 번만 물려받는다 */
+    /* v30 이하 → v31 첫 이전: 이 탭의 sessionStorage 완료값만 한 번 물려받는다 */
     var legacy = null;
     try { legacy = parseCompletedRaw(window.sessionStorage.getItem(COMPLETED_KEY)); } catch (e) {}
     if (legacy) applyCompletedMap(legacy);
-    try {
-      if (window.localStorage.getItem(UNLOCK_KEY) === '1') {
-        completedDocs.creditors = true;
-        window.localStorage.removeItem(UNLOCK_KEY);
-      }
-      window.sessionStorage.removeItem(COMPLETED_KEY);
-    } catch (e) {}
+    try { window.sessionStorage.removeItem(COMPLETED_KEY); } catch (e) {}
     try { window.localStorage.setItem(key, JSON.stringify(completedSnapshot())); } catch (e) {}
   }
 
@@ -3198,12 +2664,7 @@
     housingSelectMode = false;
   }
 
-  /* lock=1 파라미터 (없거나 다른 값이면 잠금 없음) */
-  function applyLockParam(val) {
-    lockMode = String(val || '') === '1';
-  }
-
-  /* ?type=emp|biz|none · &lock=1 · &housing=lease|free|own 지원 (google.script.url 우선, 없으면 location.search)
+  /* ?type=emp|biz|none · &housing=lease|free|own 지원 (google.script.url 우선, 없으면 location.search)
      v35: 파라미터 적용이 끝나면 공용 링크 유형 선택 상태(refreshCommonTypeMode)까지 정한 뒤 홈을 그린다
      v36: 거주 형태 선택 상태(housingSelectMode)도 함께 정한다 */
   var urlLocationDone = false;
@@ -3212,7 +2673,6 @@
     if (!parameter) return;
     if (parameter.type) applyTypeParam(parameter.type);
     if (parameter.housing) applyHousingParam(parameter.housing);
-    if (parameter.lock !== undefined) applyLockParam(parameter.lock);
   }
 
   function finishTypeFromUrl() {
@@ -3258,25 +2718,7 @@
     });
   }
 
-  /* lock=1 링크에서 1번(채권사 목록) 완료 전이면 잠금 상태 */
-  function isLockActive() {
-    return lockMode && completedDocs.creditors !== true;
-  }
-
-  function isLockedItem(key) {
-    return isLockActive() && key !== 'creditors' && completedDocs[key] !== true;
-  }
-
-  /* v30: lock=1 링크를 2단계로 분리 — Step 1(1번 채권사 목록만) / Step 2(2차 서류 전체) */
-  function isStep1Mode() {
-    return isLockActive();
-  }
-
-  function isStep2Mode() {
-    return lockMode && completedDocs.creditors === true;
-  }
-
-  /* home-view에 login-mode / type-mode(v35) / housing-mode(v36) / step1-mode / step2-mode 클래스를 씌우고 Step 1 카드 표시를 전환 */
+  /* home-view에 login-mode / type-mode(v35) / housing-mode(v36) 클래스를 씌운다 */
   function applyStepLayout() {
     var home = $('home-view');
     if (!home) return;
@@ -3285,37 +2727,19 @@
     home.classList.toggle('type-mode', typeMode);
     var housingMode = !loginMode && !typeMode && housingSelectMode && !hasTypeParam;
     home.classList.toggle('housing-mode', housingMode);
-    var step1 = !loginMode && !typeMode && !housingMode && isStep1Mode();
-    home.classList.toggle('step1-mode', step1);
-    home.classList.toggle('step2-mode', !loginMode && !typeMode && !housingMode && isStep2Mode());
-    var card = $('step1-card');
-    if (card) card.classList.toggle('hidden', !step1);
     renderTypeView();
     renderHousingView();
-  }
-
-  /* Step 1 카드 탭: 신청인 정보 확인 후 채권사 목록 화면으로 이동 */
-  function openStep1Creditors() {
-    if (!isStep1Mode()) return;
-    var wasCollapsed = applicantState.collapsed;
-    var a = confirmApplicant(!wasCollapsed);
-    if (!a) return;
-    switchView('creditors');
   }
 
   function renderChecklist() {
     var wrap = $('checklist');
     if (!wrap) return;
     var list = currentChecklist();
-    var lockOn = isLockActive();
-    var banner = $('lock-banner');
-    if (banner) banner.classList.toggle('hidden', !lockOn);
     var html = '';
     list.forEach(function (key) {
       var it = CHECK_ITEMS[key];
       if (!it) return;
       var done = completedDocs[key] === true;
-      var locked = isLockedItem(key);
       var itemTitle = (customerType === 'biz' && it.bizTitle) ? it.bizTitle : it.title;
       var itemSub = it.sub;
       if (key === 'housing') {
@@ -3327,12 +2751,10 @@
           itemSub = '본인 명의 전·월세 계약서';
         }
       }
-      if (locked) itemSub = LOCK_SUB;
-      var icon = done ? '✓' : (locked ? LOCK_ICON : (CHECK_ICONS[key] || CHECK_ICONS.bank));
-      var pill = done ? '제출 완료' : (locked ? '잠김' : (lockOn && key === 'creditors' ? '먼저 제출' : '미제출'));
-      var cls = 'check-row' + (done ? ' done' : '') + (locked ? ' locked' : '') + (key === 'creditors' ? ' first-step' : '');
-      html += '<button type="button" class="' + cls + '" data-check="' + key + '"'
-        + (locked ? ' aria-disabled="true"' : '') + '>'
+      var icon = done ? '✓' : (CHECK_ICONS[key] || CHECK_ICONS.bank);
+      var pill = done ? '제출 완료' : '미제출';
+      var cls = 'check-row' + (done ? ' done' : '');
+      html += '<button type="button" class="' + cls + '" data-check="' + key + '">'
         + '<span class="check-icon" aria-hidden="true">' + icon + '</span>'
         + '<span class="check-body">'
         + '<span class="check-title">' + escHtml(itemTitle) + '</span>'
@@ -3345,20 +2767,6 @@
         + '</button>';
     });
     wrap.innerHTML = html;
-  }
-
-  /* 잠긴 카드를 눌렀을 때: 1번 '채권사 목록 확인' 카드로 스크롤·포커스 */
-  function focusCreditorsCard() {
-    var wrap = $('checklist');
-    var row = wrap ? wrap.querySelector('.check-row[data-check="creditors"]') : null;
-    if (!row) return;
-    scrollToEl(row);
-    try { row.focus({ preventScroll: true }); } catch (e) { try { row.focus(); } catch (e2) {} }
-    row.classList.remove('attention');
-    void row.offsetWidth;
-    row.classList.add('attention');
-    clearTimeout(focusCreditorsCard._t);
-    focusCreditorsCard._t = setTimeout(function () { row.classList.remove('attention'); }, 1500);
   }
 
   function renderProgress() {
@@ -3394,8 +2802,6 @@
   }
 
   function openCheckItem(key) {
-    if (isLockedItem(key)) { toast(LOCK_TOAST); focusCreditorsCard(); return; }
-    if (key === 'creditors') { switchView('creditors'); return; }
     if (key === 'bank' || key === 'lease' || key === 'employ' || key === 'pay' || key === 'biz_reg') { openDoc(key); return; }
     if (key === 'housing') {
       if (housingType === 'free') { switchView('lease'); return; }
@@ -3403,7 +2809,6 @@
       return;
     }
     if (key === 'resume') { switchView('resume'); return; }
-    if (key === 'statement') { switchView('statement'); return; }
     if (key === 'biz_sales') { switchView('biz-sales'); return; }
   }
 
@@ -3414,29 +2819,16 @@
     try { el.focus(); } catch (e) {}
   }
 
-  function fmtDateParts(iso) {
-    if (!iso) return { y: '', m: '', d: '' };
-    var p = iso.split('-');
-    return { y: p[0], m: String(parseInt(p[1], 10)), d: String(parseInt(p[2], 10)) };
-  }
-
-  function pad2(n) { return (n < 10 ? '0' : '') + n; }
-
-  function todayLocalIso() {
-    var d = new Date();
-    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
-  }
-
   /* ---------------------------------------------------------------
    * 화면 전환 (홈 메뉴 ↔ 단계 화면 ↔ 완료 화면)
    * --------------------------------------------------------------- */
   function switchView(view) {
-    var allowed = ['home', 'creditors', 'doc', 'lease', 'resume', 'statement', 'insurance', 'collection', 'biz-sales', 'success', 'complete'];
+    var allowed = ['home', 'doc', 'lease', 'resume', 'insurance', 'collection', 'biz-sales', 'success', 'complete'];
     if (allowed.indexOf(view) === -1) view = 'home';
     currentView = view;
     var home = $('home-view');
     if (home) home.classList.toggle('hidden', view !== 'home');
-    ['creditors', 'doc', 'lease', 'resume', 'statement', 'insurance', 'collection', 'biz-sales'].forEach(function (t) {
+    ['doc', 'lease', 'resume', 'insurance', 'collection', 'biz-sales'].forEach(function (t) {
       var panel = $('panel-' + t);
       if (panel) panel.classList.toggle('active', t === view);
     });
@@ -3447,9 +2839,6 @@
     if (typeof closeSearchDropdowns === 'function') closeSearchDropdowns();
     if (view === 'lease') {
       requestAnimationFrame(function () { resizeCanvas('landlord'); resizeCanvas('tenant'); });
-    }
-    if (view === 'statement') {
-      requestAnimationFrame(function () { resizeCanvas('statement'); });
     }
     if (view === 'home') renderHomeState();
     window.scrollTo(0, 0);
@@ -3781,253 +3170,12 @@
   }
 
   /* ---------------------------------------------------------------
-   * 4. 진술서 (채무증대경위서)
-   * --------------------------------------------------------------- */
-  function submitStatement() {
-    var a = requireApplicant();
-    if (!a) return;
-    /* 진술서는 선택 항목 없이 전부 필수 — 비어 있는 첫 칸을 안내하고 포커스 */
-    var birth6 = v('s-birth6').replace(/[^0-9]/g, '');
-    if (!birth6) { warnField('s-birth6', '생년월일(주민번호 앞 6자리)을 입력해 주세요'); return; }
-    if (!/^\d{6}$/.test(birth6)) { warnField('s-birth6', '생년월일은 숫자 6자리로 입력해 주세요 (예: 900101)'); return; }
-    var b6mm = parseInt(birth6.slice(2, 4), 10);
-    var b6dd = parseInt(birth6.slice(4, 6), 10);
-    if (b6mm < 1 || b6mm > 12 || b6dd < 1 || b6dd > 31) { warnField('s-birth6', '생년월일 6자리를 정확히 입력해 주세요 (예: 900101)'); return; }
-    if (!v('s-addr')) { warnField('s-addr', '주소를 입력해 주세요'); return; }
-    if (!v('s-background')) { warnField('s-background', '1. 성장 배경·학력을 입력해 주세요'); return; }
-    if (!v('s-family')) { warnField('s-family', '2. 가족 관계를 입력해 주세요'); return; }
-    var reasons = Array.prototype.slice.call(document.querySelectorAll('.reason-chip.on'))
-      .map(function (el) { return el.getAttribute('data-value'); });
-    if (!reasons.length) {
-      toast('3. 빚이 늘어난 이유를 하나 이상 골라 주세요');
-      scrollToEl($('reason-chips'));
-      return;
-    }
-    if (!v('s-timeline')) { warnField('s-timeline', '4. 언제부터, 어떻게 빚이 늘었는지 입력해 주세요'); return; }
-    if (!v('s-income')) { warnField('s-income', '현재 직장·월 소득 / 총 채무 금액을 입력해 주세요'); return; }
-    if (!v('s-situation')) { warnField('s-situation', '5. 현재 상황 및 앞으로의 다짐을 입력해 주세요'); return; }
-    if (!sigState.statement.hasInk) {
-      toast('신청인 서명을 해 주세요');
-      scrollToEl($('sig-statement'));
-      return;
-    }
-    var payload = {
-      name: a.name,
-      phone4: a.phone4,
-      birth6: birth6,
-      address: v('s-addr'),
-      growth: v('s-background'),
-      family: v('s-family'),
-      reasons: reasons,
-      howItGrew: v('s-timeline'),
-      incomeDebt: v('s-income'),
-      currentAndPromise: v('s-situation'),
-      writeDate: v('s-date') || todayLocalIso(),
-      signature: sigState.statement.dataUrl
-    };
-    var btn = $('statement-submit');
-    lockBtn(btn, '전송 중...');
-    gasCall('submitStatement', [payload])
-      .then(function (res) {
-        unlockBtn(btn);
-        if (res && res.ok) {
-          $('s-birth6').value = '';
-          clearSig('statement');
-          showSuccess('채무증대경위서(진술서)가 더엘법무사사무소로 안전하게 전달되었습니다.', res.fileName, 'statement', 'statement');
-        } else {
-          toast('제출에 실패했어요. 잠시 후 다시 시도해 주세요');
-        }
-      })
-      .catch(function (err) { unlockBtn(btn); failToast(err); });
-  }
-
-  /* ---------------------------------------------------------------
    * 1. 채권자 목록 (검색 자동완성 + 선택 목록)
    * --------------------------------------------------------------- */
   function escHtml(s) {
     return String(s === null || s === undefined ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  }
-
-  function credNorm(s) {
-    return String(s || '').toLowerCase().replace(/\s+/g, '');
-  }
-
-  function credHay(c) {
-    return credNorm(c.name + ' ' + (c.keys || []).join(' '));
-  }
-
-  function credMatches(query) {
-    var q = credNorm(query);
-    if (!q) return [];
-    var starts = [], has = [];
-    CREDITORS.forEach(function (c) {
-      var hay = credHay(c);
-      if (!hay) return;
-      if (credNorm(c.name).indexOf(q) === 0) starts.push(c);
-      else if (hay.indexOf(q) !== -1) has.push(c);
-    });
-    return starts.concat(has);
-  }
-
-  function credIndexOfName(name) {
-    var n = credNorm(name);
-    for (var i = 0; i < credState.items.length; i++) {
-      if (credNorm(credState.items[i].name) === n) return i;
-    }
-    return -1;
-  }
-
-  function addCreditor(name, note) {
-    var clean = String(name || '').replace(/\s+/g, ' ').trim();
-    if (!clean) return;
-    if (clean.length > 60) clean = clean.slice(0, 60);
-    if (credIndexOfName(clean) !== -1) {
-      toast(clean + '은(는) 이미 목록에 있어요');
-      return;
-    }
-    credState.items.push({ name: clean, note: note || '' });
-    renderCredList();
-    toast(clean + '을(를) 추가했어요');
-  }
-
-  function removeCreditor(idx) {
-    credState.items.splice(idx, 1);
-    renderCredList();
-  }
-
-  function setCreditorNote(idx, tag) {
-    if (!credState.items[idx]) return;
-    credState.items[idx].note = (credState.items[idx].note === tag) ? '' : tag;
-    renderCredList();
-  }
-
-  function renderCredList() {
-    var n = credState.items.length;
-    $('cred-count').textContent = '총 ' + n + '개사';
-    var empty = $('cred-empty');
-    if (empty) empty.style.display = n ? 'none' : '';
-    var ol = $('cred-list');
-    var html = '';
-    credState.items.forEach(function (item, idx) {
-      var memos = CREDIT_MEMO_TAGS.map(function (tag) {
-        var on = item.note === tag;
-        return '<button type="button" class="cred-memo-chip' + (on ? ' on' : '') + '" data-idx="' + idx + '" data-tag="' + tag + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + tag + '</button>';
-      }).join('');
-      html += '<li class="cred-item">'
-        + '<div class="cred-item-top">'
-        +   '<span class="cred-num">' + (idx + 1) + '.</span>'
-        +   '<span class="cred-name">' + escHtml(item.name) + '</span>'
-        +   '<button type="button" class="cred-del" data-idx="' + idx + '" aria-label="' + escHtml(item.name) + ' 삭제">×</button>'
-        + '</div>'
-        + '<div class="cred-memos"><span class="cred-memo-label">메모</span>' + memos + '</div>'
-        + '</li>';
-    });
-    ol.innerHTML = html;
-    Array.prototype.slice.call(ol.querySelectorAll('.cred-del')).forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        removeCreditor(parseInt(btn.getAttribute('data-idx'), 10));
-      });
-    });
-    Array.prototype.slice.call(ol.querySelectorAll('.cred-memo-chip')).forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        setCreditorNote(parseInt(btn.getAttribute('data-idx'), 10), btn.getAttribute('data-tag'));
-      });
-    });
-  }
-
-  function closeCredDropdown() {
-    var dd = $('cred-dropdown');
-    if (!dd) return;
-    dd.classList.remove('open');
-    dd.innerHTML = '';
-  }
-
-  function renderCredDropdown() {
-    var input = $('cred-search');
-    var dd = $('cred-dropdown');
-    if (!input || !dd) return;
-    var raw = String(input.value || '').trim();
-    if (!raw) {
-      closeCredDropdown();
-      return;
-    }
-    var list = credMatches(raw);
-    var exact = false;
-    var html = '';
-    list.slice(0, 30).forEach(function (c) {
-      if (credNorm(c.name) === credNorm(raw)) exact = true;
-      var already = credIndexOfName(c.name) !== -1;
-      html += '<button type="button" class="cred-drop-item" role="option" data-cred="' + escHtml(c.name) + '"'
-        + (already ? ' aria-disabled="true"' : '') + '>'
-        + '<span class="cred-drop-name">' + escHtml(c.name) + '</span>'
-        + '<span class="cred-drop-group">' + (already ? '추가됨' : escHtml(c.group || '')) + '</span>'
-        + '</button>';
-    });
-    if (!exact) {
-      var q2 = raw.slice(0, 60);
-      html += '<button type="button" class="cred-drop-item cred-drop-add" id="cred-add-custom">+ \'' + escHtml(q2) + '\' 직접 추가</button>';
-    }
-    if (!html) {
-      html = '<div class="cred-drop-empty">검색 결과가 없어요. 위의 ‘직접 추가’로 이름을 등록해 주세요.</div>';
-    }
-    dd.innerHTML = html;
-    dd.classList.add('open');
-    Array.prototype.slice.call(dd.querySelectorAll('.cred-drop-item[data-cred]')).forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var name = btn.getAttribute('data-cred');
-        addCreditor(name);
-        input.value = '';
-        closeCredDropdown();
-        try { input.focus(); } catch (e) {}
-      });
-    });
-    var custom = $('cred-add-custom');
-    if (custom) {
-      custom.addEventListener('click', function () {
-        addCreditor(raw);
-        input.value = '';
-        closeCredDropdown();
-        try { input.focus(); } catch (e) {}
-      });
-    }
-  }
-
-  function submitCreditors() {
-    var a = requireApplicant();
-    if (!a) return;
-    if (!credState.items.length) {
-      toast('채권사를 1곳 이상 추가해 주세요');
-      scrollToEl($('cred-search'));
-      try { $('cred-search').focus(); } catch (e) {}
-      return;
-    }
-    /* 유효한 성명 + 뒤4자리로 제출할 때 입력칸을 1줄 요약바로 접고 기억한다 */
-    saveApplicant(a);
-    collapseApplicant();
-    var payload = {
-      name: a.name,
-      phone4: a.phone4,
-      creditors: credState.items.map(function (it) { return { name: it.name, note: it.note || '' }; })
-    };
-    var count = payload.creditors.length;
-    var btn = $('cred-submit');
-    lockBtn(btn, '전송 중...');
-    gasCall('submitCreditors', [payload])
-      .then(function (res) {
-        unlockBtn(btn);
-        if (res && res.ok) {
-          credState.items = [];
-          $('cred-search').value = '';
-          closeCredDropdown();
-          renderCredList();
-          showSuccess('채권자 목록(총 ' + (res.count || count) + '개사)이 더엘법무사사무소로 안전하게 전달되었습니다.', res.fileName, 'creditors', 'creditors');
-        } else {
-          toast('제출에 실패했어요. 잠시 후 다시 시도해 주세요');
-        }
-      })
-      .catch(function (err) { unlockBtn(btn); failToast(err); });
   }
 
   /* ---------------------------------------------------------------
@@ -4363,7 +3511,6 @@
   }
 
   function closeSearchDropdowns() {
-    closeCredDropdown();
     closeInsDropdown();
   }
 
@@ -4457,8 +3604,7 @@
     /* 제출 성공한 서류를 완료로 표시하고 boolean 플래그만 저장 */
     if (doneKey && Object.prototype.hasOwnProperty.call(completedDocs, doneKey)) {
       completedDocs[doneKey] = true;
-      /* v31: saveCompleted()가 신청인별 localStorage 키에 저장 → 1번(채권사 목록) 완료·잠금 해제도
-         창을 닫았다 열어도 유지. (v29 UNLOCK_KEY는 예전 값을 물려받는 용도로만 읽는다) */
+      /* v31: saveCompleted()가 신청인별 localStorage 키에 저장 → 창을 닫았다 열어도 계속 유지 */
       saveCompleted();
       renderHomeState();
     }
@@ -4471,12 +3617,11 @@
     }
     $('success-desc').textContent = desc;
     $('success-file').textContent = fileName ? ('저장된 파일: ' + fileName) : '';
-    /* v34: 채권자 목록(1번) 완료 후 버튼만 '2차 서류 제출하기' — 그 외 서류는 '전체 목록으로 돌아가기' */
     var successHome = $('success-home');
-    if (successHome) successHome.textContent = (doneKey === 'creditors') ? '2차 서류 제출하기' : '전체 목록으로 돌아가기';
+    if (successHome) successHome.textContent = '전체 목록으로 돌아가기';
     var again = $('success-again');
     if (again) {
-      if (!lastAgainView || doneKey === 'creditors') again.classList.add('hidden');
+      if (!lastAgainView) again.classList.add('hidden');
       else again.classList.remove('hidden');
     }
     switchView('success');
@@ -4513,12 +3658,6 @@
       var row = (e.target && e.target.closest) ? e.target.closest('.check-row') : null;
       if (!row) return;
       var key = row.getAttribute('data-check');
-      if (isLockedItem(key)) {
-        e.preventDefault();
-        toast(LOCK_TOAST);
-        focusCreditorsCard();
-        return;
-      }
       var wasCollapsed = applicantState.collapsed;
       var a = confirmApplicant(!wasCollapsed);
       if (!a) return;
@@ -4526,7 +3665,6 @@
     });
     $('tool-insurance').addEventListener('click', function () { switchView('insurance'); });
     $('tool-collection').addEventListener('click', function () { switchView('collection'); });
-    $('step1-card').addEventListener('click', openStep1Creditors);
     Array.prototype.slice.call(document.querySelectorAll('.back-btn')).forEach(function (btn) {
       btn.addEventListener('click', function () { switchView('home'); });
     });
@@ -4567,13 +3705,11 @@
       if (e.key === 'Enter') { e.preventDefault(); confirmApplicant(true); }
     });
 
-    $('cred-submit').addEventListener('click', submitCreditors);
     $('doc-file').addEventListener('change', function () { handleDocPick(this); });
     $('doc-submit').addEventListener('click', submitDoc);
     $('doc-lease-link').addEventListener('click', function () { switchView('lease'); });
     $('lease-submit').addEventListener('click', submitLease);
     $('resume-submit').addEventListener('click', submitResume);
-    $('statement-submit').addEventListener('click', submitStatement);
 
     /* v33: 사업자 최근 1년 매출·지출 현황 (월평균 금액 간단 입력) */
     Array.prototype.slice.call(document.querySelectorAll('.bs-amt')).forEach(function (el) {
@@ -4592,18 +3728,9 @@
     $('copy-t-addr').addEventListener('click', function () { copyAddr('t-addr'); });
     $('clear-landlord').addEventListener('click', function () { clearSig('landlord'); });
     $('clear-tenant').addEventListener('click', function () { clearSig('tenant'); });
-    $('clear-statement').addEventListener('click', function () { clearSig('statement'); });
 
     $('add-job').addEventListener('click', addPrevJob);
     $('prev-jobs').querySelector('.del-btn').addEventListener('click', function () { removePrevJob(this); });
-
-    Array.prototype.slice.call(document.querySelectorAll('.reason-chip')).forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        var on = !chip.classList.contains('on');
-        chip.classList.toggle('on', on);
-        chip.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-    });
 
     $('top-phone4').addEventListener('input', function () {
       this.value = String(this.value || '').replace(/[^0-9]/g, '').slice(0, 4);
@@ -4612,9 +3739,6 @@
     $('top-name').addEventListener('input', function () {
       if (!applicantState.collapsed) renderApplicant();
     });
-    $('s-birth6').addEventListener('input', function () {
-      this.value = String(this.value || '').replace(/[^0-9]/g, '').slice(0, 6);
-    });
     $('top-name').addEventListener('blur', function () {
       var tn = $('t-name');
       if (tn && !tn.value.trim()) tn.value = this.value.trim();
@@ -4622,7 +3746,7 @@
 
     $('success-again').addEventListener('click', function () {
       var s = lastAgainView;
-      if (['doc', 'lease', 'resume', 'statement', 'insurance', 'creditors'].indexOf(s) === -1) s = 'home';
+      if (['doc', 'lease', 'resume', 'insurance'].indexOf(s) === -1) s = 'home';
       switchView(s);
     });
     $('success-home').addEventListener('click', function () {
@@ -4634,17 +3758,7 @@
 
     window.addEventListener('resize', function () {
       if (currentView === 'lease') { resizeCanvas('landlord'); resizeCanvas('tenant'); }
-      if (currentView === 'statement') resizeCanvas('statement');
     });
-
-    $('s-date').value = todayLocalIso();
-
-    $('cred-search').addEventListener('input', renderCredDropdown);
-    $('cred-search').addEventListener('focus', renderCredDropdown);
-    $('cred-search').addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeCredDropdown();
-    });
-    renderCredList();
 
     $('ins-search').addEventListener('input', function () { renderInsResults(); renderInsBar(); renderInsDropdown(); });
     $('ins-search').addEventListener('focus', renderInsDropdown);
@@ -4653,7 +3767,6 @@
     });
     document.addEventListener('click', function (e) {
       if (!e.target || !e.target.closest) return;
-      if (!e.target.closest('.cred-search-wrap')) closeCredDropdown();
       if (!e.target.closest('.ins-search-wrap')) closeInsDropdown();
     });
     renderInsPanel();
@@ -4666,10 +3779,8 @@
 
     bindSig('landlord');
     bindSig('tenant');
-    bindSig('statement');
     resizeCanvas('landlord');
     resizeCanvas('tenant');
-    resizeCanvas('statement');
   }
 
   init();
