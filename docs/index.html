@@ -3560,6 +3560,16 @@
     var video = $('cam-video');
     if (video) video.classList.remove('live');
 
+    /* v42.1: 샌드박스 iframe(Apps Script /exec 등)처럼 카메라 권한이 막힌 환경은
+       getUserMedia 를 부르면 권한 위반 오류가 콘솔에 찍히므로, 먼저 감지해 바로 기본 카메라로 폴백 */
+    var camBlocked = false;
+    try {
+      if (document.featurePolicy && typeof document.featurePolicy.allowsFeature === 'function') {
+        camBlocked = !document.featurePolicy.allowsFeature('camera');
+      }
+    } catch (e) { camBlocked = false; }
+    if (camBlocked) { enterCameraFallback(); return; }
+
     var md = navigator.mediaDevices;
     if (!md || typeof md.getUserMedia !== 'function') {
       /* 카메라 API 자체가 없는 환경 — 모달 없이 휴대폰 기본 카메라로 바로 */
