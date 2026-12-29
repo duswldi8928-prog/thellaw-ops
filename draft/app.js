@@ -1,4 +1,4 @@
-/* THE L 사건초안 생성기 v2 — 앱 로직 (PIN 잠금 · 업로드 · 렌더 · 복사 · CSV)
+/* THE L 사건초안 생성기 v3 — 앱 로직 (PIN 잠금 · 업로드 · 렌더 · 복사 · CSV · 무료 OCR)
  * 파일 내용은 이 페이지의 메모리에만 존재합니다. 서버·스토리지 저장 없음. */
 (function () {
   'use strict';
@@ -43,6 +43,7 @@
     // 메모리에서 파일 분석 결과를 즉시 지운다
     epoch++;
     real = null; realState = null; lastCalc = null; fileListOpen = false;
+    ocrBusy = false; ocrProg = null;
     $('#realSummary').hidden = true; $('#fileList').hidden = true; $('#fileList').innerHTML = '';
     $('#sampleReal').hidden = true; $('#miniReal').hidden = true;
     cur = 'A'; resetSampleState('A');
@@ -79,6 +80,8 @@
   var fileListOpen = false;
   var busy = false;
   var epoch = 0; // 잠금/지우기 중에 끝난 오래된 분석 결과를 버리기 위한 토큰
+  var ocrBusy = false;   // 무료 OCR 실행 중
+  var ocrProg = null;    // { label, sub, pct } — 진행률 표시용
 
   function resetSampleState(id) {
     sampleStates[id] = Object.assign({}, T.SAMPLES[id].presets.basic);
@@ -351,7 +354,8 @@
     lastCalc = c;
     var s = real.summary;
     $('#sampleTitle').textContent = '실전 분석 결과';
-    $('#sampleMeta').textContent = 'PDF ' + s.pdfCount + '개 · 채권자 ' + c.creditors.length + '명 · 스캔본 ' + s.scanCount + '개';
+    $('#sampleMeta').textContent = 'PDF ' + s.pdfCount + '개 · 채권자 ' + c.creditors.length + '명 · 스캔본 ' + s.scanCount + '개' +
+      (real.ocr && real.ocr.done ? ' · OCR ' + real.ocr.pagesRead + '쪽' : '');
     var descParts = ['관할법원 ' + (realState.court || '미확정'), '월수입 ' + fmt(c.income) + '원', '청산가치 ' + fmt(c.liq) + '원'];
     if (s.scanCount) descParts.push('스캔본 ' + s.scanCount + '개 직접 확인 필요');
     if (!c.creditors.length) descParts.push('채권자 0명 — 부채증명서 스캔본 확인/직접 입력');
@@ -396,13 +400,16 @@
     // 1) 월수입 기준
     (function () {
       var cands = real.incomeCandidates;
-      var shownCands = cands.slice(0, 5);
+      var shownCands = cands.filter(function (cd) { return !cd.ocr; }).slice(0, 5);
+      cands.forEach(function (cd) { if (cd.ocr && shownCands.length < 6) shownCands.push(cd); });
+      var hasOcrIncome = cands.some(function (cd) { return cd.ocr; });
       var opts = shownCands.map(function (cd) {
         var on = st.incomeKey === cd.key;
-        return '<button type="button" class="inc-opt ' + (on ? 'active' : '') + '" data-income-key="' + cd.key + '" aria-pressed="' + on + '">' +
-          '<span class="inc-amt">' + fmt(cd.amount) + '<small>원</small></span>' +
+        return '<button type="button" class="inc-opt ' + (on ? 'active' : '') + (cd.ocr ? ' ocr-inc' : '') + '" data-income-key="' + cd.key + '" aria-pressed="' + on + '">' +
+          '<span class="inc-amt">' + (cd.ocr ? '<span class="ocr-badge" title="스캔본 OCR 인식값 — 원본 눈으로 확인 (0↔8, 1↔7 주의)">OCR</span>' : '') + fmt(cd.amount) + '<small>원</small></span>' +
           '<span class="inc-lbl">' + esc(cd.label) + '</span>' +
           '<span class="inc-sub">' + esc(cd.detail || '') + (cd.source ? ' · ' + esc(cd.source) : '') + '</span>' +
+          (cd.ocr ? '<span class="inc-sub ocr-warn-t">⚠ 스캔본 OCR 인식값 — 원본 눈으로 확인 (0↔8, 1↔7 주의)</span>' : '') +
           '</button>';
       }).join('');
       if (!cands.length) opts = '<p class="flag-desc" style="margin:0">문서에서 월수입을 찾지 못했습니다. 스캔본이면 아래에 직접 입력하세요.</p>';
@@ -418,6 +425,7 @@
         key: 'income', title: '월수입 기준',
         desc: cands.length
           ? '문서에서 찾은 월수입 후보 ' + cands.length + '개입니다. 실제 통장·명세서와 맞는 값을 고르세요. (100건 중 사람이 정하는 건 월수입 기준과 생계비 비율·기간뿐)'
+            + (hasOcrIncome ? ' · 노란 OCR 배지 후보는 스캔본 인식값 — 원본 확인 (0↔8, 1↔7 주의)' : '')
           : '문서에서 월수입을 찾지 못했습니다. 급여명세서·통장·소득금액증명을 보고 직접 입력하세요.',
         body: body,
         impact: '현재 월수입 <b>' + fmt(c.income) + '원</b> → 월 변제금 <b>' + fmt(c.monthly) + '원</b> · 총변제 <b>' + fmt(c.total) + '원</b> · 변제율 <b>' + c.rateStr + '%</b>'
@@ -430,7 +438,7 @@
       var selected = st.court || '';
       var opts = cands.map(function (cd) {
         var on = selected === cd.court;
-        return '<button type="button" class="flag-opt ' + (on ? 'active' : '') + '" data-court="' + esc(cd.court) + '" aria-pressed="' + on + '" style="flex:0 1 auto;min-width:120px"><span>' + esc(cd.court) + '</span><span class="o-sub">문서 ' + cd.count + '회</span></button>';
+        return '<button type="button" class="flag-opt ' + (on ? 'active' : '') + '" data-court="' + esc(cd.court) + '" aria-pressed="' + on + '" style="flex:0 1 auto;min-width:120px"><span>' + (cd.ocr ? '<span class="ocr-badge sm">OCR</span> ' : '') + esc(cd.court) + '</span><span class="o-sub">' + (cd.ocr ? 'OCR ' : '문서 ') + cd.count + '회</span></button>';
       }).join('');
       var allOpts = '<option value="">— 직접 선택 —</option>' + T.COURTS.map(function (ct) { return '<option' + (selected === ct ? ' selected' : '') + '>' + ct + '</option>'; }).join('');
       var body = (opts ? '<div class="flag-opts" style="flex-wrap:wrap">' + opts + '</div>' : '') +
@@ -488,7 +496,7 @@
       });
     })();
 
-    // 5) 스캔본
+    // 5) 스캔본 + 무료 OCR
     if (real.summary.scanCount > 0) (function () {
       var groups = {};
       real.scans.forEach(function (sc) { groups[sc.category] = (groups[sc.category] || 0) + 1; });
@@ -496,11 +504,24 @@
         return '<span class="scan-chip">' + (T.CAT_LABEL[k] || k) + ' <b>' + groups[k] + '</b></span>';
       }).join('');
       var total = real.summary.scanCount;
+      var ocr = real.ocr;
+      var title, desc;
+      if (ocr && ocr.done) {
+        title = '스캔본 ' + total + '개 · OCR ' + ocr.pagesRead + '쪽 읽음';
+        desc = '스캔본을 이 PC 안에서 무료 OCR로 읽었습니다. OCR로 뽑은 값은 노란 OCR 배지로 구분했습니다 — 원본 눈으로 확인 (0↔8, 1↔7 주의).';
+      } else if (ocrBusy) {
+        title = '스캔본 ' + total + '개 — 무료 OCR 읽는 중…';
+        desc = '스캔본을 이 PC 안에서 글자로 읽고 있습니다. 문서는 어디에도 전송되지 않습니다.';
+      } else {
+        title = '스캔본 ' + total + '개 — 무료 OCR로 읽기';
+        desc = '글자가 없어 자동 판독하지 못한 PDF입니다. 이 PC 안에서 무료 OCR(Tesseract 한국어)로 읽을 수 있습니다 — 비용 0원 · 외부 전송 0건.';
+      }
       list.push({
-        key: 'scans', title: '스캔본 ' + total + '개 — 직접 확인',
-        desc: '글자가 없어 자동 판독하지 못한 PDF입니다. 종류별로 직접 열어서 금액·채권자·가족관계를 확인하세요.',
-        body: '<div class="scan-chips">' + chips + '</div><p class="scan-hint">스캔본은 채권자·재산 자동 추출에서 빠졌습니다 — 위 카드의 직접 입력·체크로 반영하세요.</p>',
-        impact: '자동 판독 완료 <b>' + real.summary.textCount + '개</b> · 스캔본 <b>' + total + '개</b> (전체 ' + real.summary.pdfCount + '개 PDF)'
+        key: 'scans', title: title, desc: desc,
+        body: '<div class="scan-chips">' + chips + '</div>' + ocrBoxHtml(total) +
+          '<p class="scan-hint">스캔본은 텍스트 PDF 결과와 섞지 않고 OCR 배지로 따로 표시합니다 — 채권자·금액·월수입 후보는 원본과 대조하세요.</p>',
+        impact: '자동 판독 완료 <b>' + real.summary.textCount + '개</b> · 스캔본 <b>' + total + '개</b>' +
+          (ocr && ocr.done ? ' · OCR <b>' + ocr.pagesRead + '쪽</b>' : '') + ' (전체 ' + real.summary.pdfCount + '개 PDF)'
       });
     })();
 
@@ -517,6 +538,175 @@
     }).join('');
     updateFlagCount();
     $('#flagSub').textContent = '문서에서 자동으로 뽑은 값 중 사람이 확인해야 할 항목입니다. 바꾸면 아래 숫자가 바로 다시 계산됩니다.';
+  }
+
+  /* ═══════════════ 무료 OCR (v3) ═══════════════ */
+  function ocrBoxHtml(total) {
+    var ocr = real.ocr;
+    if (ocrBusy) {
+      var p = ocrProg || { label: '무료 OCR 준비 중…', pct: 1, sub: '' };
+      return '<div class="ocr-box ocr-busy" id="ocrBox">' +
+        '<div class="ocr-head"><span class="ocr-badge">무료 OCR</span><b id="ocrProgLabel">' + esc(p.label || '') + '</b><span class="ocr-pct" id="ocrProgPct">' + Math.round(p.pct || 0) + '%</span></div>' +
+        '<div class="progress-bar"><i id="ocrProgFill" style="width:' + Math.max(2, Math.round(p.pct || 0)) + '%"></i></div>' +
+        '<div class="ocr-sub" id="ocrProgSub">' + esc(p.sub || '문서는 이 PC 밖으로 나가지 않습니다') + '</div>' +
+        '<div class="ocr-actions"><button type="button" class="mini-btn" id="ocrCancel">중지</button><span class="ocr-hint">🔒 이 PC 안에서만 읽습니다 · 외부 전송 0건</span></div>' +
+        '</div>';
+    }
+    if (ocr && ocr.done) {
+      var sums = 'OCR 채권자 <b>' + ocr.addedCreditors + '행 추가</b>' + (ocr.skippedDuplicates ? ' (이미 표에 있어 중복 ' + ocr.skippedDuplicates + '행 제외)' : '') +
+        ' · 월수입 후보 <b>' + ocr.addedIncome + '개</b>' + (ocr.addedCourts ? ' · 관할법원 후보 ' + ocr.addedCourts + '개' : '');
+      var docRows = (ocr.docs || []).filter(function (d) { return d.pagesRead > 0; }).map(function (d) {
+        return '<li>' + esc(d.name) + ' · ' + (T.CAT_LABEL[d.category] || d.category) + ' ' + d.pagesRead + '쪽 · 신뢰도 ' + d.confidence + '%' +
+          (d.tablePass ? ' · 표 2차' : '') + (d.creditors ? ' · 채권자 ' + d.creditors + '행' : '') + (d.income ? ' · 수입 ' + d.income + '개' : '') +
+          (d.error ? ' · 오류: ' + esc(d.error) : '') + (d.notes && d.notes.length ? ' — ' + esc(d.notes.join(' · ')) : '') + '</li>';
+      }).join('');
+      return '<div class="ocr-box ocr-done" id="ocrBox">' +
+        '<div class="ocr-head"><span class="ocr-badge">OCR</span><b>스캔본 ' + ocr.pagesRead + '쪽 읽음 (' + ocr.seconds + '초 · 평균 신뢰도 ' + ocr.confidence + '%)</b></div>' +
+        '<p class="ocr-sum">' + sums + '</p>' +
+        (docRows ? '<ul class="ocr-docs">' + docRows + '</ul>' : '') +
+        '<p class="ocr-warn">⚠ OCR 인식값은 노란 <b>OCR</b> 배지로 구분했습니다. 반드시 원본을 눈으로 확인하세요 (0↔8, 1↔7 주의)</p>' +
+        (ocr.notes && ocr.notes.length ? '<p class="ocr-hint">' + esc(ocr.notes.join(' · ')) + '</p>' : '') +
+        '<div class="ocr-actions"><button type="button" class="btn btn-ghost btn-sm" id="ocrStart">다시 읽기 (무료 OCR)</button><span class="ocr-hint">비용 0원 · 외부 전송 0건</span></div>' +
+        '</div>';
+    }
+    var pagesTotal = 0; real.scans.forEach(function (sc) { pagesTotal += (sc.pages || 0); });
+    return '<div class="ocr-box" id="ocrBox">' +
+      '<div class="ocr-head"><span class="ocr-badge">무료 OCR</span><b>스캔본을 이 PC에서 글자로 읽기</b></div>' +
+      '<p class="ocr-desc">스캔본 ' + total + '개(총 ' + pagesTotal + '쪽)를 무료 오픈소스 OCR(Tesseract 한국어)로 이 브라우저 안에서만 읽습니다. <b>비용 0원 · 외부 전송 0건.</b> 처음 한 번만 같은 사이트에서 한국어 인식 데이터(약 7MB)를 받습니다.</p>' +
+      '<div class="ocr-actions"><button type="button" class="btn btn-navy btn-sm" id="ocrStart">🔍 스캔본 읽기 (무료 OCR)</button><span class="ocr-hint">총 ' + pagesTotal + '쪽 · 쪽당 약 2~5초 · 결과는 원본 확인 필요</span></div>' +
+      '</div>';
+  }
+
+  function updateOcrProgress(p) {
+    ocrProg = Object.assign({}, ocrProg || {}, p);
+    var lb = document.getElementById('ocrProgLabel'); if (lb && p.label != null) lb.textContent = p.label;
+    var pc = document.getElementById('ocrProgPct'); if (pc && p.pct != null) pc.textContent = Math.round(p.pct) + '%';
+    var fl = document.getElementById('ocrProgFill'); if (fl && p.pct != null) fl.style.width = Math.max(2, Math.round(p.pct)) + '%';
+    var sb = document.getElementById('ocrProgSub'); if (sb && p.sub != null) sb.textContent = p.sub;
+  }
+
+  function normNameKey(n) { return String(n || '').replace(/\s+/g, '').replace(/[()\[\]·.,\-_]/g, '').toLowerCase(); }
+  function credFamily(n) {
+    var list = ['저축은행', '캐피탈', '카드', '은행', '보험', '조합', '농협', '수협', '신협', '새마을금고', '대부', '페이', '증권', '뱅크'];
+    for (var i = 0; i < list.length; i++) if (String(n || '').indexOf(list[i]) >= 0) return list[i];
+    return String(n || '').replace(/\s+/g, '');
+  }
+  function isSameCreditor(a, b) {
+    var pa = a.principal || 0, pb = b.principal || 0, ia = a.interest || 0, ib = b.interest || 0;
+    var tolP = Math.max(1000, Math.round(0.005 * Math.max(pa, pb)));
+    var tolI = Math.max(1000, Math.round(0.02 * Math.max(ia, ib)));
+    if (Math.abs(pa - pb) > tolP || Math.abs(ia - ib) > tolI) return false;
+    var na = normNameKey(a.name), nb = normNameKey(b.name);
+    if (!na || !nb) return false;
+    if (na === nb) return true;
+    // OCR이 상호를 일부만 읽었어도('8\ 캐피탈(주)' ↔ '비엔케이캐피탈(주)') 업종 핵심어가 같고 금액이 같으면 같은 채권자로 본다
+    var fa = credFamily(a.name), fb = credFamily(b.name);
+    return fa === fb && fa.length >= 2 && (pa === pb);
+  }
+
+  function removeOcrApplied() {
+    if (!real) return;
+    real.creditors = real.creditors.filter(function (c) { return !c.ocr; });
+    real.incomeCandidates = (real.incomeCandidates || []).filter(function (c) { return !c.ocr; });
+    real.courts = (real.courts || []).filter(function (c) { return !c.ocr; });
+    if (realState) {
+      if (realState.incomeKey && realState.incomeKey.indexOf('oc') === 0) {
+        realState.incomeKey = real.incomeCandidates.length ? real.incomeCandidates[0].key : 'custom';
+      }
+      if (!real.courts.some(function (c) { return c.court === realState.court; })) {
+        realState.court = real.courts.length ? real.courts[0].court : '';
+      }
+    }
+    real.ocr = null; real.ocrError = null;
+  }
+
+  function applyOcrResult(res) {
+    if (!real) return { addedCreditors: 0, skippedDuplicates: 0, addedIncome: 0, addedCourts: 0 };
+    var added = 0, skipped = 0;
+    (res.creditors || []).forEach(function (cr) {
+      if (!(cr.principal > 0)) return;
+      var dup = real.creditors.some(function (x) { return isSameCreditor(x, cr); });
+      if (dup) { skipped++; return; }
+      cr.ocr = true;
+      cr.kind = 'unsecured';            // 담보 여부는 원본 확인 후 사람이 바꾼다 (note에 설정내역 안내)
+      cr.unsecuredBase = cr.principal;
+      cr.no = String(real.creditors.length + 1);
+      real.creditors.push(cr); added++;
+    });
+    var addedIncome = 0;
+    (res.incomeCandidates || []).forEach(function (cd) {
+      if (!(cd.amount > 0)) return;
+      var exists = real.incomeCandidates.some(function (x) { return Math.abs(x.amount - cd.amount) <= Math.max(1000, Math.round(0.005 * cd.amount)); });
+      if (exists) return;
+      real.incomeCandidates.push(Object.assign({}, cd, { ocr: true, key: 'oc' + addedIncome }));
+      addedIncome++;
+    });
+    var addedCourts = 0;
+    (res.courts || []).forEach(function (ct) {
+      if (real.courts.some(function (x) { return x.court === ct.court; })) return;
+      real.courts.push({ court: ct.court, count: ct.count || 1, sources: ct.sources || [], ocr: true });
+      addedCourts++;
+    });
+    /* OCR 전에 소득 후보가 없어 '직접 입력(0원)' 상태였다면, 처음 나온 OCR 수입 후보를 자동 선택한다
+       (이미 텍스트 PDF에서 고른 소득 후보가 있으면 건드리지 않는다) */
+    if (realState && addedIncome > 0 && realState.incomeKey === 'custom' && !(realState.customIncome > 0)) {
+      var firstOcrInc = real.incomeCandidates.filter(function (c) { return c.ocr; })[0];
+      if (firstOcrInc) { realState.incomeKey = firstOcrInc.key; realState.lastPay = null; }
+    }
+    if (realState && addedCourts > 0 && !realState.court) {
+      var firstOcrCourt = real.courts.filter(function (c) { return c.ocr; })[0];
+      if (firstOcrCourt) realState.court = firstOcrCourt.court;
+    }
+    real.ocr = {
+      done: true, seconds: res.seconds || 0, pagesRead: res.pagesRead || 0, docsRead: res.docsRead || 0,
+      confidence: res.confidence || 0,
+      addedCreditors: added, skippedDuplicates: skipped, addedIncome: addedIncome, addedCourts: addedCourts,
+      docs: res.docs || [], notes: (res.notes || []).slice()
+    };
+    /* 문서별 메모를 OCR 결과에 합친다 */
+    (res.docs || []).forEach(function (d) {
+      (d.notes || []).forEach(function (n) { if (real.ocr.notes.indexOf(n) < 0 && real.ocr.notes.length < 8) real.ocr.notes.push(n); });
+    });
+    return real.ocr;
+  }
+
+  async function startOcr() {
+    if (cur !== 'real' || !real || ocrBusy) return;
+    if (!T.OCR || !T.OCR.run) { toast('OCR 모듈을 불러오지 못했습니다'); return; }
+    removeOcrApplied();
+    var myEpoch = epoch;
+    ocrBusy = true;
+    ocrProg = { label: '무료 OCR 엔진 준비 중…', sub: '처음 한 번만 같은 사이트에서 한국어 데이터(약 7MB)를 받습니다', pct: 2 };
+    render();
+    try {
+      var res = await T.OCR.run(real, {
+        onProgress: function (p) { if (myEpoch !== epoch) return; updateOcrProgress(p); },
+        isCancelled: function () { return myEpoch !== epoch; }
+      });
+      if (myEpoch !== epoch) {
+        // 그사이 잠금·지우기·중지됨 → 결과를 적용하지 않는다
+        ocrBusy = false; ocrProg = null;
+        if (cur === 'real' && real) render();
+        return;
+      }
+      ocrBusy = false; ocrProg = null;
+      if (!res || res.cancelled) { render(); toast('OCR을 중지했습니다'); return; }
+      var sum = applyOcrResult(res);
+      render();
+      toast('OCR 완료 — 채권자 ' + sum.addedCreditors + '행 추가' + (sum.skippedDuplicates ? ' · 중복 ' + sum.skippedDuplicates + '행 제외' : '') + ' · 원본 확인 필요');
+    } catch (err) {
+      ocrBusy = false; ocrProg = null;
+      if (myEpoch !== epoch) { if (cur === 'real' && real) render(); return; }
+      real.ocrError = (err && err.message) || String(err);
+      render();
+      toast('OCR 오류: ' + real.ocrError);
+    }
+  }
+
+  function cancelOcr() {
+    if (!ocrBusy) return;
+    epoch++;              // 실행 중인 OCR 루프가 isCancelled()=true 로 멈춘다 (곧 풀려서 결과를 버림)
+    toast('OCR을 중지합니다…');
   }
 
   /* ═══════════════ CSV 표 ═══════════════ */
@@ -547,6 +737,7 @@
       '<td>담보부 ' + fmt(c.securedClaim) + '</td><td class="num">' + fmt(sumAlloc) + '</td></tr>';
     $('#csvSummary').textContent = c.creditors.length + '행 · 원금 ' + fmt(c.totalPrincipal) + '원 + 이자 ' + fmt(c.totalInterest) + '원 = ' + fmt(c.totalClaim) + '원 · 월 변제예정액 합계 ' + fmt(sumAlloc) + '원';
     $('#emptyCred').hidden = true;
+    var ocrNoteEl0 = $('#ocrCsvNote'); if (ocrNoteEl0) { ocrNoteEl0.hidden = true; ocrNoteEl0.innerHTML = ''; }
   }
 
   function renderCsvReal(c) {
@@ -556,15 +747,20 @@
       '<th class="c">번호</th><th>채권자명</th><th>채권의 원인</th>' +
       '<th class="num">원금</th><th class="num">이자</th><th class="num">합계</th>' +
       '<th>담보</th><th class="num">월 변제예정액</th><th class="c">삭제</th></tr>';
+    var ocrRowCount = 0;
     var rows = real.creditors.map(function (cr, i) {
       var total = (cr.principal || 0) + (cr.interest || 0);
-      return '<tr data-row="' + i + '">' +
+      var isOcr = !!cr.ocr;
+      if (isOcr) ocrRowCount++;
+      var badge = isOcr ? '<span class="ocr-badge" title="스캔본 OCR 인식값 — 원본 눈으로 확인 (0↔8, 1↔7 주의)">OCR</span>' : '';
+      var amtCls = isOcr ? ' ocr-amt' : '';
+      return '<tr data-row="' + i + '"' + (isOcr ? ' class="ocr-row"' : '') + '>' +
         '<td class="c">' + (i + 1) + '</td>' +
-        '<td><input class="cell-input name" data-csv-field="name" data-idx="' + i + '" value="' + esc(cr.name || '') + '" placeholder="채권자명" aria-label="채권자명"></td>' +
+        '<td><div class="name-wrap">' + badge + '<input class="cell-input name" data-csv-field="name" data-idx="' + i + '" value="' + esc(cr.name || '') + '" placeholder="채권자명" aria-label="채권자명"></div></td>' +
         '<td><input class="cell-input cause" data-csv-field="cause" data-idx="' + i + '" value="' + esc(cr.cause || '') + '" placeholder="채권의 원인" aria-label="채권의 원인"></td>' +
-        '<td class="num"><input class="cell-input num" inputmode="numeric" data-csv-field="principal" data-idx="' + i + '" value="' + fmt(cr.principal || 0) + '" aria-label="원금"></td>' +
-        '<td class="num"><input class="cell-input num" inputmode="numeric" data-csv-field="interest" data-idx="' + i + '" value="' + fmt(cr.interest || 0) + '" aria-label="이자"></td>' +
-        '<td class="num"><b>' + fmt(total) + '</b></td>' +
+        '<td class="num"><input class="cell-input num' + amtCls + '" inputmode="numeric" data-csv-field="principal" data-idx="' + i + '" value="' + fmt(cr.principal || 0) + '" aria-label="원금"></td>' +
+        '<td class="num"><input class="cell-input num' + amtCls + '" inputmode="numeric" data-csv-field="interest" data-idx="' + i + '" value="' + fmt(cr.interest || 0) + '" aria-label="이자"></td>' +
+        '<td class="num"><b>' + fmt(total) + '</b>' + (isOcr ? '<span class="ocr-badge sm" title="원본 눈으로 확인 (0↔8, 1↔7 주의)">OCR</span>' : '') + '</td>' +
         '<td><select class="cell-select" data-csv-field="kind" data-idx="' + i + '" aria-label="담보"><option value="unsecured"' + (cr.kind === 'secured' ? '' : ' selected') + '>무담보</option><option value="secured"' + (cr.kind === 'secured' ? ' selected' : '') + '>별제권부</option></select></td>' +
         '<td class="num">' + fmt(allocByIdx[i] || 0) + '</td>' +
         '<td class="c"><button type="button" class="row-del" data-del-creditor="' + i + '" aria-label="' + i + '번 채권자 삭제">×</button></td>' +
@@ -572,6 +768,13 @@
     }).join('');
     $('#csvBody').innerHTML = rows;
     $('#emptyCred').hidden = real.creditors.length > 0;
+    var ocrNoteEl = $('#ocrCsvNote');
+    if (ocrNoteEl) {
+      if (ocrRowCount > 0) {
+        ocrNoteEl.hidden = false;
+        ocrNoteEl.innerHTML = '⚠ 노란 <b>OCR</b> 배지 행(' + ocrRowCount + '행)은 스캔본에서 자동 인식한 값입니다 — 원본을 눈으로 확인하세요 (0↔8, 1↔7 주의). 담보(별제권부) 여부는 OCR로 확정하지 않았습니다.';
+      } else { ocrNoteEl.hidden = true; ocrNoteEl.innerHTML = ''; }
+    }
     var sumAlloc = sum(c.allocs);
     $('#csvFoot').innerHTML = '<tr>' +
       '<td class="c">합계</td><td>' + c.creditors.length + '행</td><td class="cause">원금 + 이자 = 채권현재액</td>' +
@@ -679,7 +882,7 @@
     catch (e) { toast('복사에 실패했습니다 — 길게 눌러 직접 복사해 주세요'); return Promise.resolve(false); }
   }
   function buildAllText(c) {
-    var title = c.real ? '[THE L 사건초안 생성기 v2 · 실전 분석 결과]' : '[THE L 사건초안 생성기 v2 · ' + T.SAMPLES[cur].title + ' · 가상 예시 데이터]';
+    var title = c.real ? '[THE L 사건초안 생성기 v3 · 실전 분석 결과]' : '[THE L 사건초안 생성기 v3 · ' + T.SAMPLES[cur].title + ' · 가상 예시 데이터]';
     var depNum = Math.round(c.dep * 10) / 10;
     var lines = [];
     lines.push(title);
@@ -700,6 +903,7 @@
     lines.push('총 채권액: ' + fmt(c.totalClaim) + '원 (담보부 ' + fmt(c.securedClaim) + '원 / 무담보 ' + fmt(c.unsecuredClaim) + '원)');
     lines.push('※ 청산가치 보장: ' + (c.ok ? '충족 (현재가치 ≥ 청산가치)' : '미달 — ' + fmt(c.liq - c.pv) + '원 부족'));
     lines.push('※ 리걸프렌즈 고정값: 진술서 서술 0자 · 신청서류 체크 0/21 (100건 모두 동일)');
+    if (c.real && real && real.ocr && real.ocr.done) lines.push('※ 스캔본 무료 OCR ' + real.ocr.pagesRead + '쪽 읽음 — OCR 배지 행은 원본 눈으로 확인 (0↔8, 1↔7 주의)');
     return lines.join('\n');
   }
 
@@ -737,7 +941,12 @@
     if (!real) return;
     var files = real.files.slice().sort(function (a, b) { return (b.isScan ? 1 : 0) - (a.isScan ? 1 : 0); });
     var html = files.map(function (f) {
-      var meta = (T.CAT_LABEL[f.category] || '기타') + ' · ' + (f.pages ? f.pages + '쪽' : '쪽수 미확인') + (f.isScan ? ' · 스캔본(글자 없음)' : ' · 글자 ' + fmt(f.chars || 0) + '자') + (f.zipName ? ' · ' + f.zipName : '');
+      var ocrMeta = '';
+      if (f.isScan && real.ocr && real.ocr.done) {
+        var od = (real.ocr.docs || []).filter(function (d) { return d.name === f.name; })[0];
+        if (od && od.pagesRead > 0) ocrMeta = ' · OCR ' + od.pagesRead + '쪽 읽음';
+      }
+      var meta = (T.CAT_LABEL[f.category] || '기타') + ' · ' + (f.pages ? f.pages + '쪽' : '쪽수 미확인') + (f.isScan ? ' · 스캔본(글자 없음)' : ' · 글자 ' + fmt(f.chars || 0) + '자') + ocrMeta + (f.zipName ? ' · ' + f.zipName : '');
       var notes = (f.notes && f.notes.length) ? '<div class="file-notes">' + esc(f.notes.join(' · ')) + '</div>' : '';
       return '<div class="file-item">' +
         '<span class="file-ico pdf" aria-hidden="true">PDF</span>' +
@@ -790,6 +999,7 @@
     real = model;
     realState = initRealState(model);
     fileListOpen = false;
+    ocrBusy = false; ocrProg = null;
     cur = 'real';
     $('#sampleReal').hidden = false;
     $('#miniReal').hidden = false;
@@ -801,6 +1011,7 @@
   function clearReal() {
     epoch++;
     real = null; realState = null; lastCalc = null; fileListOpen = false;
+    ocrBusy = false; ocrProg = null;
     $('#realSummary').hidden = true; $('#realSummary').innerHTML = '';
     $('#fileList').hidden = true; $('#fileList').innerHTML = '';
     $('#sampleReal').hidden = true; $('#miniReal').hidden = true;
@@ -814,6 +1025,7 @@
     var files = Array.prototype.slice.call(fileList || []);
     if (!files.length) return;
     if (busy) { toast('이미 분석 중입니다 — 잠시만 기다려 주세요'); return; }
+    if (ocrBusy) { toast('스캔본 OCR 중입니다 — 끝나거나 중지한 뒤 다시 올려 주세요'); return; }
     busy = true;
     var myEpoch = epoch;
     $('#dropzone').classList.remove('is-drag');
@@ -882,6 +1094,8 @@
     var grid = $('#flagGrid');
     grid.addEventListener('click', function (e) {
       if (cur === 'real') {
+        if (e.target.closest('#ocrStart')) { startOcr(); return; }
+        if (e.target.closest('#ocrCancel')) { cancelOcr(); return; }
         var inc = e.target.closest('[data-income-key]');
         if (inc) {
           realState.incomeKey = inc.dataset.incomeKey; realState.customIncome = 0;

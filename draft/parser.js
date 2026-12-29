@@ -137,7 +137,7 @@
     var c = String(text || '').replace(/\s+/g, '').slice(0, 4000);
     // 1) 파일명
     if (/채권자목록/.test(n)) return 'creditor';
-    if (/부채증명|채무증명|금융거래확인|신용정보조회/.test(n)) return 'debt';
+    if (/부채증명|부채잔액|채무잔액|매각채권|채무증명|금융거래확인|신용정보조회/.test(n)) return 'debt';
     if (/생명보험협회|보험조회|해지예상환급금|해약환급금|보험내역/.test(n)) return 'insurance';
     if (/건강보험|건보/.test(n)) return 'health';
     if (/근로소득원천|원천징수|급여명세|급여입금|급여통장|소득금액증명|부가가치세|매입매출|사업소득/.test(n)) return 'income';
@@ -149,7 +149,7 @@
     if (/통장/.test(n)) return 'account';
     // 2) 내용 키워드
     if (/개인회생채권자목록|채권자별채권현재액/.test(c)) return 'creditor';
-    if (/부채증명서|채무증명서|금융거래확인서/.test(c)) return 'debt';
+    if (/부채증명서|부채잔액증명|부채잔액\s*증명|채무잔액\s*확인|매각채권|채무증명서|금융거래확인서/.test(c)) return 'debt';
     if (/보험가입내역조회결과|해지환급금증명서/.test(c)) return 'insurance';
     if (/건강보험자격득실|건강보험납부확인/.test(c)) return 'health';
     if (/근로소득원천징수영수증|소득금액증명|부가가치세과세표준증명|전자세금계산서매입매출/.test(c)) return 'income';
@@ -725,9 +725,18 @@
     if (cat === 'pension' && /국민연금|연금산정/.test(name)) agg.assetSignals.push({ kind: 'severance', source: doc.name, amount: 0, note: '예상퇴직금 — 1/2 공제 후 확인' });
   }
 
+  /* ───────────── 집계 그릇 (원본 분석·OCR 결과 정리 공용) ───────────── */
+  function createAgg() {
+    return {
+      files: [], creditors: [], incomeCands: [], courtCounts: {}, courtSources: {},
+      insurance: { contracts: 0, states: { active: 0, expired: 0, mature: 0, canceled: 0, other: 0 }, companies: [], docs: [], refunds: [], summaries: [] },
+      assetSignals: [], scans: [], notes: [], catCounts: {}, skippedMerged: 0, dupes: 0
+    };
+  }
+
   /* ───────────── PDF 1개 분석 → agg 누적 ───────────── */
   function ingestPdf(doc, agg) {
-    var cat = doc.category = classify(doc.name, doc.text);
+    var cat = doc.category = doc.forceCategory || classify(doc.name, doc.text);
     var compact = doc.text.replace(/\s+/g, '');
     var f = {
       name: doc.name, base: doc.base, size: doc.size, pages: doc.pages, chars: doc.chars,
@@ -741,21 +750,23 @@
       return;
     }
 
-    // 1) 채권자
+    // 1) 채권자 (OCR 문서는 ocr.js가 따로 정리하므로 건너뛴다)
     var credsBefore = agg.creditors.length;
-    if (cat === 'creditor' || /개인회생채권자목록|채권자별채권현재액/.test(compact)) {
-      var cl = parseCreditorListDoc(doc);
-      if (cl.length) {
-        cl.forEach(function (c) { agg.creditors.push(c); });
-        f.notes.push('채권자 ' + cl.length + '명');
-      }
-    } else if (cat === 'debt' || /부채증명|채무증명|금융거래확인/.test(compact)) {
-      var dl = parseDebtCert(doc);
-      if (dl.length) {
-        dl.forEach(function (c) { agg.creditors.push(c); });
-        f.notes.push('채권자 ' + dl.length + '명');
-      } else {
-        f.notes.push('부채증명서 — 채권자 자동 추출 0명');
+    if (!doc.skipCreditorParse) {
+      if (cat === 'creditor' || /개인회생채권자목록|채권자별채권현재액/.test(compact)) {
+        var cl = parseCreditorListDoc(doc);
+        if (cl.length) {
+          cl.forEach(function (c) { agg.creditors.push(c); });
+          f.notes.push('채권자 ' + cl.length + '명');
+        }
+      } else if (cat === 'debt' || /부채증명|채무증명|금융거래확인/.test(compact)) {
+        var dl = parseDebtCert(doc);
+        if (dl.length) {
+          dl.forEach(function (c) { agg.creditors.push(c); });
+          f.notes.push('채권자 ' + dl.length + '명');
+        } else {
+          f.notes.push('부채증명서 — 채권자 자동 추출 0명');
+        }
       }
     }
 
@@ -957,11 +968,7 @@
   T.analyzeFiles = async function (fileList, onProgress) {
     var files = Array.prototype.slice.call(fileList || []);
     onProgress = onProgress || function () {};
-    var agg = {
-      files: [], creditors: [], incomeCands: [], courtCounts: {}, courtSources: {},
-      insurance: { contracts: 0, states: { active: 0, expired: 0, mature: 0, canceled: 0, other: 0 }, companies: [], docs: [], refunds: [], summaries: [] },
-      assetSignals: [], scans: [], notes: [], catCounts: {}, skippedMerged: 0, dupes: 0
-    };
+    var agg = createAgg();
     var jobs = [], csvJobs = [], otherCount = 0, csvCount = 0, uploadedCount = files.length;
     var totalBytes = files.reduce(function (a, f) { return a + (f.size || 0); }, 0);
 
@@ -1064,13 +1071,66 @@
 
     var real = buildReal(agg, { otherCount: otherCount, csvCount: csvCount, uploadedCount: uploadedCount });
     real.totalBytes = totalBytes;
+    /* 스캔본 OCR(v3)이 필요할 때만 원본 파일에서 다시 읽도록 File 목록을 숨은 속성으로 붙여 둔다 */
+    try { Object.defineProperty(real, '_ocrInputs', { value: files, enumerable: false, configurable: true }); }
+    catch (e) { real._ocrInputs = files; }
     onProgress({ phase: 'done', label: '분석 완료', done: jobs.length, total: jobs.length, pct: 100 });
     return real;
+  };
+
+  /* ───────────── v3 OCR: 스캔본 PDF 들의 원본 바이트를 다시 꺼내는 도우미 ─────────────
+   * analyzeFiles가 남긴 scans(name·size·pages·category)와 원본 File 목록을 매칭해
+   * 해당 스캔본 PDF만 읽어 온다. 읽은 내용은 브라우저 메모리 안에서만 쓰고 버린다. */
+  T.collectScanJobs = async function (files, scans) {
+    var want = {};
+    (scans || []).forEach(function (s) {
+      if (!s || !s.name || !(s.pages > 0)) return;
+      want[s.name + '|' + (s.size || 0)] = s;
+    });
+    var out = [];
+    for (var fi = 0; fi < (files || []).length; fi++) {
+      var f = files[fi];
+      var ext = extOf(f.name);
+      try {
+        if (ext === 'zip') {
+          var buf = await f.arrayBuffer();
+          var zip = await root.JSZip.loadAsync(buf, { decodeFileName: decodeZipName });
+          var keys = Object.keys(zip.files).filter(function (k) {
+            var bn = baseName(k);
+            if (zip.files[k].dir) return false;
+            if (/^__MACOSX\//.test(k) || bn === '.DS_Store' || /^\._/.test(bn) || bn === 'Thumbs.db') return false;
+            return true;
+          });
+          for (var ki = 0; ki < keys.length; ki++) {
+            var key = keys[ki];
+            if (extOf(key) !== 'pdf') continue;
+            var bn2 = baseName(key);
+            var zobj = zip.files[key];
+            var size = (zobj._data && zobj._data.uncompressedSize) || 0;
+            var sc = want[bn2 + '|' + size];
+            if (!sc) continue;
+            out.push({
+              name: bn2, category: sc.category, pages: sc.pages, size: size, zipName: f.name,
+              getBytes: (function (o) { return function () { return o.async('uint8array'); }; })(zobj)
+            });
+          }
+        } else if (ext === 'pdf') {
+          var sc2 = want[f.name + '|' + (f.size || 0)];
+          if (!sc2) continue;
+          out.push({
+            name: f.name, category: sc2.category, pages: sc2.pages, size: f.size, zipName: null,
+            getBytes: (function (file) { return function () { return file.arrayBuffer().then(function (b) { return new Uint8Array(b); }); }; })(f)
+          });
+        }
+      } catch (e) { /* 읽지 못한 파일은 건너뛴다 */ }
+    }
+    return out;
   };
 
   T._internal = {
     classify: classify, parseCreditorListDoc: parseCreditorListDoc, parseDebtCert: parseDebtCert,
     parseCreditorCsv: parseCreditorCsv, meaningfulChars: meaningfulChars, decodeZipName: decodeZipName,
-    parseCsvText: parseCsvText
+    parseCsvText: parseCsvText,
+    createAgg: createAgg, ingestPdf: ingestPdf, normName: normName, normDate: normDate, stripExt: stripExt
   };
 })(typeof window !== 'undefined' ? window : this);
