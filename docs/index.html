@@ -361,7 +361,6 @@
   }
   .sample-label { font-size: 12.5px; font-weight: 800; color: var(--quiet); }
   .sample-card svg { display: block; width: 100%; height: auto; }
-  .doc-pick-label { font-size: 15px; font-weight: 800; color: var(--quiet); }
   .lease-link-btn {
     appearance: none;
     width: 100%;
@@ -393,29 +392,33 @@
     background: var(--ground);
     padding: 2px 0 8px;
   }
+  /* v42: 상단 뒤로가기 — 알약(pill) 버튼 · ‹ 제출 목록으로 돌아가기 */
   .back-btn {
     appearance: none;
-    width: 100%;
-    min-height: 48px;
-    display: flex;
+    align-self: flex-start;
+    width: auto;
+    max-width: 100%;
+    min-height: 42px;
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 0 14px;
+    gap: 4px;
+    padding: 0 18px 0 12px;
     border: 1.5px solid #C7D2E3;
-    border-radius: 14px;
-    background: #EAF1FB;
-    color: #111827;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: var(--navy);
     font: inherit;
-    font-size: 16.5px;
+    font-size: 15px;
     font-weight: 800;
     letter-spacing: -0.01em;
     text-align: left;
     cursor: pointer;
-    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.07);
     transition: transform 120ms ease-out, background 140ms ease-out;
+    white-space: nowrap;
   }
-  .back-btn:active { transform: scale(0.985); background: #DCE7F7; }
-  .back-btn .back-arrow { font-size: 24px; line-height: 1; color: #1D4ED8; margin-top: -3px; }
+  .back-btn:active { transform: scale(0.97); background: #EEF4FB; }
+  .back-btn .back-arrow { font-size: 22px; line-height: 1; color: #1D4ED8; margin-top: -2px; }
   .step-title { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
 
   /* ===== 신청인 정보: 입력칸 / 접힌 1줄 요약 바 ===== */
@@ -562,11 +565,8 @@
     flex-direction: column;
     gap: 12px;
   }
-  .upload-label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .upload-title { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
   .upload-hint { margin: 2px 0 0; font-size: 13.5px; color: var(--quiet); line-height: 1.4; }
-  .upload-badge { font-size: 12.5px; font-weight: 700; padding: 5px 11px; border-radius: 999px; background: var(--fill); color: var(--quiet); white-space: nowrap; }
-  .upload-badge.done { background: var(--green-bg); color: var(--green); }
   /* 사진 슬롯 안내 (하늘색 인라인 박스 — 통장사본 · 급여명세서) */
   .photo-notice {
     background: #EFF6FF;
@@ -587,31 +587,207 @@
     margin: 4px 0 0; padding-top: 8px; border-top: 1px solid rgba(37, 99, 235, 0.22);
     font-size: 14px; font-weight: 700; color: #1E40AF; line-height: 1.5;
   }
-  .big-cam-btn {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 62px;
-    border-radius: 15px;
-    background: #2563EB;
+  /* ===== v42: 서류 업로드 버튼 2개 (사진 찍기 / 이미지 또는 파일 선택하기) ===== */
+  .doc-actions { display: flex; flex-direction: column; gap: 10px; }
+  .doc-cam-btn {
+    appearance: none; width: 100%; min-height: 60px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    border: 0; border-radius: 15px;
+    background: linear-gradient(180deg, #2B6BE0 0%, #2563EB 100%);
     color: #FFFFFF;
-    font-size: 18px;
-    font-weight: 800;
-    cursor: pointer;
-    overflow: hidden;
-    transition: transform 120ms ease-out, background 140ms ease-out;
+    font: inherit; font-size: 18px; font-weight: 800; letter-spacing: -0.01em;
+    cursor: pointer; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+    transition: transform 120ms ease-out, filter 140ms ease-out;
   }
-  .big-cam-btn:active { transform: scale(0.98); background: #1D4ED8; }
-  .big-cam-btn input[type="file"] {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
+  .doc-cam-btn:active { transform: scale(0.985); filter: brightness(0.96); }
+  .doc-cam-btn svg { width: 22px; height: 22px; flex: 0 0 auto; }
+  .doc-file-btn {
+    appearance: none; width: 100%; min-height: 54px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    border: 1.5px solid #C9D5E4; border-radius: 15px;
+    background: #FFFFFF; color: #334155;
+    font: inherit; font-size: 16.5px; font-weight: 800; letter-spacing: -0.01em;
     cursor: pointer;
-    width: 100%;
-    height: 100%;
-    font-size: 100px;
+    transition: transform 120ms ease-out, background 160ms ease-out;
   }
+  .doc-file-btn:active { transform: scale(0.985); background: #F1F5F9; }
+  .doc-file-btn svg { width: 20px; height: 20px; flex: 0 0 auto; color: #64748B; }
+
+  /* ===== v42: 통장사본 주의 박스 — 압류 1순위 강조 + 상호금융 추천 칩 ===== */
+  .bank-notice {
+    background: #FFFFFF;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 14px 14px 12px;
+    gap: 6px;
+  }
+  .bank-notice-title { margin: 0; font-size: 16px; font-weight: 800; color: #0F172A; line-height: 1.4; letter-spacing: -0.01em; }
+  .bank-notice-desc { margin: 0; font-size: 14px; font-weight: 600; color: #475569; line-height: 1.55; word-break: keep-all; }
+  .bank-notice-desc strong { color: #DC2626; font-weight: 800; }
+  .bank-rec {
+    margin-top: 6px; padding: 10px 10px 11px;
+    background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .bank-rec-label { margin: 0; font-size: 11.5px; font-weight: 800; color: #64748B; letter-spacing: -0.01em; line-height: 1.4; }
+  .bank-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .bank-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    min-height: 28px; padding: 0 9px;
+    border: 1px solid #DCE4EE; border-radius: 999px;
+    background: #FFFFFF; color: #1E293B;
+    font-size: 12px; font-weight: 800; letter-spacing: -0.02em;
+    white-space: nowrap; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  .bank-chip-dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; display: inline-block; }
+
+  /* ===== v42: 사진 찍기 — 촬영 가이드 카메라 모달 ===== */
+  body.cam-open, body.guide-open { overflow: hidden; }
+  .cam-modal {
+    position: fixed; inset: 0; z-index: 130;
+    display: none; flex-direction: column;
+    background: #05070D; color: #FFFFFF;
+    overscroll-behavior: contain;
+  }
+  .cam-modal.open { display: flex; }
+  .cam-stage {
+    position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden;
+    background: radial-gradient(120% 90% at 50% 30%, #2A3444 0%, #10151F 70%, #070A11 100%);
+  }
+  .cam-video {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    background: #0B0F17; opacity: 0; transition: opacity 200ms ease-out;
+  }
+  .cam-video.live { opacity: 1; }
+  .cam-topbar {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 3;
+    display: grid; grid-template-columns: 42px 1fr 42px; align-items: center; gap: 6px;
+    padding: calc(12px + env(safe-area-inset-top)) 12px 12px;
+    background: linear-gradient(180deg, rgba(4, 6, 12, 0.86) 0%, rgba(4, 6, 12, 0.42) 70%, rgba(4, 6, 12, 0) 100%);
+  }
+  .cam-close {
+    appearance: none; width: 42px; height: 42px; border: 0; border-radius: 999px;
+    background: rgba(15, 23, 42, 0.35); color: #FFFFFF; font-size: 25px; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    padding: 0 0 3px;
+  }
+  .cam-close:active { background: rgba(15, 23, 42, 0.6); }
+  .cam-title { margin: 0; text-align: center; font-size: 16.5px; font-weight: 800; letter-spacing: -0.01em; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cam-auto { display: inline-flex; align-items: center; justify-content: flex-end; gap: 3px; font-size: 12.5px; font-weight: 700; color: rgba(255, 255, 255, 0.85); }
+  .cam-auto svg { width: 14px; height: 14px; }
+  .cam-prompt {
+    position: absolute; left: 50%; top: calc(78px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 3;
+    width: max-content; max-width: calc(100% - 36px);
+    padding: 10px 16px 11px; border-radius: 14px;
+    background: rgba(15, 23, 42, 0.74);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    text-align: center; display: flex; flex-direction: column; gap: 4px;
+  }
+  .cam-prompt-main { font-size: 14px; font-weight: 800; color: #FFFFFF; line-height: 1.35; letter-spacing: -0.01em; }
+  .cam-prompt-sub { display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: 11.5px; font-weight: 600; color: rgba(255, 255, 255, 0.72); line-height: 1.3; }
+  .cam-prompt-sub svg { width: 12px; height: 12px; flex: 0 0 auto; opacity: 0.85; }
+  .cam-guide {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -48%); z-index: 2;
+    width: min(86vw, 352px); aspect-ratio: 1.12 / 1;
+    border: 2.5px solid rgba(255, 255, 255, 0.92); border-radius: 18px;
+    box-shadow: 0 0 0 9999px rgba(3, 7, 15, 0.44);
+    pointer-events: none;
+  }
+  .cam-corner { position: absolute; width: 26px; height: 26px; border: 4px solid #7EF0D4; }
+  .cam-corner.tl { top: -4px; left: -4px; border-right: 0; border-bottom: 0; border-top-left-radius: 18px; }
+  .cam-corner.tr { top: -4px; right: -4px; border-left: 0; border-bottom: 0; border-top-right-radius: 18px; }
+  .cam-corner.bl { bottom: -4px; left: -4px; border-right: 0; border-top: 0; border-bottom-left-radius: 18px; }
+  .cam-corner.br { bottom: -4px; right: -4px; border-left: 0; border-top: 0; border-bottom-right-radius: 18px; }
+  .cam-bottom {
+    position: relative; z-index: 3; flex: 0 0 auto;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    padding: 26px 30px calc(16px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(4, 6, 12, 0) 0%, rgba(4, 6, 12, 0.7) 42%, rgba(4, 6, 12, 0.94) 100%);
+    margin-top: -92px;
+  }
+  .cam-side {
+    appearance: none; border: 0; background: transparent; color: #FFFFFF;
+    display: inline-flex; flex-direction: column; align-items: center; gap: 4px;
+    cursor: pointer; padding: 4px 6px; font: inherit;
+  }
+  .cam-side:first-child { justify-self: start; }
+  .cam-side:last-child { justify-self: end; }
+  .cam-side-ico { width: 42px; height: 42px; border-radius: 12px; border: 1.5px solid rgba(255, 255, 255, 0.55); background: rgba(255, 255, 255, 0.12); display: inline-flex; align-items: center; justify-content: center; }
+  .cam-side-ico svg { width: 20px; height: 20px; }
+  .cam-side-label { font-size: 11px; font-weight: 700; color: rgba(255, 255, 255, 0.82); }
+  .cam-shutter {
+    appearance: none; width: 78px; height: 78px; border-radius: 50%;
+    border: 4px solid #FFFFFF; background: rgba(255, 255, 255, 0.12);
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.28);
+  }
+  .cam-shutter:active { transform: scale(0.95); }
+  .cam-shutter-core { width: 58px; height: 58px; border-radius: 50%; background: #FFFFFF; display: block; }
+
+  /* ===== v42: 이미지 또는 파일 선택하기 — 파일 업로드 안내 모달 ===== */
+  .guide-modal {
+    position: fixed; inset: 0; z-index: 125;
+    display: none; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    background: #EDF1F5;
+    padding: 12px 12px calc(16px + env(safe-area-inset-bottom));
+  }
+  .guide-modal.open { display: block; }
+  .guide-card {
+    max-width: 720px; margin: 0 auto;
+    background: #FFFFFF; border-radius: 22px;
+    padding: 14px 16px 18px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.10);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .guide-head { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .guide-head .back-btn { min-height: 40px; font-size: 14.5px; padding: 0 16px 0 11px; }
+  .guide-title { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: var(--navy-ink); line-height: 1.3; }
+  .guide-upload-box {
+    appearance: none; width: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    padding: 18px 12px 16px;
+    border: 1.6px dashed #93A8C4; border-radius: 14px;
+    background: #F7FAFE; cursor: pointer; font: inherit;
+    transition: background 140ms ease-out, border-color 140ms ease-out;
+  }
+  .guide-upload-box:active { background: #EAF2FD; border-color: #2563EB; }
+  .guide-upload-main { display: inline-flex; align-items: center; gap: 7px; font-size: 16.5px; font-weight: 800; color: #2563EB; letter-spacing: -0.01em; }
+  .guide-upload-main svg { width: 21px; height: 21px; }
+  .guide-upload-sub { font-size: 12px; font-weight: 600; color: #7C8BA1; }
+  .guide-picked { display: flex; flex-direction: column; gap: 8px; }
+  .guide-picked-head { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 800; color: #15803D; }
+  .guide-picked-head button { appearance: none; border: 0; background: transparent; color: #94A3B8; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 4px 2px; text-decoration: underline; }
+  .guide-sub-head { margin: 2px 0 0; font-size: 15.5px; font-weight: 800; color: var(--navy-ink); letter-spacing: -0.01em; }
+  .guide-examples { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ex-card { border-radius: 14px; padding: 10px 10px 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .ex-card.good { background: #F0FDF4; border: 1.5px solid #16A34A; }
+  .ex-card.bad { background: #FEF2F2; border: 1.5px solid #DC2626; }
+  .ex-shot { position: relative; width: 100%; aspect-ratio: 1.15 / 1; border-radius: 11px; overflow: hidden; background: #F1EFE9; display: flex; align-items: center; justify-content: center; }
+  .ex-shot-good { padding: 8px 6px; }
+  .ex-shot-good svg { display: block; width: 100%; height: auto; }
+  .ex-bad-scene { position: absolute; inset: 0; background: linear-gradient(135deg, #3A2E28 0%, #5A4738 48%, #2B221D 100%); }
+  .ex-bad-doc { position: absolute; left: 8%; top: 15%; width: 104%; transform: rotate(-7deg); filter: blur(1.1px) brightness(0.9) contrast(0.92); opacity: 0.95; }
+  .ex-bad-doc svg { display: block; width: 100%; height: auto; }
+  .ex-glare { position: absolute; inset: 0; background: linear-gradient(112deg, rgba(255, 255, 255, 0) 26%, rgba(255, 255, 255, 0.78) 43%, rgba(255, 255, 255, 0.18) 55%, rgba(255, 255, 255, 0) 68%); }
+  .ex-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px; font-size: 13px; font-weight: 800; letter-spacing: -0.01em; }
+  .ex-badge.good { color: #15803D; background: #DCFCE7; }
+  .ex-badge.bad { color: #DC2626; background: #FEE2E2; }
+  .ex-o { width: 13px; height: 13px; border-radius: 50%; border: 2.6px solid #16A34A; display: inline-block; }
+  .ex-x { font-size: 13px; font-weight: 900; line-height: 1; }
+  .ex-sub { margin: 0; font-size: 11.5px; font-weight: 600; color: #64748B; text-align: center; line-height: 1.35; letter-spacing: -0.02em; }
+  .ex-sub.good { color: #3F6B52; }
+  .ex-sub.bad { color: #8A5A5A; }
+  .guide-tips { list-style: none; margin: 0; padding: 12px 14px; background: #F5F3F8; border-radius: 14px; display: flex; flex-direction: column; gap: 7px; }
+  .guide-tips li { display: flex; align-items: flex-start; gap: 7px; font-size: 13px; font-weight: 600; color: #344055; line-height: 1.45; letter-spacing: -0.02em; }
+  .guide-tips li svg { width: 15px; height: 15px; flex: 0 0 auto; margin-top: 1px; color: #4B6CB7; }
+  .guide-done-btn {
+    appearance: none; width: 100%; min-height: 56px; border: 0; border-radius: 14px;
+    background: #2563EB; color: #FFFFFF; font: inherit; font-size: 17.5px; font-weight: 800; letter-spacing: -0.01em;
+    cursor: pointer; transition: transform 120ms ease-out, background 140ms ease-out;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .guide-done-btn:active { transform: scale(0.985); background: #1D4ED8; }
+  .guide-done-btn .guide-count { font-size: 13px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); }
   .thumb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
   .thumb-item { position: relative; border-radius: 12px; overflow: hidden; background: var(--fill); aspect-ratio: 3 / 4; }
   .thumb-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -718,7 +894,7 @@
     background: #111214; color: #FFFFFF; font-size: 15px; font-weight: 700;
     padding: 13px 20px; border-radius: 999px; opacity: 0; pointer-events: none;
     transition: opacity 160ms ease-out, transform 160ms ease-out;
-    max-width: calc(100vw - 32px); text-align: center; z-index: 60;
+    max-width: calc(100vw - 32px); text-align: center; z-index: 220;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -1593,24 +1769,29 @@
   <!-- ===================== 단일 서류 사진 업로드 ===================== -->
   <section id="panel-doc" class="panel">
     <div class="step-top">
-      <button type="button" class="back-btn" data-back><span class="back-arrow" aria-hidden="true">‹</span> 전체 목록으로 돌아가기</button>
+      <button type="button" class="back-btn" data-back><span class="back-arrow" aria-hidden="true">‹</span> 제출 목록으로 돌아가기</button>
       <h2 class="step-title" id="doc-title">통장사본</h2>
     </div>
     <div class="card doc-upload-card">
       <div id="doc-sample"></div>
       <div id="doc-notice"></div>
-      <div class="upload-label-row">
-        <span class="doc-pick-label">사진 올리기</span>
-        <span class="upload-badge" id="doc-badge">아직 없음</span>
+      <div class="doc-actions" id="doc-actions">
+        <button type="button" class="doc-cam-btn" id="doc-btn-camera">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.2h2.6l1.4-2.2h8l1.4 2.2H20a1 1 0 0 1 1 1v9.3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.2a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.4" r="3.4"/></svg>
+          사진 찍기
+        </button>
+        <button type="button" class="doc-file-btn" id="doc-btn-file">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m5 17 4.4-4.2 3.2 3 2.6-2.4L20 17.2"/></svg>
+          이미지 또는 파일 선택하기
+        </button>
+        <input id="doc-camera-input" type="file" accept="image/*" capture="environment" class="hidden">
+        <input id="doc-album-input" type="file" accept="image/*" multiple class="hidden">
       </div>
-      <label class="big-cam-btn">사진 찍기 · 앨범에서 고르기
-        <input id="doc-file" type="file" accept="image/*" multiple>
-      </label>
       <div id="doc-thumbs" class="thumb-grid"></div>
     </div>
     <button type="button" class="primary-btn" id="doc-submit">제출하기</button>
     <button type="button" class="lease-link-btn hidden" id="doc-lease-link">
-      <span>본인 명의 전·월세가 아니신가요?</span>
+      <span id="doc-lease-link-lead">본인 명의 전·월세가 아니신가요?</span>
       <strong>→ 무상임대 확인서 작성하기</strong>
     </button>
   </section>
@@ -1618,7 +1799,7 @@
   <!-- ===================== 2. 무상임대확인서 ===================== -->
   <section id="panel-lease" class="panel">
     <div class="step-top">
-      <button type="button" class="back-btn" data-back><span class="back-arrow" aria-hidden="true">‹</span> 전체 목록으로 돌아가기</button>
+      <button type="button" class="back-btn" data-back><span class="back-arrow" aria-hidden="true">‹</span> 제출 목록으로 돌아가기</button>
       <h2 class="step-title">🏠 무상임대 확인서</h2>
     </div>
     <div class="lease-only-note">본인 명의 전·월세가 아닌 경우에만 작성해 주세요.</div>
@@ -1724,7 +1905,7 @@
   <!-- ===================== 3. 간편 이력서 ===================== -->
   <section id="panel-resume" class="panel">
     <div class="step-top">
-      <button type="button" class="back-btn" data-back><span class="back-arrow" aria-hidden="true">‹</span> 전체 목록으로 돌아가기</button>
+      <button type="button" class="back-btn" data-back><span class="back-arrow" aria-hidden="true">‹</span> 제출 목록으로 돌아가기</button>
       <h2 class="step-title">📄 이력서</h2>
     </div>
     <div class="card">
@@ -1764,7 +1945,7 @@
   <!-- ===================== v33: 사업자 최근 1년 매출·지출 현황 ===================== -->
   <section id="panel-biz-sales" class="panel">
     <div class="step-top">
-      <button type="button" class="back-btn" data-back><span class="back-arrow" aria-hidden="true">‹</span> 전체 목록으로 돌아가기</button>
+      <button type="button" class="back-btn" data-back><span class="back-arrow" aria-hidden="true">‹</span> 제출 목록으로 돌아가기</button>
       <h2 class="step-title">최근 1년 매출·지출 현황</h2>
     </div>
     <p class="bs-lead"><b>한 달 평균 금액</b>만 적어 주시면 돼요.<br>모르는 칸은 비워 두셔도 됩니다. (원 단위)</p>
@@ -1842,7 +2023,7 @@
   <!-- ===================== 5. 보험 전화 (해지예상환급금증명서) ===================== -->
   <section id="panel-insurance" class="panel">
     <div class="step-top">
-      <button type="button" class="back-btn" data-back><span class="back-arrow" aria-hidden="true">‹</span> 전체 목록으로 돌아가기</button>
+      <button type="button" class="back-btn" data-back><span class="back-arrow" aria-hidden="true">‹</span> 제출 목록으로 돌아가기</button>
       <h2 class="step-title">📞 보험 관련 서류 발급받기</h2>
     </div>
     <!-- v32: 보험 '해지' 아님 주의 콜아웃 -->
@@ -1903,7 +2084,7 @@
   <!-- ===================== 6. 채권사 추심 전화 대응 ===================== -->
   <section id="panel-collection" class="panel">
     <div class="step-top">
-      <button type="button" class="back-btn" data-back><span class="back-arrow" aria-hidden="true">‹</span> 전체 목록으로 돌아가기</button>
+      <button type="button" class="back-btn" data-back><span class="back-arrow" aria-hidden="true">‹</span> 제출 목록으로 돌아가기</button>
       <h2 class="step-title">채권자 추심전화 응대방법</h2>
     </div>
     <div class="collect-banner" role="note">
@@ -2018,6 +2199,78 @@
   <span class="collect-fab-badge">채권추심 대처법 <span class="collect-fab-chev" aria-hidden="true">›</span></span>
 </button>
 
+<!-- v42: 사진 찍기 — 촬영 가이드 카메라 모달 -->
+<section id="cam-modal" class="cam-modal" role="dialog" aria-modal="true" aria-labelledby="cam-title" aria-hidden="true">
+  <div class="cam-stage">
+    <video id="cam-video" class="cam-video" playsinline muted autoplay></video>
+    <div class="cam-topbar">
+      <button type="button" class="cam-close" id="cam-close" aria-label="촬영 닫기">×</button>
+      <h2 class="cam-title" id="cam-title">통장사본 촬영</h2>
+      <span class="cam-auto" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 2.2 4.8 13.5h5.5l-1 8.3 8.9-11.8h-5.7l.7-7.8z"/></svg>자동</span>
+    </div>
+    <div class="cam-prompt" id="cam-prompt">
+      <span class="cam-prompt-main" id="cam-prompt-main">사각형 안에 통장사본이 꽉 차게 맞춰주세요</span>
+      <span class="cam-prompt-sub" id="cam-prompt-sub">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8.6v4.2M12 15.9v.1"/></svg>
+        <span id="cam-prompt-sub-text">빛 반사 없이 선명하게 촬영해 주세요</span>
+      </span>
+    </div>
+    <div class="cam-guide" aria-hidden="true">
+      <span class="cam-corner tl"></span><span class="cam-corner tr"></span><span class="cam-corner bl"></span><span class="cam-corner br"></span>
+    </div>
+  </div>
+  <div class="cam-bottom">
+    <button type="button" class="cam-side" id="cam-album">
+      <span class="cam-side-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m5 17 4.4-4.2 3.2 3 2.6-2.4L20 17.2"/></svg></span>
+      <span class="cam-side-label">앨범</span>
+    </button>
+    <button type="button" class="cam-shutter" id="cam-shutter" aria-label="사진 찍기"><span class="cam-shutter-core"></span></button>
+    <button type="button" class="cam-side" id="cam-guide-btn">
+      <span class="cam-side-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 12.5h8M8 16h4.5"/></svg></span>
+      <span class="cam-side-label">안내</span>
+    </button>
+  </div>
+</section>
+
+<!-- v42: 이미지 또는 파일 선택하기 — 파일 업로드 안내 모달 -->
+<section id="guide-modal" class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-title" aria-hidden="true">
+  <div class="guide-card">
+    <div class="guide-head">
+      <button type="button" class="back-btn" id="guide-back"><span class="back-arrow" aria-hidden="true">‹</span> 제출 목록으로 돌아가기</button>
+      <h2 class="guide-title" id="guide-title">통장사본 사진 올리기</h2>
+    </div>
+    <button type="button" class="guide-upload-box" id="guide-pick">
+      <span class="guide-upload-main">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.2h2.6l1.4-2.2h8l1.4 2.2H20a1 1 0 0 1 1 1v9.3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.2a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.4" r="3.4"/></svg>
+        이미지 또는 파일 선택하기
+      </span>
+      <span class="guide-upload-sub">JPG, PNG, PDF 파일 (최대 10MB)</span>
+    </button>
+    <input id="guide-file-input" type="file" accept="image/*,application/pdf" multiple class="hidden">
+    <div class="guide-picked hidden" id="guide-picked"></div>
+    <p class="guide-sub-head">올바른 촬영 예시를 확인해 주세요</p>
+    <div class="guide-examples">
+      <div class="ex-card good">
+        <div class="ex-shot ex-shot-good" id="guide-good-shot"></div>
+        <span class="ex-badge good"><span class="ex-o" aria-hidden="true"></span>좋은 예시</span>
+        <p class="ex-sub good">깨끗한 배경 · 선명한 글씨</p>
+      </div>
+      <div class="ex-card bad">
+        <div class="ex-shot">
+          <div class="ex-bad-scene">
+            <div class="ex-bad-doc" id="guide-bad-shot"></div>
+            <div class="ex-glare"></div>
+          </div>
+        </div>
+        <span class="ex-badge bad"><span class="ex-x" aria-hidden="true">✕</span>나쁜 예시</span>
+        <p class="ex-sub bad">빛번짐 · 흔들림 · 어수선한 배경</p>
+      </div>
+    </div>
+    <ul class="guide-tips" id="guide-tips"></ul>
+    <button type="button" class="guide-done-btn" id="guide-done">등록 완료</button>
+  </div>
+</section>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -2066,18 +2319,47 @@
     resume: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4.5"/></svg>',
     biz_sales: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 4v16h15"/><rect x="7.2" y="12.2" width="2.7" height="4.8" rx="0.6"/><rect x="11.6" y="9" width="2.7" height="8" rx="0.6"/><rect x="16" y="6" width="2.7" height="11" rx="0.6"/></svg>'
   };
-  var SAMPLE_SVG_BANK = '<svg viewBox="0 0 300 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="통장사본 예시 그림">'
-    + '<rect x="2" y="8" width="296" height="80" rx="12" fill="#DBEAFE" stroke="#60A5FA" stroke-width="2"/>'
-    + '<rect x="20" y="18" width="260" height="60" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>'
-    + '<rect x="20" y="18" width="260" height="20" rx="8" fill="#BFDBFE"/>'
-    + '<text x="32" y="32" font-size="10.5" font-weight="800" fill="#1E3A8A">○○은행</text>'
-    + '<text x="268" y="32" text-anchor="end" font-size="9.5" font-weight="700" fill="#1E3A8A">통장사본</text>'
-    + '<text x="32" y="52" font-size="8.5" fill="#6B7280">예금주</text>'
-    + '<text x="74" y="52" font-size="10" font-weight="800" fill="#111827">홍길동</text>'
-    + '<text x="32" y="68" font-size="8.5" fill="#6B7280">계좌번호</text>'
-    + '<text x="86" y="68" font-size="10" font-weight="800" fill="#1D4ED8">123-456-789012</text>'
-    + '<circle cx="258" cy="62" r="8" fill="none" stroke="#EF4444" stroke-width="1.6"/>'
-    + '</svg>';
+  /* v42: 통장사본 리얼 샘플 — 순수 HTML/CSS/SVG(인라인) · sfx 별 id 접미사로 중복 id 방지 */
+  function bankSampleSvg(sfx) {
+    sfx = sfx || 'A';
+    return '<svg viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="통장사본 예시 그림">'
+      + '<defs>'
+      + '<linearGradient id="bkHead' + sfx + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0E3A5B"/><stop offset="0.55" stop-color="#1B5686"/><stop offset="1" stop-color="#2F7CB2"/></linearGradient>'
+      + '<linearGradient id="bkPaper' + sfx + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDFBF3"/><stop offset="1" stop-color="#F5EFDF"/></linearGradient>'
+      + '<pattern id="bkDots' + sfx + '" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.4" cy="1.4" r="0.7" fill="#D9D0B9" opacity="0.5"/></pattern>'
+      + '<clipPath id="bkClip' + sfx + '"><rect x="6" y="6" width="288" height="178" rx="10"/></clipPath>'
+      + '</defs>'
+      + '<rect x="8" y="10" width="288" height="178" rx="10" fill="#0F172A" opacity="0.10"/>'
+      + '<rect x="6" y="6" width="288" height="178" rx="10" fill="url(#bkPaper' + sfx + ')"/>'
+      + '<rect x="6" y="6" width="288" height="178" rx="10" fill="url(#bkDots' + sfx + ')"/>'
+      + '<g clip-path="url(#bkClip' + sfx + ')">'
+      + '<rect x="6" y="6" width="288" height="36" fill="url(#bkHead' + sfx + ')"/>'
+      + '<path d="M212 6 L294 6 L294 42 L256 42 Z" fill="#FFFFFF" opacity="0.07"/>'
+      + '<circle cx="21" cy="24" r="7.5" fill="#FFFFFF"/>'
+      + '<path d="M16.8 23.4 21 19.6 25.2 23.4 M18.2 23.4 v4 M21 23.4 v4 M23.8 23.4 v4 M16.8 28 h8.4" stroke="#1B5686" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+      + '<text x="33" y="28.4" font-size="13" font-weight="800" fill="#FFFFFF" letter-spacing="0.2">더엘은행</text>'
+      + '<text x="284" y="27.6" text-anchor="end" font-size="10.6" font-weight="800" fill="#FFFFFF">예금거래내역 / 통장사본</text>'
+      + '<rect x="8" y="48" width="284" height="104" fill="#FFFEFA" opacity="0.66"/>'
+      + '<rect x="8" y="48" width="86" height="104" fill="#EDF1F6" opacity="0.95"/>'
+      + '<g stroke="#C9D3DE" stroke-width="0.9">'
+      + '<line x1="8" y1="48" x2="292" y2="48"/><line x1="8" y1="68.8" x2="292" y2="68.8"/><line x1="8" y1="89.6" x2="292" y2="89.6"/>'
+      + '<line x1="8" y1="110.4" x2="292" y2="110.4"/><line x1="8" y1="131.2" x2="292" y2="131.2"/><line x1="8" y1="152" x2="292" y2="152"/>'
+      + '<line x1="94" y1="48" x2="94" y2="152"/><line x1="8" y1="48" x2="8" y2="152"/><line x1="292" y1="48" x2="292" y2="152"/>'
+      + '</g>'
+      + '<g font-size="9.6" font-weight="700" fill="#5B6B7C" text-anchor="middle">'
+      + '<text x="51" y="61.9">예금주</text><text x="51" y="82.7">계좌번호</text><text x="51" y="103.5">예금종류</text><text x="51" y="124.3">개설지점</text><text x="51" y="145.1">개설일자</text>'
+      + '</g>'
+      + '<g font-size="11.5" font-weight="800" fill="#0F172A">'
+      + '<text x="104" y="62.5">홍길동</text>'
+      + '<text x="104" y="83.8" font-size="12.6" fill="#1D4ED8" letter-spacing="0.2">123-456-789012</text>'
+      + '<text x="104" y="104.2">보통예금</text><text x="104" y="125">서울중앙지점</text><text x="104" y="145.8">2024년 01월 01일</text>'
+      + '</g>'
+      + '<g transform="rotate(-9 268 58.5)" opacity="0.72"><circle cx="268" cy="58.5" r="13.4" fill="none" stroke="#C0392B" stroke-width="1.5"/><circle cx="268" cy="58.5" r="10.6" fill="none" stroke="#C0392B" stroke-width="0.7"/><text x="268" y="61.2" text-anchor="middle" font-size="5.4" font-weight="800" fill="#C0392B" letter-spacing="-0.1">더엘은행</text></g>'
+      + '<g fill="#334155" opacity="0.72"><rect x="70.0" y="160" width="1.0" height="15"/><rect x="72.2" y="160" width="2.0" height="15"/><rect x="76.0" y="160" width="1.6" height="15"/><rect x="79.4" y="160" width="1.0" height="15"/><rect x="81.6" y="160" width="2.6" height="15"/><rect x="85.4" y="160" width="1.0" height="15"/><rect x="87.6" y="160" width="1.6" height="15"/><rect x="91.0" y="160" width="1.0" height="15"/><rect x="93.8" y="160" width="2.6" height="15"/><rect x="98.2" y="160" width="2.6" height="15"/><rect x="103.2" y="160" width="1.0" height="15"/><rect x="106.0" y="160" width="2.6" height="15"/><rect x="111.0" y="160" width="2.0" height="15"/><rect x="114.8" y="160" width="1.6" height="15"/><rect x="118.8" y="160" width="1.0" height="15"/><rect x="121.0" y="160" width="2.6" height="15"/><rect x="124.8" y="160" width="2.0" height="15"/><rect x="129.2" y="160" width="2.0" height="15"/><rect x="132.4" y="160" width="2.6" height="15"/><rect x="136.2" y="160" width="2.6" height="15"/><rect x="140.0" y="160" width="2.0" height="15"/><rect x="144.4" y="160" width="1.6" height="15"/><rect x="147.2" y="160" width="1.0" height="15"/><rect x="150.0" y="160" width="2.0" height="15"/><rect x="153.2" y="160" width="1.6" height="15"/><rect x="156.0" y="160" width="2.6" height="15"/><rect x="161.0" y="160" width="2.6" height="15"/><rect x="166.0" y="160" width="1.6" height="15"/><rect x="170.0" y="160" width="2.0" height="15"/><rect x="173.8" y="160" width="2.0" height="15"/><rect x="177.0" y="160" width="1.6" height="15"/><rect x="180.4" y="160" width="1.6" height="15"/><rect x="183.4" y="160" width="2.6" height="15"/><rect x="188.4" y="160" width="1.6" height="15"/><rect x="192.4" y="160" width="1.0" height="15"/><rect x="195.2" y="160" width="1.0" height="15"/><rect x="198.6" y="160" width="2.6" height="15"/><rect x="203.6" y="160" width="1.0" height="15"/><rect x="206.4" y="160" width="2.0" height="15"/><rect x="210.2" y="160" width="2.6" height="15"/><rect x="214.2" y="160" width="2.6" height="15"/><rect x="218.6" y="160" width="2.0" height="15"/><rect x="222.4" y="160" width="1.6" height="15"/><rect x="226.4" y="160" width="2.6" height="15"/></g>'
+      + '</g>'
+      + '</svg>';
+  }
+  var SAMPLE_SVG_BANK = bankSampleSvg('A');
   var SAMPLE_SVG_LEASE = '<svg viewBox="0 0 300 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="임대차계약서 예시 그림">'
     + '<rect x="88" y="6" width="124" height="84" rx="7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8"/>'
     + '<text x="150" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="#111827">임대차계약서</text>'
@@ -2145,10 +2427,18 @@
       backendTitle: '통장사본',
       doneKey: 'bank',
       sample: SAMPLE_SVG_BANK,
-      notice: '<div class="photo-notice" role="note">'
-        + '<p class="photo-notice-title">대출·자동이체가 없는 통장으로 올려 주세요!</p>'
-        + '<p class="photo-notice-desc">나중에 법원에서 돈을 환급받을 때 쓰는 통장이라, 대출 있는 곳은 압류 1순위입니다.</p>'
-        + '<p class="photo-notice-strong">추천: 신협 · 수협 · 새마을금고 · 지역 농·축협</p>'
+      notice: '<div class="photo-notice bank-notice" role="note">'
+        + '<p class="bank-notice-title">💡 대출·자동이체가 없는 통장으로 올려주세요!</p>'
+        + '<p class="bank-notice-desc">법원에서 돈을 돌려받을 계좌입니다. 대출이 있는 은행은 <strong>압류 1순위</strong>라 위험합니다.</p>'
+        + '<div class="bank-rec">'
+        + '<p class="bank-rec-label">추천: 대출 없는 상호금융기관 (통장 신규 개설 추천)</p>'
+        + '<div class="bank-chips">'
+        + '<span class="bank-chip"><span class="bank-chip-dot" style="background:#0E7490"></span>신협</span>'
+        + '<span class="bank-chip"><span class="bank-chip-dot" style="background:#1D4ED8"></span>수협</span>'
+        + '<span class="bank-chip"><span class="bank-chip-dot" style="background:#047857"></span>새마을금고</span>'
+        + '<span class="bank-chip"><span class="bank-chip-dot" style="background:#B45309"></span>지역 농·축협</span>'
+        + '</div>'
+        + '</div>'
         + '</div>'
     },
     lease: {
@@ -2990,14 +3280,15 @@
       var itemTitle = (customerType === 'biz' && it.bizTitle) ? it.bizTitle : it.title;
       var itemSub = it.sub;
       if (key === 'housing') {
+        /* v42: 거주 형태별 카드명 맞춤 — 전·월세/사택·기숙사 '임대차계약서', 가족·지인 집 '임대차계약서 또는 등기부등본' */
         if (housingType === 'free') {
-          itemTitle = '무상임대 확인서';
+          itemTitle = '임대차계약서 또는 등기부등본';
           itemSub = (ownerInfo && ownerInfo.ownerName)
-            ? ('계약자 ' + ownerInfo.ownerName + (ownerInfo.ownerRelation ? '(' + ownerInfo.ownerRelation + ')' : '') + ' · 양식에 맞춰 작성')
-            : '가족·타인 명의 거주 · 양식에 맞춰 작성';
+            ? ('계약자 ' + ownerInfo.ownerName + (ownerInfo.ownerRelation ? '(' + ownerInfo.ownerRelation + ')' : ''))
+            : '가족·타인 명의 거주 · 계약서 없으면 무상임대 확인서로';
         } else if (housingType === 'dorm') {
-          itemTitle = '입실·거주 확인서 또는 계약서';
-          itemSub = '회사 제공 숙소·기숙사·고시원 (해당 시 제출)';
+          itemTitle = '임대차계약서';
+          itemSub = '사택·기숙사 계약서 또는 입주확인서 (해당 시 제출)';
         } else {
           itemTitle = (customerType === 'biz') ? '임대차계약서 (사업장·거주지)' : '임대차계약서';
           itemSub = '본인 명의 전·월세 계약서';
@@ -3056,7 +3347,7 @@
   function openCheckItem(key) {
     if (key === 'bank' || key === 'lease' || key === 'employ' || key === 'pay' || key === 'biz_reg') { openDoc(key); return; }
     if (key === 'housing') {
-      if (housingType === 'free') { switchView('lease'); return; }
+      /* v42: 가족·지인 집도 임대차계약서 또는 등기부등본 업로드 화면으로 (무상임대 확인서는 하단 보조 링크) */
       openDoc('lease');
       return;
     }
@@ -3111,22 +3402,35 @@
     var docTitle = meta.title;
     var docNotice = meta.notice;
     var isDorm = (key === 'lease' && housingType === 'dorm');
+    var isFree = (key === 'lease' && housingType === 'free');
     if (isDorm) {
-      /* v41: 사택·기숙사 — 입실·거주 확인서 또는 계약서도 같은 사진 업로드 칸으로 받는다 */
-      docTitle = '입실·거주 확인서 또는 계약서';
+      /* v42: 사택·기숙사 — 카드명·제목 '임대차계약서', 안내는 사택·기숙사 계약서 또는 입주확인서 */
+      docTitle = '임대차계약서';
       docNotice = '<div class="photo-notice" role="note">'
-        + '<p class="photo-notice-title">입실·거주 확인서 또는 계약서를 올려 주세요</p>'
-        + '<p class="photo-notice-desc">회사 제공 숙소·기숙사·고시원 입실/거주 확인서 또는 계약서 (해당 시 제출)</p>'
+        + '<p class="photo-notice-title">사택·기숙사 계약서 또는 입주확인서를 올려 주세요</p>'
+        + '<p class="photo-notice-desc">회사 제공 숙소·기숙사·고시원 계약서 또는 입주확인서 (해당 시 제출)</p>'
         + '<p class="photo-notice-note">여러 장이면 한 장씩 올려 주세요.</p>'
+        + '</div>';
+    } else if (isFree) {
+      /* v42: 가족·지인 집 — 임대차계약서 또는 등기부등본 (계약서가 없으면 아래 무상임대 확인서 링크로) */
+      docTitle = '임대차계약서 또는 등기부등본';
+      docNotice = '<div class="photo-notice" role="note">'
+        + '<p class="photo-notice-title">임대차계약서 또는 등기부등본을 올려 주세요</p>'
+        + '<p class="photo-notice-desc">주소·계약자·기간(또는 소유자) 부분이 잘 보이면 돼요. 계약서가 없으면 아래 ‘무상임대 확인서 작성하기’로 작성해 주세요.</p>'
         + '</div>';
     }
     docState.displayTitle = docTitle;
-    var docSample = isDorm ? meta.sample.replace(/임대차계약서/g, '입실·거주 확인서') : meta.sample;
+    docState.shortTitle = docTitle;
+    var docSample = meta.sample;
     $('doc-title').textContent = docTitle;
     $('doc-sample').innerHTML = '<div class="sample-card"><span class="sample-label">이렇게 생긴 서류예요</span>' + docSample + '</div>';
     $('doc-notice').innerHTML = docNotice;
     var link = $('doc-lease-link');
-    if (link) link.classList.toggle('hidden', key !== 'lease' || isDorm);
+    if (link) {
+      link.classList.toggle('hidden', key !== 'lease' || isDorm);
+      var lead = $('doc-lease-link-lead');
+      if (lead) lead.textContent = isFree ? '임대차계약서·등기부등본이 없으신가요?' : '본인 명의 전·월세가 아니신가요?';
+    }
     renderDocPanel();
     switchView('doc');
   }
@@ -3134,11 +3438,6 @@
   function renderDocPanel() {
     var key = docState.key;
     var list = docPhotos[key] || [];
-    var badge = $('doc-badge');
-    if (badge) {
-      badge.textContent = list.length ? (list.length + '장 담음') : '아직 없음';
-      badge.className = 'upload-badge' + (list.length ? ' done' : '');
-    }
     var thumbs = $('doc-thumbs');
     if (thumbs) {
       thumbs.innerHTML = list.map(function (url, idx) {
@@ -3184,6 +3483,283 @@
     });
   }
 
+  /* ---------------------------------------------------------------
+   * v42: 사진 찍기 — 촬영 가이드 카메라 모달 (+ 휴대폰 기본 카메라 자동 폴백)
+   * --------------------------------------------------------------- */
+  var camState = { open: false, stream: null, fallback: false, starting: false, timer: null };
+  var guideState = { open: false, picked: [] };
+
+  function setCamSubText(text) {
+    var el = $('cam-prompt-sub-text');
+    if (el) el.textContent = text;
+  }
+
+  /* 서류명 마지막 글자 받침에 따라 '이/가' 보정 */
+  function josaI(s) {
+    s = String(s || '');
+    if (!s) return '이';
+    var code = s.charCodeAt(s.length - 1) - 0xAC00;
+    if (code >= 0 && code <= 11171) return ((code % 28) !== 0) ? '이' : '가';
+    return '이';
+  }
+
+  function setCamTitle() {
+    var shortTitle = docState.shortTitle || docState.displayTitle || '서류';
+    var t = $('cam-title');
+    if (t) t.textContent = shortTitle + ' 촬영';
+    var p = $('cam-prompt-main');
+    if (p) p.textContent = '사각형 안에 ' + shortTitle + josaI(shortTitle) + ' 꽉 차게 맞춰주세요';
+  }
+
+  function stopCamStream(stream) {
+    if (!stream) return;
+    try {
+      var tracks = stream.getTracks ? stream.getTracks() : [];
+      tracks.forEach(function (track) { try { track.stop(); } catch (e) {} });
+    } catch (e) {}
+  }
+
+  function closeCameraModal() {
+    camState.open = false;
+    camState.starting = false;
+    if (camState.timer) { clearTimeout(camState.timer); camState.timer = null; }
+    if (camState.stream) stopCamStream(camState.stream);
+    camState.stream = null;
+    camState.fallback = false;
+    var v = $('cam-video');
+    if (v) {
+      try { v.pause(); } catch (e) {}
+      try { v.srcObject = null; } catch (e) {}
+      v.classList.remove('live');
+    }
+    var modal = $('cam-modal');
+    if (modal) { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); }
+    document.body.classList.remove('cam-open');
+  }
+
+  /* 카메라 스트림을 못 쓰는 환경 → 휴대폰 기본 카메라(capture=environment)로 자동 폴백 */
+  function enterCameraFallback() {
+    camState.fallback = true;
+    setCamSubText('휴대폰 기본 카메라로 촬영해 주세요');
+    try { $('doc-camera-input').click(); } catch (e) {}
+  }
+
+  function openCameraModal() {
+    var modal = $('cam-modal');
+    if (!modal) { try { $('doc-camera-input').click(); } catch (e) {} return; }
+    if (camState.open) return;
+    setCamTitle();
+    setCamSubText('빛 반사 없이 선명하게 촬영해 주세요');
+    camState.open = true;
+    camState.fallback = false;
+    camState.starting = false;
+    if (camState.stream) { stopCamStream(camState.stream); camState.stream = null; }
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('cam-open');
+    var video = $('cam-video');
+    if (video) video.classList.remove('live');
+
+    var md = navigator.mediaDevices;
+    if (!md || typeof md.getUserMedia !== 'function') {
+      /* 카메라 API 자체가 없는 환경 — 모달 없이 휴대폰 기본 카메라로 바로 */
+      closeCameraModal();
+      try { $('doc-camera-input').click(); } catch (e) {}
+      return;
+    }
+    camState.starting = true;
+    camState.timer = setTimeout(function () {
+      if (camState.open && camState.starting && !camState.stream) {
+        camState.starting = false;
+        enterCameraFallback();
+      }
+    }, 6000);
+    md.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false })
+      .then(function (stream) {
+        camState.starting = false;
+        if (camState.timer) { clearTimeout(camState.timer); camState.timer = null; }
+        if (!camState.open) { stopCamStream(stream); return; }
+        camState.stream = stream;
+        camState.fallback = false;
+        var v = $('cam-video');
+        if (v) {
+          v.srcObject = stream;
+          try { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+          v.classList.add('live');
+        }
+        setCamSubText('빛 반사 없이 선명하게 촬영해 주세요');
+      })
+      .catch(function () {
+        camState.starting = false;
+        if (camState.timer) { clearTimeout(camState.timer); camState.timer = null; }
+        if (!camState.open) return;
+        enterCameraFallback();
+      });
+  }
+
+  /* 가이드 사각형 안쪽만 잘라 캡처 (object-fit: cover 매핑) */
+  function captureCameraFrame() {
+    var video = $('cam-video');
+    var guideEl = document.querySelector('#cam-modal .cam-guide');
+    if (!video || !guideEl) return '';
+    var vw = video.videoWidth || 0;
+    var vh = video.videoHeight || 0;
+    if (!vw || !vh) return '';
+    var stage = video.getBoundingClientRect();
+    var guide = guideEl.getBoundingClientRect();
+    if (!stage.width || !stage.height || !guide.width || !guide.height) return '';
+    var scale = Math.max(stage.width / vw, stage.height / vh);
+    var dispW = vw * scale;
+    var dispH = vh * scale;
+    var ox = stage.left + (stage.width - dispW) / 2;
+    var oy = stage.top + (stage.height - dispH) / 2;
+    var sx = (guide.left - ox) / scale;
+    var sy = (guide.top - oy) / scale;
+    var sw = guide.width / scale;
+    var sh = guide.height / scale;
+    sx = Math.max(0, Math.min(vw - 1, sx));
+    sy = Math.max(0, Math.min(vh - 1, sy));
+    sw = Math.max(1, Math.min(vw - sx, sw));
+    sh = Math.max(1, Math.min(vh - sy, sh));
+    var outW = 1200;
+    var outH = Math.round(outW * sh / sw);
+    if (outH > 1600) { outH = 1600; outW = Math.round(outH * sw / sh); }
+    var canvas = document.createElement('canvas');
+    canvas.width = outW;
+    canvas.height = outH;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, outW, outH);
+    ctx.drawImage(video, sx, sy, sw, sh, 0, 0, outW, outH);
+    return canvas.toDataURL('image/jpeg', 0.82);
+  }
+
+  function onCameraShutter() {
+    if (camState.stream && !camState.fallback) {
+      var dataUrl = '';
+      try { dataUrl = captureCameraFrame(); } catch (e) { dataUrl = ''; }
+      if (dataUrl) {
+        docPhotos[docState.key].push(dataUrl);
+        renderDocPanel();
+        closeCameraModal();
+        toast('1장을 담았어요');
+        return;
+      }
+    }
+    /* 스트림이 없거나 캡처 실패 → 휴대폰 기본 카메라 */
+    try { $('doc-camera-input').click(); } catch (e) {}
+  }
+
+  /* ---------------------------------------------------------------
+   * v42: 이미지 또는 파일 선택하기 — 파일 업로드 안내 모달
+   * --------------------------------------------------------------- */
+  function guideTipsFor(key) {
+    var line1 = '빛번짐 없이 숫자와 글씨가 선명하게 보이도록 찍어주세요.';
+    var line2 = '무늬가 없는 깨끗한 책상이나 벽 배경 위에서 찍어주세요.';
+    var line3 = '';
+    if (key === 'bank') line3 = '예금주·계좌번호·은행명이 화면에 모두 나오게 찍어주세요.';
+    else if (key === 'biz_reg') line3 = '사업자등록증의 글자와 직인(이름)이 화면에 모두 나오게 찍어주세요.';
+    else if (key === 'employ') line3 = '재직증명서의 글자와 직인(이름)이 화면에 모두 나오게 찍어주세요.';
+    else if (key === 'pay') line3 = '급여명세서·거래내역서의 글자와 이름이 화면에 모두 나오게 찍어주세요.';
+    else if (key === 'lease') {
+      if (housingType === 'dorm') line3 = '사택·기숙사 계약서 또는 입주확인서의 글자와 이름이 화면에 모두 나오게 찍어주세요.';
+      else if (housingType === 'free') line3 = '임대차계약서 또는 등기부등본의 글자와 이름이 화면에 모두 나오게 찍어주세요.';
+      else line3 = '임대차계약서의 주소·보증금·기간·서명이 화면에 모두 나오게 찍어주세요.';
+    } else {
+      line3 = (docState.displayTitle || '서류') + '의 글자와 직인(이름)이 화면에 모두 나오게 찍어주세요.';
+    }
+    return [line1, line2, line3];
+  }
+
+  function renderGuidePicked() {
+    var wrap = $('guide-picked');
+    if (!wrap) return;
+    var n = guideState.picked.length;
+    wrap.classList.toggle('hidden', n === 0);
+    if (!n) { wrap.innerHTML = ''; return; }
+    var thumbs = guideState.picked.map(function (url, idx) {
+      return '<div class="thumb-item"><img src="' + url + '" alt="선택한 사진">'
+        + '<button type="button" class="thumb-del" data-idx="' + idx + '" aria-label="선택한 사진 지우기">×</button></div>';
+    }).join('');
+    wrap.innerHTML = '<div class="guide-picked-head"><span>' + n + '장 선택됨</span><button type="button" id="guide-clear">모두 지우기</button></div>'
+      + '<div class="thumb-grid">' + thumbs + '</div>';
+    Array.prototype.slice.call(wrap.querySelectorAll('.thumb-del')).forEach(function (b) {
+      b.addEventListener('click', function () {
+        guideState.picked.splice(parseInt(b.getAttribute('data-idx'), 10), 1);
+        renderGuidePicked();
+      });
+    });
+    var clear = $('guide-clear');
+    if (clear) clear.addEventListener('click', function () { guideState.picked = []; renderGuidePicked(); });
+  }
+
+  function openFileGuide() {
+    var key = docState.key;
+    if (!DOC_META[key]) return;
+    guideState.open = true;
+    guideState.picked = [];
+    var title = docState.displayTitle || DOC_META[key].title;
+    $('guide-title').textContent = title + ' 사진 올리기';
+    var goodSvg = (key === 'bank') ? bankSampleSvg('G') : DOC_META[key].sample;
+    var badSvg = (key === 'bank') ? bankSampleSvg('D') : DOC_META[key].sample;
+    $('guide-good-shot').innerHTML = goodSvg;
+    $('guide-bad-shot').innerHTML = badSvg;
+    var tips = guideTipsFor(key);
+    $('guide-tips').innerHTML = tips.map(function (t) {
+      return '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.6"/></svg><span>' + escHtml(t) + '</span></li>';
+    }).join('');
+    renderGuidePicked();
+    var modal = $('guide-modal');
+    if (modal) { modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); }
+    document.body.classList.add('guide-open');
+    try { modal.scrollTop = 0; } catch (e) {}
+  }
+
+  function closeFileGuide() {
+    guideState.open = false;
+    var modal = $('guide-modal');
+    if (modal) { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); }
+    document.body.classList.remove('guide-open');
+  }
+
+  function handleGuidePick(input) {
+    var files = Array.prototype.slice.call(input.files || []);
+    input.value = '';
+    if (!files.length) return;
+    toast('사진을 준비하고 있어요...');
+    (async function () {
+      var added = 0, pdf = 0, failed = 0;
+      for (var i = 0; i < files.length; i++) {
+        var f = files[i];
+        if (f && f.type === 'application/pdf') { pdf++; continue; }
+        try {
+          var dataUrl = await compressImage(f);
+          guideState.picked.push(dataUrl);
+          added++;
+        } catch (e) {
+          failed++;
+        }
+      }
+      renderGuidePicked();
+      if (added) toast(added + '장을 선택했어요');
+      else if (pdf) toast('PDF는 화면을 캡처한 사진으로 올려 주세요');
+      else if (failed) toast('사진을 읽지 못했어요');
+    })();
+  }
+
+  function confirmGuidePick() {
+    if (!guideState.picked.length) { toast('먼저 파일이나 사진을 선택해 주세요.'); return; }
+    var key = docState.key;
+    var n = guideState.picked.length;
+    for (var i = 0; i < n; i++) docPhotos[key].push(guideState.picked[i]);
+    guideState.picked = [];
+    renderGuidePicked();
+    closeFileGuide();
+    renderDocPanel();
+    toast(n + '장을 담았어요');
+    scrollToEl($('doc-thumbs'));
+  }
+
   function handleDocPick(input) {
     var key = docState.key;
     var files = Array.prototype.slice.call(input.files || []);
@@ -3191,10 +3767,12 @@
     if (!files.length) return;
     toast('사진을 준비하고 있어요...');
     (async function () {
-      var added = 0, failed = 0;
+      var added = 0, failed = 0, pdf = 0;
       for (var i = 0; i < files.length; i++) {
+        var f = files[i];
+        if (f && f.type === 'application/pdf') { pdf++; continue; }
         try {
-          var dataUrl = await compressImage(files[i]);
+          var dataUrl = await compressImage(f);
           docPhotos[key].push(dataUrl);
           added++;
         } catch (e) {
@@ -3202,8 +3780,10 @@
         }
       }
       renderDocPanel();
+      if (camState.open) closeCameraModal();
       if (added) toast(added + '장을 담았어요');
-      if (failed) toast(failed + '장은 사진을 읽지 못했어요');
+      else if (pdf) toast('PDF는 화면을 캡처한 사진으로 올려 주세요');
+      else if (failed) toast(failed + '장은 사진을 읽지 못했어요');
     })();
   }
 
@@ -3221,7 +3801,7 @@
     var imgs = docPhotos[key] || [];
     if (!imgs.length) {
       toast('먼저 사진을 1장 이상 찍거나 골라 주세요');
-      scrollToEl($('doc-file'));
+      scrollToEl($('doc-actions'));
       return;
     }
     var slots = [{ key: key, title: meta.backendTitle || meta.title, images: imgs.slice() }];
@@ -3933,7 +4513,7 @@
     });
     $('tool-insurance').addEventListener('click', function () { switchView('insurance'); });
     $('tool-collection').addEventListener('click', function () { switchView('collection'); });
-    Array.prototype.slice.call(document.querySelectorAll('.back-btn')).forEach(function (btn) {
+    Array.prototype.slice.call(document.querySelectorAll('.back-btn[data-back]')).forEach(function (btn) {
       btn.addEventListener('click', function () { switchView('home'); });
     });
 
@@ -3979,7 +4559,19 @@
       if (e.key === 'Enter') { e.preventDefault(); confirmApplicant(true); }
     });
 
-    $('doc-file').addEventListener('change', function () { handleDocPick(this); });
+    /* v42: 사진 찍기(카메라 가이드 모달) · 이미지 또는 파일 선택하기(업로드 안내 모달) */
+    $('doc-btn-camera').addEventListener('click', openCameraModal);
+    $('doc-btn-file').addEventListener('click', openFileGuide);
+    $('doc-camera-input').addEventListener('change', function () { handleDocPick(this); });
+    $('doc-album-input').addEventListener('change', function () { handleDocPick(this); });
+    $('cam-close').addEventListener('click', closeCameraModal);
+    $('cam-shutter').addEventListener('click', onCameraShutter);
+    $('cam-album').addEventListener('click', function () { try { $('doc-album-input').click(); } catch (e) {} });
+    $('cam-guide-btn').addEventListener('click', function () { closeCameraModal(); openFileGuide(); });
+    $('guide-file-input').addEventListener('change', function () { handleGuidePick(this); });
+    $('guide-pick').addEventListener('click', function () { try { $('guide-file-input').click(); } catch (e) {} });
+    $('guide-done').addEventListener('click', confirmGuidePick);
+    $('guide-back').addEventListener('click', closeFileGuide);
     $('doc-submit').addEventListener('click', submitDoc);
     $('doc-lease-link').addEventListener('click', function () { switchView('lease'); });
     $('lease-submit').addEventListener('click', submitLease);
