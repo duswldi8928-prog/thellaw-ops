@@ -93,14 +93,14 @@
   .notice.safe { color: var(--text); }
   .notice strong { color: var(--text); }
   .hidden { display: none !important; }
-  .home-view { display: flex; flex-direction: column; gap: 14px; }
+  .home-view { display: flex; flex-direction: column; gap: 11px; } /* v43: 14 → 11 (안내 박스 슬림화와 함께 통장사본 카드가 첫 화면에 잘 보이게) */
 
   /* ===== 히어로: 딥네이비 현황 카드 ===== */
   .hero-card {
     display: flex;
     flex-direction: column;
-    gap: 18px;
-    padding: 20px 18px 18px;
+    gap: 14px;
+    padding: 17px 18px 16px;
     border-radius: 20px;
     background: linear-gradient(155deg, #114560 0%, #0D3B54 52%, #0B334A 100%);
     color: #FFFFFF;
@@ -208,7 +208,7 @@
   }
 
   /* ===== 서류 체크리스트 ===== */
-  .section-head { display: flex; flex-direction: column; gap: 3px; padding: 8px 4px 0; }
+  .section-head { display: flex; flex-direction: column; gap: 2px; padding: 3px 4px 0; }
   .section-title { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: var(--navy-ink); line-height: 1.3; }
   .section-sub { margin: 0; font-size: 13.5px; font-weight: 500; color: var(--muted); letter-spacing: -0.01em; line-height: 1.45; }
   .checklist-list { display: flex; flex-direction: column; gap: 10px; }
@@ -1152,7 +1152,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 13px 14px;
+    padding: 10px 14px;
     border: 1px solid #CFE2F7;
     border-radius: 16px;
     background: #EAF3FC;
@@ -1311,36 +1311,37 @@
   .housing-choice-chev { flex: 0 0 auto; font-size: 26px; font-weight: 600; line-height: 1; color: #8FA9BD; margin-top: -2px; }
 
   /* ===== v32: 안심 한 줄 · 기한·접수 안내 (서류 목록 상단) ===== */
-  .guide-boxes { display: flex; flex-direction: column; gap: 10px; }
+  /* v43: 안내 박스 2개 슬림화 — 카톡 인앱 브라우저 첫 화면에서도 ‘통장사본’ 카드가 잘 보이도록 여백·줄간격·글자 크기 소폭 조정 */
+  .guide-boxes { display: flex; flex-direction: column; gap: 6px; }
   .reassure-box {
-    display: flex; align-items: flex-start; gap: 10px;
-    padding: 13px 14px; border-radius: 16px;
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 11px; border-radius: 14px;
     background: linear-gradient(180deg, #ECFBF6 0%, #E3F7F0 100%);
     border: 1.5px solid #96DAC8;
     box-shadow: 0 2px 10px rgba(13, 59, 84, 0.05);
   }
   .reassure-icon {
-    flex: 0 0 auto; width: 28px; height: 28px; border-radius: 999px;
+    flex: 0 0 auto; width: 22px; height: 22px; border-radius: 999px;
     display: flex; align-items: center; justify-content: center;
-    background: #0E8C77; color: #FFFFFF; margin-top: 1px;
+    background: #0E8C77; color: #FFFFFF;
   }
-  .reassure-icon svg { width: 17px; height: 17px; display: block; }
-  .reassure-text { margin: 0; font-size: 14.5px; font-weight: 600; color: #17514B; letter-spacing: -0.01em; line-height: 1.55; }
+  .reassure-icon svg { width: 13px; height: 13px; display: block; }
+  .reassure-text { margin: 0; font-size: 13.2px; font-weight: 600; color: #17514B; letter-spacing: -0.02em; line-height: 1.38; }
   .reassure-text strong { font-weight: 800; color: #0B3B35; }
   .deadline-note {
-    display: flex; align-items: flex-start; gap: 10px;
-    padding: 12px 14px; border-radius: 16px;
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 11px; border-radius: 14px;
     background: #FFF8EB; border: 1.5px solid #EFD195;
   }
   .deadline-icon {
-    flex: 0 0 auto; width: 28px; height: 28px; border-radius: 999px;
+    flex: 0 0 auto; width: 22px; height: 22px; border-radius: 999px;
     display: flex; align-items: center; justify-content: center;
-    background: #B45309; color: #FFFFFF; margin-top: 1px;
+    background: #B45309; color: #FFFFFF;
   }
-  .deadline-icon svg { width: 16px; height: 16px; display: block; }
-  .deadline-lines { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
-  .deadline-lines li { position: relative; padding-left: 11px; font-size: 14px; font-weight: 600; color: #7C4A03; letter-spacing: -0.01em; line-height: 1.5; }
-  .deadline-lines li::before { content: ''; position: absolute; left: 1px; top: 8px; width: 4px; height: 4px; border-radius: 999px; background: #C2832B; }
+  .deadline-icon svg { width: 13px; height: 13px; display: block; }
+  .deadline-lines { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0; }
+  .deadline-lines li { position: relative; padding-left: 9px; font-size: 12.8px; font-weight: 600; color: #7C4A03; letter-spacing: -0.02em; line-height: 1.38; }
+  .deadline-lines li::before { content: ''; position: absolute; left: 1px; top: 7px; width: 3.5px; height: 3.5px; border-radius: 999px; background: #C2832B; }
   .deadline-lines li:first-child { font-weight: 800; color: #6B3D00; }
 
   /* ===== v32: 보험 '해지' 아님 주의 콜아웃 (패널 상단 + 홈 보험 카드) ===== */
@@ -1422,11 +1423,13 @@
   .type-choice-sub { white-space: normal; word-break: keep-all; font-size: 12px; line-height: 1.4; text-wrap: balance; }
 
   /* ===== v40: 채권자 추심전화 응대방법 — 우측 플로팅 버튼 ===== */
+  /* v43: 하단 우측 → 상단 우측(더엘법무사사무소 브랜드 줄 옆)으로 이동 */
   .collect-fab {
     appearance: none;
     position: fixed;
     right: 14px;
-    bottom: calc(24px + env(safe-area-inset-bottom));
+    top: 18px;
+    bottom: auto;
     z-index: 45;
     display: flex;
     flex-direction: column;
@@ -1461,7 +1464,7 @@
   .collect-fab:active .collect-fab-ico { transform: scale(0.93); }
   .collect-fab:active .collect-fab-badge { background: #0A3046; }
   @media (min-width: 1100px) {
-    .collect-fab { right: calc((100vw - 720px) / 2 - 128px); bottom: 40px; }
+    .collect-fab { right: calc((100vw - 720px) / 2 + 14px); top: 18px; }
   }
 
   /* ===== v41: 거주 형태 선택 화면 — 4개 선택지 · 가족·지인 집 계약자 입력칸 ===== */
@@ -1515,7 +1518,55 @@
     .login-title.housing-title { font-size: 22px; line-height: 1.28; }
     .housing-view .login-sub { margin-bottom: 8px; }
     .housing-view .housing-choice { min-height: 64px; padding: 8px 11px 8px 12px; }
+    /* v43: 짧은 화면에서도 우측 상단 ‘채권추심 대처법’ 버튼이 제목과 겹치지 않게 살짝 축소 */
+    .collect-fab { top: 10px; padding: 2px; gap: 1px; }
+    .collect-fab-ico { width: 36px; height: 36px; }
+    .collect-fab-ico svg { width: 18px; height: 18px; }
+    .collect-fab-badge { font-size: 10.5px; padding: 4px 8px; }
   }
+  /* ===== v43: 무상거주사실 확인서 — 안심 배너 · 거주기간(현재) · 서명 부가설명 ===== */
+  .lease-safe-banner {
+    display: flex; align-items: center; gap: 9px;
+    padding: 12px 14px; border-radius: 16px;
+    background: linear-gradient(180deg, #ECFBF6 0%, #E3F7F0 100%);
+    border: 1.5px solid #96DAC8;
+    box-shadow: 0 2px 10px rgba(13, 59, 84, 0.05);
+  }
+  .lease-safe-icon {
+    flex: 0 0 auto; width: 28px; height: 28px; border-radius: 999px;
+    display: flex; align-items: center; justify-content: center;
+    background: #0E8C77; color: #FFFFFF;
+  }
+  .lease-safe-icon svg { width: 16px; height: 16px; display: block; }
+  .lease-safe-text { margin: 0; font-size: 15.5px; font-weight: 700; color: #17514B; letter-spacing: -0.02em; line-height: 1.45; }
+  .lease-safe-text strong { font-weight: 900; color: #0B3B35; }
+  .lease-period-row { display: flex; align-items: center; gap: 8px; }
+  .lease-period-row input { flex: 1 1 auto; min-width: 0; }
+  .lease-period-tilde { flex: 0 0 auto; font-size: 18px; font-weight: 800; color: #94A3B8; line-height: 1; }
+  .lease-now-box {
+    flex: 0 0 84px; min-height: 52px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 13px; background: #EAF3FC; border: 1.5px solid #BFDBFE;
+    font-size: 17px; font-weight: 800; color: #0D3B54; letter-spacing: -0.01em;
+  }
+  .sig-helper { margin: -2px 0 0; font-size: 13.5px; font-weight: 800; color: #1E40AF; letter-spacing: -0.02em; line-height: 1.45; }
+  /* v43: 하단 뒤로가기 알약 버튼 (모든 주요 화면 맨 아래) */
+  .bottom-back-btn {
+    align-self: stretch; justify-content: center;
+    min-height: 46px; margin-top: 2px; padding: 0 16px; font-size: 15px;
+  }
+  /* v43: 히어로 카드 안 — 소득 유형 / 거주 형태 바꾸기 (수정 패널 · hero-meta 탭) */
+  .hero-meta[role="button"] { cursor: pointer; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.35); text-underline-offset: 3px; }
+  .hero-switch-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .hero-switch-btn {
+    appearance: none; width: 100%; min-height: 42px; padding: 0 8px;
+    border: 1.5px solid #BFDBFE; border-radius: 12px;
+    background: #EFF6FF; color: #1E3A8A;
+    font: inherit; font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em;
+    white-space: nowrap; cursor: pointer;
+    transition: transform 120ms ease-out, background 140ms ease-out;
+  }
+  .hero-switch-btn:active { transform: scale(0.97); background: #DBEAFE; }
 </style>
 </head>
 <body>
@@ -1670,7 +1721,7 @@
     <div class="hero-top">
       <div class="hero-who" id="applicant-summary">
         <div class="hero-name" id="applicant-summary-text">고객님</div>
-        <div class="hero-meta" id="hero-meta">성명과 연락처 뒤 4자리를 입력해 주세요</div>
+        <div class="hero-meta" id="hero-meta" role="button" tabindex="0" aria-label="내 정보·소득 유형·거주 형태 바꾸기">성명과 연락처 뒤 4자리를 입력해 주세요</div>
       </div>
       <div class="hero-actions">
         <button type="button" class="hero-pill-btn hidden" id="applicant-edit">수정</button>
@@ -1692,6 +1743,11 @@
           </div>
           <span class="field-hint">전화번호 맨 뒤 숫자 4자리만 적어 주세요. 본인 확인에만 사용해요.</span>
         </div>
+      </div>
+      <!-- v43: 소득 유형 / 거주 형태 바로 바꾸기 (1단계·2단계 선택 화면으로 이동) -->
+      <div class="hero-switch-row">
+        <button type="button" class="hero-switch-btn" id="switch-type-btn">소득 유형 바꾸기</button>
+        <button type="button" class="hero-switch-btn" id="switch-housing-btn">거주 형태 바꾸기</button>
       </div>
     </div>
 
@@ -1764,6 +1820,8 @@
       <span class="office-call-label">→ 사무실 전화 02-6953-7972 <span class="office-call-nowrap">(3번)</span></span>
     </span>
   </a>
+  <!-- v43: 제출 목록 맨 아래 — 이전 단계(거주 형태 선택)로 돌아가기 -->
+  <button type="button" class="back-btn bottom-back-btn" id="home-back-housing"><span class="back-arrow" aria-hidden="true">‹</span> 거주 형태 다시 선택</button>
   </div><!-- /home-view -->
 
   <!-- ===================== 단일 서류 사진 업로드 ===================== -->
@@ -1792,68 +1850,81 @@
     <button type="button" class="primary-btn" id="doc-submit">제출하기</button>
     <button type="button" class="lease-link-btn hidden" id="doc-lease-link">
       <span id="doc-lease-link-lead">본인 명의 전·월세가 아니신가요?</span>
-      <strong>→ 무상임대 확인서 작성하기</strong>
+      <strong>→ 무상거주사실 확인서 작성하기</strong>
     </button>
+    <button type="button" class="back-btn bottom-back-btn" data-back><span class="back-arrow" aria-hidden="true">‹</span> 제출 목록으로 돌아가기</button>
   </section>
 
-  <!-- ===================== 2. 무상임대확인서 ===================== -->
+  <!-- ===================== 2. 무상거주사실 확인서 (v43 개편) ===================== -->
   <section id="panel-lease" class="panel">
     <div class="step-top">
       <button type="button" class="back-btn" data-back><span class="back-arrow" aria-hidden="true">‹</span> 제출 목록으로 돌아가기</button>
-      <h2 class="step-title">🏠 무상임대 확인서</h2>
+      <h2 class="step-title">🏠 무상거주사실 확인서</h2>
     </div>
-    <div class="lease-only-note">본인 명의 전·월세가 아닌 경우에만 작성해 주세요.</div>
+    <div class="lease-safe-banner" role="note">
+      <span class="lease-safe-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 5 6v5.4c0 4.3 2.9 7.4 7 9.4 4.1-2 7-5.1 7-9.4V6l-7-2.8z"/><path d="m8.6 11.8 2.3 2.3 4.4-4.6"/></svg></span>
+      <p class="lease-safe-text">임대인 또는 소유자에게 <strong>연락가지 않습니다.</strong></p>
+    </div>
     <div class="card">
-      <h2 class="card-title">1. 건물의 표시</h2>
+      <h2 class="card-title">1. 무상거주자(신청인) 인적사항</h2>
       <div class="field">
-        <label for="b-addr">소재지</label>
+        <label for="t-name">신청인 성명 <span class="tag req">필수</span></label>
+        <input id="t-name" type="text" placeholder="예: 홍길동" maxlength="30" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="t-rrn">주민등록번호 <span class="tag opt">선택</span></label>
+        <input id="t-rrn" type="text" inputmode="numeric" placeholder="000000-0000000" maxlength="14">
+        <span class="field-hint">완성된 PDF에만 적히고, 메일로는 보내지 않아요.</span>
+      </div>
+      <div class="field">
+        <label for="t-phone">연락처 <span class="tag opt">선택</span></label>
+        <input id="t-phone" type="tel" inputmode="tel" placeholder="010-0000-0000" maxlength="15">
+      </div>
+      <div class="field">
+        <label for="b-addr">무상거주지 주소 <span class="tag req">필수</span></label>
         <input id="b-addr" type="text" placeholder="예: 서울특별시 노원구 상계동 000-0, 101동 204호">
       </div>
     </div>
 
     <div class="card">
-      <h2 class="card-title">2. 무상임대 기간</h2>
-      <div class="row-2">
-        <div class="field">
-          <label for="p-start">시작일</label>
+      <h2 class="card-title">2. 거주기간</h2>
+      <div class="field">
+        <label for="p-start">거주 시작일</label>
+        <div class="lease-period-row">
           <input id="p-start" type="date">
-        </div>
-        <div class="field">
-          <label for="p-end">종료일</label>
-          <input id="p-end" type="date">
+          <span class="lease-period-tilde" aria-hidden="true">~</span>
+          <span class="lease-now-box" id="lease-period-now">현재</span>
         </div>
       </div>
     </div>
 
     <div class="card">
-      <div class="card-head">
-        <h2 class="card-title">3. 임대인 (집주인·배우자 등)</h2>
-        <button type="button" class="chip-btn" id="copy-l-addr">소재지와 같음</button>
-      </div>
+      <h2 class="card-title">3. 건물 소유자 또는 임차인</h2>
       <div class="field">
-        <label for="l-addr">주소</label>
-        <input id="l-addr" type="text" placeholder="임대인 주소 입력">
+        <label for="l-name">임대인 또는 소유자 성명 <span class="tag req">필수</span></label>
+        <input id="l-name" type="text" placeholder="예: 홍길동" maxlength="30">
       </div>
       <div class="row-2">
         <div class="field">
-          <label for="l-name">성명</label>
-          <input id="l-name" type="text" placeholder="예: 홍길동">
+          <label for="l-phone">전화번호</label>
+          <input id="l-phone" type="tel" inputmode="tel" placeholder="010-0000-0000" maxlength="15">
         </div>
         <div class="field">
-          <label for="l-phone">전화번호</label>
-          <input id="l-phone" type="tel" inputmode="tel" placeholder="010-0000-0000">
+          <label for="l-rel">신청인과의 관계</label>
+          <input id="l-rel" type="text" placeholder="예: 부" maxlength="20">
         </div>
       </div>
       <div class="field">
         <label for="l-rrn">주민등록번호 <span class="tag opt">선택</span></label>
-        <input id="l-rrn" type="text" inputmode="numeric" placeholder="예: 000000-0000000">
-        <span class="field-hint">완성된 PDF에만 적히고, 메일로는 보내지 않아요.</span>
+        <input id="l-rrn" type="text" inputmode="numeric" placeholder="000000-0000000" maxlength="14">
+        <span class="field-hint">*무상거주사실확인서 작성 이외에는 사용되지 않습니다.</span>
       </div>
       <div class="field">
         <div class="sig-actions">
           <label>임대인 서명 (인)</label>
           <button type="button" class="chip-btn" id="clear-landlord">지우기</button>
         </div>
+        <p class="sig-helper" id="sig-landlord-helper">임대인 또는 소유자분 성함으로 서명해주세요.</p>
         <div class="sig-box">
           <canvas id="sig-landlord"></canvas>
           <div class="sig-hint" id="hint-landlord">여기에 손가락으로 서명해 주세요</div>
@@ -1862,44 +1933,8 @@
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-head">
-        <h2 class="card-title">4. 임차인 (신청인 본인)</h2>
-        <button type="button" class="chip-btn" id="copy-t-addr">소재지와 같음</button>
-      </div>
-      <div class="field">
-        <label for="t-addr">주소</label>
-        <input id="t-addr" type="text" placeholder="임차인 주소 입력">
-      </div>
-      <div class="row-2">
-        <div class="field">
-          <label for="t-name">성명</label>
-          <input id="t-name" type="text" placeholder="예: 홍길동">
-        </div>
-        <div class="field">
-          <label for="t-phone">전화번호</label>
-          <input id="t-phone" type="tel" inputmode="tel" placeholder="010-0000-0000">
-        </div>
-      </div>
-      <div class="field">
-        <label for="t-rrn">주민등록번호 <span class="tag opt">선택</span></label>
-        <input id="t-rrn" type="text" inputmode="numeric" placeholder="예: 000000-0000000">
-        <span class="field-hint">완성된 PDF에만 적히고, 메일로는 보내지 않아요.</span>
-      </div>
-      <div class="field">
-        <div class="sig-actions">
-          <label>임차인 서명 (인)</label>
-          <button type="button" class="chip-btn" id="clear-tenant">지우기</button>
-        </div>
-        <div class="sig-box">
-          <canvas id="sig-tenant"></canvas>
-          <div class="sig-hint" id="hint-tenant">여기에 손가락으로 서명해 주세요</div>
-        </div>
-        <span class="sig-status" id="status-tenant">서명 전</span>
-      </div>
-    </div>
-
-    <button type="button" class="primary-btn" id="lease-submit">무상임대확인서 제출하기</button>
+    <button type="button" class="primary-btn" id="lease-submit">무상거주사실 확인서 제출하기</button>
+    <button type="button" class="back-btn bottom-back-btn" data-back><span class="back-arrow" aria-hidden="true">‹</span> 제출 목록으로 돌아가기</button>
   </section>
 
   <!-- ===================== 3. 간편 이력서 ===================== -->
@@ -1940,6 +1975,7 @@
     </div>
 
     <button type="button" class="primary-btn" id="resume-submit">이력서 제출하기</button>
+    <button type="button" class="back-btn bottom-back-btn" data-back><span class="back-arrow" aria-hidden="true">‹</span> 제출 목록으로 돌아가기</button>
   </section>
 
   <!-- ===================== v33: 사업자 최근 1년 매출·지출 현황 ===================== -->
@@ -2018,6 +2054,7 @@
     </div><!-- /bs-main -->
 
     <button type="button" class="primary-btn" id="biz-sales-submit">제출하기</button>
+    <button type="button" class="back-btn bottom-back-btn" data-back><span class="back-arrow" aria-hidden="true">‹</span> 제출 목록으로 돌아가기</button>
   </section>
 
   <!-- ===================== 5. 보험 전화 (해지예상환급금증명서) ===================== -->
@@ -2079,6 +2116,7 @@
       </div>
       <p class="faq-note">※ 실효·효력상실·자동차보험·운전자보험은 제외 / 휴면·환급금 0원은 포함</p>
     </div>
+    <button type="button" class="back-btn bottom-back-btn" data-back><span class="back-arrow" aria-hidden="true">‹</span> 제출 목록으로 돌아가기</button>
   </section>
 
   <!-- ===================== 6. 채권사 추심 전화 대응 ===================== -->
@@ -2159,6 +2197,7 @@
         <span class="collect-call-ext">연결 후 3번</span>
       </a>
     </div>
+    <button type="button" class="back-btn bottom-back-btn" data-back><span class="back-arrow" aria-hidden="true">‹</span> 제출 목록으로 돌아가기</button>
   </section>
 
   <!-- ===================== 제출 완료 화면 ===================== -->
@@ -2304,7 +2343,7 @@
   var CHECK_ITEMS = {
     biz_reg: { title: '사업자등록증', sub: '사업자등록증 전체가 잘 보이게' },
     bank: { title: '통장사본', sub: '대출·자동이체 없는 곳 · 신협·수협·새마을금고·농축협 추천' },
-    housing: { title: '임대차계약서 (또는 무상임대)', bizTitle: '임대차계약서 (사업장·거주지 / 또는 무상임대)', sub: '전·월세가 아니면 무상임대 확인서로' },
+    housing: { title: '임대차계약서 (또는 무상거주사실 확인서)', bizTitle: '임대차계약서 (사업장·거주지 / 또는 무상거주사실 확인서)', sub: '전·월세가 아니면 무상거주사실 확인서로' },
     employ: { title: '재직증명서', sub: '회사 직인이 보이게 사진 찍어 주세요' },
     pay: { title: '급여명세서·거래내역서', sub: '급여명세서 또는 급여 입금 거래내역서 (최근 1년치)' },
     resume: { title: '이력서', sub: '전 직장 · 현 직장 정보만 간단히' },
@@ -2510,6 +2549,9 @@
   var hasHousingParam = false;   /* URL에 ?housing=lease|free|own 이 있으면 true (거주 형태 질문 화면 안 씀) */
   var housingChoice = '';        /* 공용 링크에서 고른 거주 형태: lease | free | own */
   var housingSelectMode = false; /* 공용 링크에서 거주 형태 선택 화면을 보여야 하면 true */
+  /* v43: 홈의 '소득 유형 바꾸기'·'거주 형태 바꾸기'로 들어온 선택 화면은 뒤로가기 시 홈으로 */
+  var typeReturnToHome = false;
+  var housingReturnToHome = false;
   var HOUSING_KEY = 'dl_secondary_housing_v17';
   var HOUSING_TYPES = { lease: '본인 명의 전·월세', own: '본인 소유', free: '가족·지인 집 거주', dorm: '사택·기숙사 거주' };
   var HOUSING_SHORT = { lease: '전·월세', own: '자가', free: '가족·지인 집', dorm: '사택·기숙사' };
@@ -2526,9 +2568,9 @@
   /* v32: 초단순 첫 화면(로그인) — 저장된 신청인 정보가 없을 때만 true. 유효한 신청인이 있으면 false. */
   var loginMode = true;
 
+  /* v43: 무상거주사실 확인서는 임대인(소유자·임차인) 서명 한 개만 받는다 */
   var sigState = {
-    landlord: { hasInk: false, drawing: false, dataUrl: '' },
-    tenant: { hasInk: false, drawing: false, dataUrl: '' }
+    landlord: { hasInk: false, drawing: false, dataUrl: '' }
   };
 
   /* 보험사 고객센터 전화번호 (2026-12 기준 각 보험사 공식 고객센터 안내 확인값)
@@ -2939,6 +2981,7 @@
     if (!a.name || !/^\d{4}$/.test(a.phone4)) return;
     ownerInfo = { ownerName: nm, ownerRelation: rel };
     saveOwnerFor(a, ownerInfo);
+    housingReturnToHome = false;
     applyHousingChoice('free', true);
     closeOwnerPanel();
     renderHomeState();
@@ -2996,6 +3039,7 @@
     loginMode = false;
     if (completedKeyFor(a) !== activeCompletedKey) loadCompletedFor(a);
     applyTypeChoice(choice, true);
+    typeReturnToHome = false;
     if (!hasHousingParam) {
       var savedHousing = loadHousingChoiceFor(a);
       if (savedHousing) {
@@ -3024,14 +3068,56 @@
     if (!a.name || !/^\d{4}$/.test(a.phone4)) return;
     if (choice === 'free') { openOwnerPanel(); return; }
     closeOwnerPanel();
+    housingReturnToHome = false;
     applyHousingChoice(choice, true);
     renderHomeState();
     switchView('home');
     toast(HOUSING_CHOICES[choice].start);
   }
 
+  /* v43: 히어로 카드의 '소득 유형 바꾸기' — 1단계 유형 선택 화면으로 바로 */
+  function goTypeSelect() {
+    var a = readApplicant();
+    if (!a.name || !/^\d{4}$/.test(a.phone4)) return;
+    hasTypeParam = false;
+    hasHousingParam = false;
+    closeOwnerPanel();
+    housingSelectMode = false;
+    typeSelectMode = true;
+    typeReturnToHome = true;
+    housingReturnToHome = false;
+    applicantState.collapsed = true;
+    renderHomeState();
+    switchView('home');
+  }
+
+  /* v43: 히어로 카드의 '거주 형태 바꾸기' · 제출 목록 맨 아래 '거주 형태 다시 선택' — 2단계 거주 형태 선택 화면으로 */
+  function goHousingSelect() {
+    var a = readApplicant();
+    if (!a.name || !/^\d{4}$/.test(a.phone4)) return;
+    hasTypeParam = false;
+    hasHousingParam = false;
+    closeOwnerPanel();
+    typeSelectMode = false;
+    typeReturnToHome = false;
+    housingChoice = '';
+    housingSelectMode = true;
+    housingReturnToHome = true;
+    applicantState.collapsed = true;
+    renderHomeState();
+    switchView('home');
+  }
+
   /* 거주 형태 선택 화면 → ‹ 뒤로가기 (유형 선택 화면으로 되돌아가기 · 이전 유형 선택 저장값은 지운다) */
   function backToTypeFromHousing() {
+    /* v43: 홈에서 '거주 형태 바꾸기'로 들어온 경우에는 홈으로만 돌아간다 */
+    if (housingReturnToHome) {
+      housingReturnToHome = false;
+      housingSelectMode = false;
+      renderHomeState();
+      switchView('home');
+      return;
+    }
     var a = readApplicant();
     if (!a.name || !/^\d{4}$/.test(a.phone4)) return;
     try {
@@ -3048,6 +3134,14 @@
 
   /* 유형 선택 화면 → ‹ 뒤로가기 (로그인 화면으로 복귀, 입력값 유지) */
   function backToLoginFromType() {
+    /* v43: 홈에서 '소득 유형 바꾸기'로 들어온 경우에는 홈으로만 돌아간다 */
+    if (typeReturnToHome) {
+      typeReturnToHome = false;
+      typeSelectMode = false;
+      renderHomeState();
+      switchView('home');
+      return;
+    }
     var a = readApplicant();
     if ($('login-name') && a.name) $('login-name').value = a.name;
     if ($('login-phone4') && a.phone4) $('login-phone4').value = a.phone4;
@@ -3285,7 +3379,7 @@
           itemTitle = '임대차계약서 또는 등기부등본';
           itemSub = (ownerInfo && ownerInfo.ownerName)
             ? ('계약자 ' + ownerInfo.ownerName + (ownerInfo.ownerRelation ? '(' + ownerInfo.ownerRelation + ')' : ''))
-            : '가족·타인 명의 거주 · 계약서 없으면 무상임대 확인서로';
+            : '가족·타인 명의 거주 · 계약서 없으면 무상거주사실 확인서로';
         } else if (housingType === 'dorm') {
           itemTitle = '임대차계약서';
           itemSub = '사택·기숙사 계약서 또는 입주확인서 (해당 시 제출)';
@@ -3383,7 +3477,8 @@
     if (fab) fab.classList.toggle('hidden', view !== 'home');
     if (typeof closeSearchDropdowns === 'function') closeSearchDropdowns();
     if (view === 'lease') {
-      requestAnimationFrame(function () { resizeCanvas('landlord'); resizeCanvas('tenant'); });
+      fillLeaseForm();
+      requestAnimationFrame(function () { resizeCanvas('landlord'); });
     }
     if (view === 'home') renderHomeState();
     window.scrollTo(0, 0);
@@ -3416,7 +3511,7 @@
       docTitle = '임대차계약서 또는 등기부등본';
       docNotice = '<div class="photo-notice" role="note">'
         + '<p class="photo-notice-title">임대차계약서 또는 등기부등본을 올려 주세요</p>'
-        + '<p class="photo-notice-desc">주소·계약자·기간(또는 소유자) 부분이 잘 보이면 돼요. 계약서가 없으면 아래 ‘무상임대 확인서 작성하기’로 작성해 주세요.</p>'
+        + '<p class="photo-notice-desc">주소·계약자·기간(또는 소유자) 부분이 잘 보이면 돼요. 계약서가 없으면 아래 ‘무상거주사실 확인서 작성하기’로 작성해 주세요.</p>'
         + '</div>';
     }
     docState.displayTitle = docTitle;
@@ -3925,34 +4020,55 @@
   }
 
   /* ---------------------------------------------------------------
-   * 2. 무상임대확인서
+   * 2. 무상거주사실 확인서 (v43 개편)
+   *    - 1. 무상거주자(신청인) 인적사항 / 2. 거주기간(시작일 ~ 현재) / 3. 건물 소유자 또는 임차인
+   *    - 서명은 임대인(소유자·임차인) 한 개만 받는다. 임차인 서명 칸은 삭제.
    * --------------------------------------------------------------- */
-  function copyAddr(targetId) {
-    var src = v('b-addr');
-    if (!src) { toast('먼저 건물 소재지를 입력해 주세요'); scrollToEl($('b-addr')); return; }
-    $(targetId).value = src;
-    toast('소재지를 그대로 옮겼어요');
+  var leasePrefill = { tName: '', lName: '', lRel: '' };
+
+  /* 신청인 성명 · 가족·지인 집 계약자(성명·관계) 자동 채움 (이미 손댄 값은 덮지 않는다) */
+  function fillLeaseForm() {
+    var a = readApplicant();
+    var tEl = $('t-name');
+    if (tEl && a.name && (!tEl.value.trim() || tEl.value.trim() === leasePrefill.tName)) {
+      tEl.value = a.name;
+      leasePrefill.tName = a.name;
+    }
+    var own = ownerInfo || loadOwnerFor(a) || {};
+    var nEl = $('l-name'), rEl = $('l-rel');
+    if (nEl && own.ownerName && (!nEl.value.trim() || nEl.value.trim() === leasePrefill.lName)) {
+      nEl.value = own.ownerName;
+      leasePrefill.lName = own.ownerName;
+    }
+    if (rEl && own.ownerRelation && (!rEl.value.trim() || rEl.value.trim() === leasePrefill.lRel)) {
+      rEl.value = own.ownerRelation;
+      leasePrefill.lRel = own.ownerRelation;
+    }
   }
 
   function submitLease() {
     var a = requireApplicant();
     if (!a) return;
-    if (!v('b-addr')) { warnField('b-addr', '건물 소재지를 입력해 주세요'); return; }
-    if (!v('p-start') || !v('p-end')) { warnField('p-start', '무상임대 기간의 시작일과 종료일을 입력해 주세요'); return; }
-    if (!v('l-name')) { warnField('l-name', '임대인 성명을 입력해 주세요'); return; }
     if (!v('t-name')) $('t-name').value = a.name;
+    if (!v('t-name')) { warnField('t-name', '신청인 성명을 입력해 주세요'); return; }
+    if (!v('b-addr')) { warnField('b-addr', '무상거주지 주소를 입력해 주세요'); return; }
+    if (!v('p-start')) { warnField('p-start', '거주 시작일을 입력해 주세요'); return; }
+    if (!v('l-name')) { warnField('l-name', '임대인 또는 소유자 성명을 입력해 주세요'); return; }
     if (!sigState.landlord.hasInk) { toast('임대인 서명을 해주세요'); scrollToEl($('sig-landlord')); return; }
-    if (!sigState.tenant.hasInk) { toast('임차인 서명을 해주세요'); scrollToEl($('sig-tenant')); return; }
 
     var payload = {
       name: a.name,
       phone4: a.phone4,
+      tName: v('t-name'),
+      tRrn: v('t-rrn'),
+      tPhone: v('t-phone'),
       bAddr: v('b-addr'),
-      pStart: v('p-start'), pEnd: v('p-end'),
-      lAddr: v('l-addr'), lName: v('l-name'), lPhone: v('l-phone'), lRrn: v('l-rrn'),
-      lSig: sigState.landlord.dataUrl,
-      tAddr: v('t-addr'), tName: v('t-name'), tPhone: v('t-phone'), tRrn: v('t-rrn'),
-      tSig: sigState.tenant.dataUrl
+      pStart: v('p-start'),
+      lName: v('l-name'),
+      lPhone: v('l-phone'),
+      lRel: v('l-rel'),
+      lRrn: v('l-rrn'),
+      lSig: sigState.landlord.dataUrl
     };
     var btn = $('lease-submit');
     lockBtn(btn, '전송 중...');
@@ -3963,8 +4079,7 @@
           $('l-rrn').value = '';
           $('t-rrn').value = '';
           clearSig('landlord');
-          clearSig('tenant');
-          showSuccess('무상임대확인서가 더엘법무사사무소로 안전하게 전달되었습니다.', res.fileName, 'housing', 'lease');
+          showSuccess('무상거주사실 확인서가 더엘법무사사무소로 안전하게 전달되었습니다.', res.fileName, 'housing', 'lease');
         } else {
           toast('제출에 실패했어요. 잠시 후 다시 시도해 주세요');
         }
@@ -4600,10 +4715,15 @@
     toggleBizNa();
     renderBizSalesTotals();
 
-    $('copy-l-addr').addEventListener('click', function () { copyAddr('l-addr'); });
-    $('copy-t-addr').addEventListener('click', function () { copyAddr('t-addr'); });
     $('clear-landlord').addEventListener('click', function () { clearSig('landlord'); });
-    $('clear-tenant').addEventListener('click', function () { clearSig('tenant'); });
+    /* v43: 수정 패널 안 — 소득 유형 / 거주 형태 바꾸기 · 히어로의 요약 문구(hero-meta)를 눌러도 수정 패널 열림 */
+    $('switch-type-btn').addEventListener('click', goTypeSelect);
+    $('switch-housing-btn').addEventListener('click', goHousingSelect);
+    $('home-back-housing').addEventListener('click', goHousingSelect);
+    $('hero-meta').addEventListener('click', function () { expandApplicant(); });
+    $('hero-meta').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); expandApplicant(); }
+    });
 
     $('add-job').addEventListener('click', addPrevJob);
     $('prev-jobs').querySelector('.del-btn').addEventListener('click', function () { removePrevJob(this); });
@@ -4633,7 +4753,7 @@
     });
 
     window.addEventListener('resize', function () {
-      if (currentView === 'lease') { resizeCanvas('landlord'); resizeCanvas('tenant'); }
+      if (currentView === 'lease') { resizeCanvas('landlord'); }
     });
 
     $('ins-search').addEventListener('input', function () { renderInsResults(); renderInsBar(); renderInsDropdown(); });
@@ -4655,9 +4775,7 @@
     renderHomeState();
 
     bindSig('landlord');
-    bindSig('tenant');
     resizeCanvas('landlord');
-    resizeCanvas('tenant');
   }
 
   init();
