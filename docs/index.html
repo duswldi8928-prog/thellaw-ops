@@ -49,7 +49,7 @@
     word-break: keep-all;
     overflow-wrap: break-word;
     -webkit-tap-highlight-color: transparent;
-    padding: 18px 16px calc(46px + env(safe-area-inset-bottom));
+    padding: 18px 16px calc(118px + env(safe-area-inset-bottom));
     font-size: 16px;
     line-height: 1.5;
   }
@@ -1071,9 +1071,6 @@
   .login-call-ico { width: 18px; height: 18px; display: inline-flex; color: #0D3B54; }
   .login-call-ico svg { width: 18px; height: 18px; display: block; }
   .login-call-num { font-size: 19px; font-weight: 800; color: #0D3B54; letter-spacing: -0.01em; line-height: 1.35; }
-  .login-collect { appearance: none; border: 0; border-top: 1px solid var(--line-soft); background: #FFFFFF; color: #0D3B54; font: inherit; font-size: 13.5px; font-weight: 700; min-height: 42px; padding: 7px 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; }
-  .login-collect:active { background: #F1F6FB; }
-  .login-collect-chev { font-size: 18px; line-height: 1; color: #55738B; margin-top: -2px; }
 
   /* ===== v35: 공용 링크 유형 선택 화면 (URL에 ?type= 없을 때만 · 60대용 네이비·화이트 2×2 큰 버튼) ===== */
   .type-view { display: flex; flex-direction: column; gap: 12px; }
@@ -1241,6 +1238,55 @@
   .bs-item-row.single .bs-item-del { visibility: hidden; pointer-events: none; }
   #bs-items-wrap.off { opacity: 0.42; pointer-events: none; }
   #bs-item-add:disabled { opacity: 0.45; }
+
+  /* ===== v40: 유형 선택 화면 문구·카드 보강 ===== */
+  .login-title.type-title { font-size: 23px; line-height: 1.32; letter-spacing: -0.04em; }
+  .type-choice { min-height: 150px; padding: 14px 6px 13px; gap: 4px; }
+  .type-choice-label { font-size: 18px; letter-spacing: -0.04em; line-height: 1.25; }
+  .type-choice-sub { white-space: normal; word-break: keep-all; font-size: 12px; line-height: 1.4; text-wrap: balance; }
+
+  /* ===== v40: 채권자 추심전화 응대방법 — 우측 플로팅 버튼 ===== */
+  .collect-fab {
+    appearance: none;
+    position: fixed;
+    right: 12px;
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 4px;
+    margin: 0;
+    border: 0;
+    border-radius: 20px;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .collect-fab-ico {
+    width: 44px; height: 44px; border-radius: 999px;
+    display: flex; align-items: center; justify-content: center;
+    background: #FFD43B; color: #0D3B54;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 6px 16px rgba(13, 59, 84, 0.26);
+    transition: transform 120ms ease-out;
+  }
+  .collect-fab-ico svg { width: 21px; height: 21px; display: block; }
+  .collect-fab-badge {
+    display: inline-flex; align-items: center; gap: 2px;
+    padding: 6px 10px; border-radius: 999px;
+    background: #0D3B54; color: #FFFFFF;
+    font-size: 11.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(13, 59, 84, 0.26);
+  }
+  .collect-fab-chev { font-size: 14px; line-height: 1; margin-top: -2px; color: #9DBBD2; }
+  .collect-fab:active .collect-fab-ico { transform: scale(0.93); }
+  .collect-fab:active .collect-fab-badge { background: #0A3046; }
+  @media (min-width: 1100px) {
+    .collect-fab { right: calc((100vw - 720px) / 2 - 128px); bottom: 40px; }
+  }
 </style>
 </head>
 <body>
@@ -1272,7 +1318,6 @@
         <span class="login-call-title"><span class="login-call-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.8h3l1.5 3.7-1.9 1.4a12.5 12.5 0 0 0 5.9 5.9l1.4-1.9 3.7 1.5v3a1.8 1.8 0 0 1-2 1.8A16.5 16.5 0 0 1 4.8 5.8a1.8 1.8 0 0 1 1.8-2z"/></svg></span>이용이 어려우신가요?</span>
         <span class="login-call-num">02-6953-7972 (3번)</span>
       </a>
-      <button type="button" class="login-collect" id="login-collection">채권자 추심전화 응대방법 <span class="login-collect-chev" aria-hidden="true">›</span></button>
     </div>
   </section>
 
@@ -1280,39 +1325,38 @@
   <section id="type-view" class="type-view" aria-label="고객 유형 선택">
     <div class="login-panel">
       <p class="login-brand">더엘법무사사무소</p>
-      <h1 class="login-title">어떤 유형이신가요?</h1>
-      <p class="login-sub">고객님께 해당하는 유형을<br>하나만 눌러 주세요.</p>
+      <h1 class="login-title type-title">현재 어떤 형태로 <br>소득이 발생하고 계신가요?</h1>
+      <p class="login-sub">하나만 선택 해주세요.</p>
       <p class="type-who" id="type-who"></p>
       <div class="type-grid" role="group" aria-label="유형 선택 버튼">
         <button type="button" class="type-choice" data-choice="emp" id="type-choice-emp">
           <span class="type-choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2.6"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5"/><path d="M3.5 12.6h17"/><path d="M10.6 12.6v1.6h2.8v-1.6"/></svg></span>
           <span class="type-choice-label">직장인</span>
-          <span class="type-choice-sub">회사에 다니고 있어요</span>
+          <span class="type-choice-sub">4대 보험 가입 / 급여소득자</span>
         </button>
         <button type="button" class="type-choice" data-choice="biz" id="type-choice-biz">
           <span class="type-choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.6 5.8 4.5h12.4L20 9.6"/><path d="M5.2 9.6v9.6a1.2 1.2 0 0 0 1.2 1.2h11.2a1.2 1.2 0 0 0 1.2-1.2V9.6"/><path d="M9.5 20.4v-4.6h5v4.6"/></svg></span>
-          <span class="type-choice-label">사업자</span>
-          <span class="type-choice-sub">사업을 하고 있어요</span>
+          <span class="type-choice-label">개인·법인 사업자</span>
+          <span class="type-choice-sub">사업자등록증 보유</span>
         </button>
         <button type="button" class="type-choice" data-choice="freelance" id="type-choice-freelance">
           <span class="type-choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.8" y="5" width="14.4" height="10" rx="2"/><path d="M3 18.5h18l-1.7-3.5H4.7z"/></svg></span>
           <span class="type-choice-label">프리랜서</span>
-          <span class="type-choice-sub">프리랜서로 일해요</span>
+          <span class="type-choice-sub">3.3% 원천징수 / 알바·특수고용직</span>
         </button>
         <button type="button" class="type-choice" data-choice="none" id="type-choice-none">
           <span class="type-choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.9-3.5 3.6-5.6 7.2-5.6s6.3 2.1 7.2 5.6"/></svg></span>
-          <span class="type-choice-label">무직</span>
-          <span class="type-choice-sub">일하고 있지 않아요</span>
+          <span class="type-choice-label">무직·주부</span>
+          <span class="type-choice-sub">현재 고정 소득 없음</span>
         </button>
       </div>
-      <button type="button" class="type-back-btn" id="type-back"><span aria-hidden="true">‹</span> 이름 다시 입력하기</button>
+      <button type="button" class="type-back-btn" id="type-back"><span aria-hidden="true">‹</span> 뒤로가기</button>
     </div>
     <div class="login-help">
       <a class="login-call" id="type-call" href="tel:0269537972" target="_top">
         <span class="login-call-title"><span class="login-call-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.8h3l1.5 3.7-1.9 1.4a12.5 12.5 0 0 0 5.9 5.9l1.4-1.9 3.7 1.5v3a1.8 1.8 0 0 1-2 1.8A16.5 16.5 0 0 1 4.8 5.8a1.8 1.8 0 0 1 1.8-2z"/></svg></span>이용이 어려우신가요?</span>
         <span class="login-call-num">02-6953-7972 (3번)</span>
       </a>
-      <button type="button" class="login-collect" id="type-collection">채권자 추심전화 응대방법 <span class="login-collect-chev" aria-hidden="true">›</span></button>
     </div>
   </section>
 
@@ -1356,7 +1400,6 @@
         <span class="login-call-title"><span class="login-call-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.8h3l1.5 3.7-1.9 1.4a12.5 12.5 0 0 0 5.9 5.9l1.4-1.9 3.7 1.5v3a1.8 1.8 0 0 1-2 1.8A16.5 16.5 0 0 1 4.8 5.8a1.8 1.8 0 0 1 1.8-2z"/></svg></span>이용이 어려우신가요?</span>
         <span class="login-call-num">02-6953-7972 (3번)</span>
       </a>
-      <button type="button" class="login-collect" id="housing-collection">채권자 추심전화 응대방법 <span class="login-collect-chev" aria-hidden="true">›</span></button>
     </div>
   </section>
 
@@ -1892,6 +1935,12 @@
   </section>
 </div>
 
+<!-- v40: 채권자 추심전화 응대방법 — 우측 플로팅 버튼 -->
+<button type="button" class="collect-fab" id="collect-fab" aria-label="채권자 추심전화 응대방법 보기">
+  <span class="collect-fab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.8h3l1.5 3.7-1.9 1.4a12.5 12.5 0 0 0 5.9 5.9l1.4-1.9 3.7 1.5v3a1.8 1.8 0 0 1-2 1.8A16.5 16.5 0 0 1 4.8 5.8a1.8 1.8 0 0 1 1.8-2z"/></svg></span>
+  <span class="collect-fab-badge">채권추심 대처법 <span class="collect-fab-chev" aria-hidden="true">›</span></span>
+</button>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -2074,10 +2123,10 @@
   var TYPE_KEY = 'dl_secondary_type_v12';
   /* v35: 공용 링크(URL에 ?type= 없음) 전용 유형 선택 — 이름+뒤4자리 기준으로 localStorage에 기억 */
   var TYPE_CHOICES = {
-    emp: { label: '직장인', type: 'emp', sub: '회사에 다니고 있어요', start: '직장인으로 시작합니다' },
-    biz: { label: '사업자', type: 'biz', sub: '사업을 하고 있어요', start: '사업자로 시작합니다' },
-    freelance: { label: '프리랜서', type: 'biz', sub: '프리랜서로 일해요', start: '프리랜서로 시작합니다' },
-    none: { label: '무직', type: 'none', sub: '일하고 있지 않아요', start: '무직으로 시작합니다' }
+    emp: { label: '직장인', type: 'emp', sub: '4대 보험 가입 / 급여소득자', start: '직장인으로 시작합니다' },
+    biz: { label: '개인·법인 사업자', type: 'biz', sub: '사업자등록증 보유', start: '개인·법인 사업자로 시작합니다' },
+    freelance: { label: '프리랜서', type: 'biz', sub: '3.3% 원천징수 / 알바·특수고용직', start: '프리랜서로 시작합니다' },
+    none: { label: '무직·주부', type: 'none', sub: '현재 고정 소득 없음', start: '무직·주부로 시작합니다' }
   };
   var TYPE_CHOICE_KEY = 'dl_secondary_type_v35_';
   var hasTypeParam = false;   /* URL에 ?type=emp|biz|none 이 있으면 true (직접 링크 — 유형 선택 화면 안 씀) */
@@ -2193,7 +2242,7 @@
   function typeLabelOf(t) {
     /* v35: 공용 링크에서 고른 유형은 그 표시명(직장인/사업자/프리랜서/무직) 그대로 */
     if (!hasTypeParam && typeChoice && TYPE_CHOICES[typeChoice]) return TYPE_CHOICES[typeChoice].label;
-    var map = { emp: '직장인', biz: '사업자', none: '무직자' };
+    var map = { emp: '직장인', biz: '개인·법인 사업자', none: '무직·주부' };
     return map[t] || '직장인';
   }
 
@@ -2521,7 +2570,7 @@
     switchView('home');
   }
 
-  /* 유형 선택 화면 → ‹ 이름 다시 입력하기 (로그인 화면으로 복귀, 입력값 유지) */
+  /* 유형 선택 화면 → ‹ 뒤로가기 (로그인 화면으로 복귀, 입력값 유지) */
   function backToLoginFromType() {
     var a = readApplicant();
     if ($('login-name') && a.name) $('login-name').value = a.name;
@@ -2727,6 +2776,8 @@
     home.classList.toggle('type-mode', typeMode);
     var housingMode = !loginMode && !typeMode && housingSelectMode && !hasTypeParam;
     home.classList.toggle('housing-mode', housingMode);
+    var fab = $('collect-fab');
+    if (fab) fab.classList.toggle('hidden', !(loginMode || typeMode || housingMode));
     renderTypeView();
     renderHousingView();
   }
@@ -2836,6 +2887,8 @@
     if (ss) ss.classList.toggle('active', view === 'success');
     var cs = $('complete-success');
     if (cs) cs.classList.toggle('active', view === 'complete');
+    var fab = $('collect-fab');
+    if (fab) fab.classList.toggle('hidden', view !== 'home');
     if (typeof closeSearchDropdowns === 'function') closeSearchDropdowns();
     if (view === 'lease') {
       requestAnimationFrame(function () { resizeCanvas('landlord'); resizeCanvas('tenant'); });
@@ -3671,19 +3724,17 @@
 
     /* v32: 초단순 첫 화면 — 성함 + 휴대폰 번호 뒤 4자리 → 서류 제출 시작하기 */
     $('login-start').addEventListener('click', submitLogin);
-    $('login-collection').addEventListener('click', function () { switchView('collection'); });
+    $('collect-fab').addEventListener('click', function () { switchView('collection'); });
     /* v35: 공용 링크 유형 선택 — 직장인 / 사업자 / 프리랜서 / 무직 */
     Array.prototype.slice.call(document.querySelectorAll('.type-choice')).forEach(function (btn) {
       btn.addEventListener('click', function () { chooseTypeFromScreen(btn.getAttribute('data-choice')); });
     });
     $('type-back').addEventListener('click', backToLoginFromType);
-    $('type-collection').addEventListener('click', function () { switchView('collection'); });
     /* v36: 공용 링크 거주 형태 선택 — 전·월세 / 가족·지인 집(무상거주) / 내 집(자가) */
     Array.prototype.slice.call(document.querySelectorAll('.housing-choice')).forEach(function (btn) {
       btn.addEventListener('click', function () { chooseHousingFromScreen(btn.getAttribute('data-housing')); });
     });
     $('housing-back').addEventListener('click', backToTypeFromHousing);
-    $('housing-collection').addEventListener('click', function () { switchView('collection'); });
     $('login-name').addEventListener('input', clearLoginError);
     $('login-phone4').addEventListener('input', function () {
       this.value = String(this.value || '').replace(/[^0-9]/g, '').slice(0, 4);
