@@ -621,25 +621,50 @@ body{background:var(--bg);color:var(--text)}
 .up-more{ margin-top:4px; }
 .up-more > summary{ font-size:12.5px; font-weight:700; color:#6B7684; padding:4px 0; }
 
-/* v31: 6계좌(1·2·3팀 수임·송달) 최신 잔액 카드 — 회계·자금관리 최상단 (이카운트 즉시조회 → 서버 동기화) */
-.bal{ margin-top:10px; background:#fff; border:1px solid #E8EBEF; border-radius:16px; padding:15px 16px 13px; }
+/* v32(IMG_3032~3034 '03. 퓨어 화이트'): 자금 탭 최상단 — ① 전체 계좌 잔액 ② 팀별 계좌 현황 ③ 다음 달 자금 전망
+   · 순백 카드(#FFFFFF) + 은은한 테두리(#E5E8EB) + 둥근 모서리 18px · 그림자 0 · 숫자 tabular-nums */
+.bal{ margin-top:10px; background:#FFFFFF; border:1px solid #E5E8EB; border-radius:18px; padding:18px 18px 16px; }
 .bal-h{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
 .bal-t{ font-size:14px; font-weight:700; color:#6B7684; letter-spacing:-.01em; line-height:1.3; }
-.bal-at{ font-size:12px; font-weight:600; color:#9AA3AF; white-space:nowrap; flex:0 0 auto; }
-.bal-big{ margin-top:5px; font-size:clamp(30px,9vw,38px); font-weight:800; letter-spacing:-.04em; line-height:1.08; color:#191F28; font-variant-numeric:tabular-nums; white-space:nowrap; }
-.bal-big .u{ font-size:.46em; font-weight:700; margin-left:3px; letter-spacing:0; color:#6B7684; }
-.bal-sum{ display:flex; gap:8px; margin-top:11px; }
-.bal-sum > div{ flex:1 1 0; min-width:0; background:#F7F8FA; border-radius:12px; padding:8px 11px 9px; }
-.bal-sum .k{ display:block; font-size:12px; font-weight:700; color:#6B7684; letter-spacing:-.01em; white-space:nowrap; }
-.bal-sum .v{ display:block; margin-top:2px; font-size:16px; font-weight:800; color:#191F28; letter-spacing:-.025em; font-variant-numeric:tabular-nums; white-space:nowrap; }
-.bal-sum .v .u{ font-size:.7em; font-weight:700; color:#8B95A1; margin-left:2px; }
-.bal-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:10px; }
+.bal-at{ font-size:13px; font-weight:600; color:#8B95A1; white-space:nowrap; flex:0 0 auto; letter-spacing:-.01em; font-variant-numeric:tabular-nums; }
+.bal-big{ margin-top:8px; font-size:clamp(29px,8.7vw,38px); font-weight:800; letter-spacing:-.035em; line-height:1.1; color:#191F28; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.bal-hr{ height:1px; background:#F2F4F6; border:0; margin:15px 0 14px; }
+.bal-2col{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 10px; }
+.bal-2col .k{ display:block; font-size:13.5px; font-weight:700; color:#6B7684; letter-spacing:-.01em; line-height:1.3; white-space:nowrap; }
+.bal-2col .v{ display:block; margin-top:6px; font-size:clamp(21px,6.2vw,25px); font-weight:800; color:#191F28; letter-spacing:-.03em; line-height:1.15; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.bal-na{ margin-top:8px; font-size:14.5px; font-weight:700; color:#8B95A1; }
+/* ② 팀별 계좌 현황 — 깔끔한 3열 표 (구분 | 수임료 | 송달료) */
+.tb{ margin-top:10px; background:#FFFFFF; border:1px solid #E5E8EB; border-radius:18px; padding:17px 18px 14px; }
+.tb-h{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+.tb-t{ font-size:17px; font-weight:800; color:#191F28; letter-spacing:-.03em; line-height:1.3; }
+.tb-u{ font-size:12.5px; font-weight:600; color:#8B95A1; white-space:nowrap; letter-spacing:-.01em; }
+.tb-tbl{ width:100%; border-collapse:collapse; margin-top:5px; }
+.tb-tbl th{ font-size:12.5px; font-weight:600; color:#8B95A1; padding:10px 0 8px; border-bottom:1px solid #EEF0F3; text-align:right; letter-spacing:-.01em; white-space:nowrap; }
+.tb-tbl th:first-child{ text-align:left; }
+.tb-tbl td{ padding:11px 0; border-bottom:1px solid #F2F4F6; text-align:right; font-size:15.5px; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; white-space:nowrap; color:#191F28; }
+.tb-tbl td:first-child{ text-align:left; font-weight:800; }
+.tb-tbl td.song{ color:#6B7684; font-weight:600; }
+.tb-tbl tr.tot td{ border-top:1px solid #DDE2E8; border-bottom:0; padding:12px 0 2px; font-weight:800; color:#191F28; }
+.tb-foot{ margin-top:11px; font-size:12.5px; font-weight:600; color:#8B95A1; letter-spacing:-.01em; }
+/* ③ 다음 달 자금 전망 */
+.fo{ margin-top:10px; background:#FFFFFF; border:1px solid #E5E8EB; border-radius:18px; padding:17px 18px 15px; }
+.fo-h{ font-size:17px; font-weight:800; color:#191F28; letter-spacing:-.03em; line-height:1.3; }
+.fo-row{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding-top:11px; }
+.fo-l{ font-size:14.5px; font-weight:600; color:#6B7684; letter-spacing:-.01em; line-height:1.35; white-space:nowrap; flex:0 0 auto; }
+.fo-v{ font-size:16.5px; font-weight:800; color:#191F28; letter-spacing:-.025em; font-variant-numeric:tabular-nums; white-space:nowrap; text-align:right; }
+.fo-var{ margin-top:5px; font-size:12.5px; font-weight:700; color:#B45309; letter-spacing:-.01em; line-height:1.45; text-align:right; word-break:keep-all; overflow-wrap:normal; }
+.fo-hr{ height:1px; background:#F2F4F6; border:0; margin:13px 0 0; }
+.fo-row.fo-tot{ padding-top:12px; }
+.fo-row.fo-tot .fo-l{ font-size:15.5px; font-weight:800; color:#191F28; letter-spacing:-.025em; }
+.fo-row.fo-tot .fo-v{ font-size:17px; }
+.fo-cap{ margin-top:5px; font-size:12px; font-weight:600; color:#9AA3AF; letter-spacing:-.01em; line-height:1.4; }
+/* 6계좌 상세 (상세 자금 현황 안) */
+.bal-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:8px; }
 .bal-c{ background:#F7F8FA; border:1px solid #EEF0F3; border-radius:12px; padding:10px 12px 9px; min-width:0; }
 .bal-c .nm{ display:block; font-size:12.5px; font-weight:700; color:#6B7684; letter-spacing:-.01em; white-space:nowrap; }
 .bal-c .v{ display:block; margin-top:4px; font-size:16.5px; font-weight:800; color:#191F28; letter-spacing:-.025em; font-variant-numeric:tabular-nums; white-space:nowrap; }
 .bal-c .v small{ font-size:.68em; font-weight:700; color:#8B95A1; margin-left:2px; }
 .bal-c .sub{ display:block; margin-top:3px; font-size:11.5px; font-weight:600; color:#9AA3AF; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.bal-na{ margin-top:6px; font-size:14px; font-weight:700; color:#8B95A1; }
 @media (min-width:1040px){ .bal-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
 
 /* 하단 조용한 ↻ 마지막 갱신 HH:MM 한 줄 */
@@ -988,7 +1013,7 @@ var LOCK = {digits:'', busy:false, msg:''};
    · PIN 은 절대 저장 안 함 · KEEP_KEY==='1' 이고 저장된 토큰이 있을 때만 저장 · 12시간 지나면 무시
    · 잠금/토큰 만료/유지 해제 시 즉시 삭제 */
 var BOOT_CACHE_KEY = 'thellaw_ops_v2_boot_cache';
-var BOOT_CACHE_VER = 'v31';
+var BOOT_CACHE_VER = 'v32';
 var BOOT_CACHE_TTL = 12 * 3600 * 1000;
 var SYNCING = false;
 /* v26: 2차 서류 현황판(더엘_2차서류_현황판) 연동 표시·경고 스위치 — 2026-12-25 사용자 "아직 안 쓰고 어쩌면 안 쓸 수도 있어 그냥 연동 꺼도 될 듯" → false
@@ -3061,6 +3086,9 @@ function stlLocalSubmit(f){
    v30: 유력 가망 고객 — 로그 시트 '유력가망' 탭(SNAP.prospect) · 기준시각 부제 · 12/22 폴백
    ===================================================================== */
 /* =====================================================================
+   v32: 자금 탭 상단 '03. 퓨어 화이트' — 전체 계좌 잔액 · 팀별 계좌 현황 · 다음 달 자금 전망
+   ===================================================================== */
+/* =====================================================================
    v31: 6계좌 최신 잔액(자금 최상단) · 홈 '오늘의 브리핑' 카드 삭제 · 하단 탭 실적→거래처별
    ===================================================================== */
 /* =====================================================================
@@ -3524,46 +3552,145 @@ function finPeriodCard(ctx){
   '</section>';
   return h;
 }
-/* v31: 이카운트 6계좌(1·2·3팀 수임·송달) 최신 잔액 — SNAP.accountBalances (PIN 통과한 서버 응답에만 있음)
-   · 면제·다온 2개 계좌는 서버에서부터 제외되어 내려온다 (6개만) */
-function acctBalCard(){
+/* v32(IMG_3032~3034 '03. 퓨어 화이트'): 자금 탭 최상단 3장 —
+     ① 전체 계좌 잔액  ② 팀별 계좌 현황  ③ 다음 달 자금 전망
+   · 데이터는 PIN 통과한 getBootstrap 응답 SNAP.accountBalances(계좌잔액 시트 · 6계좌) 로만 렌더 (하드코딩 0)
+   · 면제·다온 2개 계좌는 서버에서부터 제외되어 내려온다 */
+function mmddHm(s){
+  var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(String(s || ''));
+  return m ? (m[2] + '.' + m[3] + ' ' + m[4] + ':' + m[5]) : '';
+}
+function acctAgg(){
   var ab = (SNAP && SNAP.accountBalances) || null;
   var rows = (ab && ab.accounts) || [];
-  if(!ab || !ab.live || !rows.length){
-    return '<section class="bal" id="finBal" aria-label="6계좌 최종잔액">' +
-      '<div class="bal-h"><span class="bal-t">1·2·3팀 6계좌 최종잔액</span><span class="bal-at">연동 대기</span></div>' +
+  if(!ab || !ab.live || !rows.length) return null;
+  var teams = {}, order = [], banks = [], j;
+  for(j=0;j<rows.length;j++){
+    var r = rows[j], nm = String(r.name || ''), m = /^([123])팀\s*(수임|송달)$/.exec(nm), bal = num(r.balance);
+    if(m){
+      var t = m[1];
+      if(!teams[t]){ teams[t] = {n:t, suim:0, song:0, has:false}; order.push(t); }
+      teams[t].has = true;
+      if(m[2] === '수임') teams[t].suim += bal; else teams[t].song += bal;
+    }
+    var bk = String(r.note || '').split('·')[0].trim();
+    if(bk && banks.indexOf(bk) < 0) banks.push(bk);
+  }
+  order.sort();
+  var list = [], suim = 0, song = 0, sum6 = 0;
+  for(j=0;j<order.length;j++){ var tt = teams[order[j]]; list.push(tt); suim += tt.suim; song += tt.song; }
+  for(j=0;j<rows.length;j++) sum6 += num(rows[j].balance);
+  var total = (ab.total != null && isFinite(Number(ab.total))) ? num(ab.total) : sum6;
+  return {ab:ab, rows:rows, teams:list, suim:suim, song:song, total:total, count:rows.length,
+          bank:(banks.length === 1 ? banks[0] : (banks.length > 1 ? banks[0] + ' 외' : ''))};
+}
+/* ① 전체 계좌 잔액 — 순백 카드 · 전체 합계(동적) · MM.DD HH:MM 기준 · 수임료 잔액 / 송달료 잔액 */
+function acctBalCard(){
+  var g = acctAgg();
+  if(!g){
+    return '<section class="bal" id="finBal" aria-label="전체 계좌 잔액">' +
+      '<div class="bal-h"><span class="bal-t">전체 계좌 잔액</span><span class="bal-at">연동 대기</span></div>' +
       '<div class="bal-na">잔액 동기화 대기 중</div>' +
       '<p class="basis" style="margin:5px 0 0">서울 서버 이카운트 즉시조회와 동기화되면 자동으로 표시됩니다.</p>' +
     '</section>';
   }
-  var total = num(ab.total), suim = 0, song = 0, j;
-  for(j=0;j<rows.length;j++){
-    if(/수임$/.test(rows[j].name)) suim += num(rows[j].balance);
-    else if(/송달$/.test(rows[j].name)) song += num(rows[j].balance);
-  }
-  var at = String(ab.baseAt || '');
-  var h = '<section class="bal" id="finBal" aria-label="6계좌 최종잔액">' +
-    '<div class="bal-h"><span class="bal-t">1·2·3팀 6계좌 최종잔액</span><span class="bal-at" id="finBalAt">' + esc(at ? (at + ' 기준') : '기준시각 없음') + '</span></div>' +
-    '<div class="bal-big" id="finBalTotal">' + esc(eokShort(total)) + '<span class="u">원</span></div>' +
-    '<div class="bal-sum">' +
-      '<div><span class="k">수임 3계좌 합계</span><span class="v">' + esc(eokShort(suim)) + '<span class="u">원</span></span></div>' +
-      '<div><span class="k">송달 3계좌 합계</span><span class="v">' + esc(eokShort(song)) + '<span class="u">원</span></span></div>' +
+  var hm = mmddHm(g.ab.baseAt);
+  return '<section class="bal" id="finBal" aria-label="전체 계좌 잔액">' +
+    '<div class="bal-h"><span class="bal-t">전체 계좌 잔액</span><span class="bal-at" id="finBalAt">' + esc(hm ? (hm + ' 기준') : '기준시각 없음') + '</span></div>' +
+    '<div class="bal-big" id="finBalTotal">' + esc(fmtInt(g.total)) + '원</div>' +
+    '<hr class="bal-hr">' +
+    '<div class="bal-2col">' +
+      '<div><span class="k">수임료 잔액</span><span class="v" id="finBalSuim">' + esc(eokShort(g.suim)) + '</span></div>' +
+      '<div><span class="k">송달료 잔액</span><span class="v" id="finBalSong">' + esc(eokShort(g.song)) + '</span></div>' +
     '</div>' +
-    '<div class="bal-grid" id="finBalGrid">';
-  for(j=0;j<rows.length;j++){
-    var r = rows[j], note = String(r.note || '').replace(/20\d\d[\/\-]/, '');
+  '</section>';
+}
+/* ② 팀별 계좌 현황 — 3열 표 (구분 | 수임료 | 송달료) · 숫자 우측 정렬 + tabular-nums · 단위: 원 */
+function teamBalCard(){
+  var g = acctAgg();
+  if(!g) return '';
+  var h = '<section class="tb" id="finTeam" aria-label="팀별 계좌 현황">' +
+    '<div class="tb-h"><span class="tb-t">팀별 계좌 현황</span><span class="tb-u">단위: 원</span></div>' +
+    '<table class="tb-tbl" id="finTeamTbl"><thead><tr><th>구분</th><th>수임료</th><th>송달료</th></tr></thead><tbody>';
+  for(var i=0;i<g.teams.length;i++){
+    var t = g.teams[i];
+    h += '<tr data-team="' + esc(t.n) + '"><td>' + esc(t.n) + '팀</td><td>' + (t.has ? fmtInt(t.suim) : '–') + '</td><td class="song">' + (t.has ? fmtInt(t.song) : '–') + '</td></tr>';
+  }
+  h += '<tr class="tot"><td>합계</td><td id="finTeamSuimTot">' + fmtInt(g.suim) + '</td><td class="song" id="finTeamSongTot">' + fmtInt(g.song) + '</td></tr>' +
+    '</tbody></table>' +
+    '<p class="tb-foot" id="finTeamFoot">' + esc((g.bank ? g.bank + ' · ' : '') + g.count + '개 계좌') + '</p>' +
+  '</section>';
+  return h;
+}
+/* ③ 다음 달 자금 전망 — 앞으로 올 첫 달(없으면 이번 달)의 '확정' 예정 지출만 차감.
+   · 금액 미확정(변동) 건은 가짜 합계를 만들지 않고 건수·이름만 별도 표기 (finUpcoming 과 같은 기준·같은 필터) */
+function finOutlookItems(){
+  var f = SNAP.finance || {};
+  var today = String(TODAY || ''), thisYm = today.slice(0, 7);
+  var list = (f.upcoming || []).filter(function(it){
+    if(!it || !it.date) return false;
+    if(/분납금|입금/.test(String(it.label || ''))) return false;
+    if(today && String(it.date).length >= 10 && String(it.date) < today) return false;
+    return true;
+  });
+  if(!list.length) return null;
+  var fut = list.filter(function(it){ return String(it.date).slice(0, 7) > thisYm; });
+  var pool = fut.length ? fut : list;
+  var ym = '';
+  for(var i=0;i<pool.length;i++){ var y = String(pool[i].date).slice(0, 7); if(!ym || y < ym) ym = y; }
+  var items = list.filter(function(it){ return String(it.date).slice(0, 7) === ym; });
+  var fixed = 0, varN = 0, varNames = [];
+  for(var j=0;j<items.length;j++){
+    if(items[j].amt != null) fixed += num(items[j].amt);
+    else { varN++; varNames.push(varShortName(items[j].label)); }
+  }
+  var p = ym.split('-');
+  return {ym:ym, lab:p[0] + '년 ' + (+p[1]) + '월', n:items.length, fixed:fixed, varN:varN, varNames:varNames};
+}
+/* 전망 카드에 한 줄로 들어갈 변동 항목 짧은 이름 (전체 이름은 바로 아래 예정 지출 카드에 그대로 보임) */
+function varShortName(lab){
+  var s = String(lab || '').trim();
+  if(/원천세/.test(s)) return '반기 원천세';
+  if(/부가세/.test(s)) return '부가세 2기';
+  return s.replace(/\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function finOutlookCard(){
+  var g = acctAgg(); if(!g) return '';
+  var o = finOutlookItems(); if(!o) return '';
+  var after = g.suim - o.fixed;
+  var h = '<section class="fo" id="finOutlook" aria-label="' + esc(o.lab) + ' 자금 전망">' +
+    '<div class="fo-h" id="foTitle">' + esc(o.lab) + ' 자금 전망</div>' +
+    '<div class="fo-row"><span class="fo-l">현재 수임료 잔액</span><span class="fo-v" id="foSuim">' + esc(fmtInt(g.suim)) + '원</span></div>' +
+    '<div class="fo-row"><span class="fo-l">예정 지출액</span><span class="fo-v" id="foFixed">' + esc(o.fixed ? ('확정 ' + fmtInt(o.fixed) + '원') : '확정 금액 없음') + '</span></div>';
+  if(o.varN) h += '<p class="fo-var" id="foVar">변동·미확정 ' + o.varN + '건 별도 · ' + esc(o.varNames.join(', ')) + '</p>';
+  h += '<hr class="fo-hr">' +
+    '<div class="fo-row fo-tot"><span class="fo-l">지출 후 예상 잔액</span><span class="fo-v" id="foAfter">' + esc((o.fixed ? '약 ' : '') + fmtInt(after) + '원') + '</span></div>' +
+    '<p class="fo-cap" id="foCap">' + esc(o.varN ? '원천세·부가세 차감 전 · 수임 3계좌 기준' : '수임 3계좌 기준') + '</p>' +
+  '</section>';
+  return h;
+}
+function finTopCards(){ return acctBalCard() + teamBalCard() + finOutlookCard(); }
+/* 상세 자금 현황 안 — 6계좌 낱개(계좌명·잔액·은행/최근거래일) */
+function finAcctDetail(){
+  var g = acctAgg(); if(!g) return '';
+  var hm = mmddHm(g.ab.baseAt);
+  var h = '<div class="sec-h">6계좌 잔액 상세 <small>' + esc((hm ? hm + ' 기준 · ' : '') + (g.bank ? g.bank + ' · ' : '') + g.count + '개 계좌') + '</small></div>';
+  h += '<div class="bal-grid" id="finBalGrid">';
+  for(var j=0;j<g.rows.length;j++){
+    var r = g.rows[j], note = String(r.note || '').replace(/20\d\d[\/\-]/, '');
     h += '<div class="bal-c" data-acct="' + esc(r.name) + '"><span class="nm">' + esc(r.name) + '</span>' +
          '<span class="v">' + fmtInt(r.balance) + '<small>원</small></span>' +
          (note ? '<span class="sub">' + esc(note) + '</span>' : '') + '</div>';
   }
-  h += '</div></section>';
+  h += '</div>';
   return h;
 }
 function renderFin(){
   var f = SNAP.finance, ctx = finCtx();
-  var h = acctBalCard();
+  var h = finTopCards();
   if(ctx.isDec){
-    /* v31(IMG_3021~3024): 자금 탭 다이어트 — 바로 보이는 건 ① 6계좌 최종잔액(맨 위) ② 예정 지출(월별) 두 개만.
+    /* v32(IMG_3032~3034 '03. 퓨어 화이트'): 자금 탭 상단 3장(전체 계좌 잔액 · 팀별 계좌 현황 · 다음 달 자금 전망) → 월별 예정 지출 → 기본 닫힌 상세.
+       · v31(IMG_3021~3024): 자금 탭 다이어트 — 바로 보이는 건 ① 6계좌 최종잔액(맨 위) ② 예정 지출(월별) 두 개만.
        · v31 삭제: 12월 계약 고객 누적 입금액 네이비 카드 · 12월 입금 기준 · 12월 자금 전망 · 미수금 구간 · 장기 미납 명단
        · 나머지(12월 입금 예정·분납금 5종·고정비·손익분기·사무장별·취소)는 기본 닫힌 '상세 자금 현황' 안으로 */
     h += finUpcoming();
@@ -3574,7 +3701,8 @@ function renderFin(){
     finRest += finFixed();
     finRest += finMgrTable(ctx);
     finRest += finCancelSheets();
-    h += '<details class="more dash-more" id="finMore"><summary><span>상세 자금 현황 펼쳐보기</span><small>12월 입금 예정 · 분납금 5종 · 월 고정비·손익분기 · 사무장별 · 취소</small></summary>' +
+    finRest += finAcctDetail();
+    h += '<details class="more dash-more" id="finMore"><summary><span>상세 자금 현황 펼쳐보기</span><small>12월 입금 예정 · 분납금 5종 · 월 고정비·손익분기 · 사무장별 · 취소 · 6계좌 상세</small></summary>' +
          '<div class="more-body" id="finDetail">' + finRest + '</div></details>';
     return h;
   }
