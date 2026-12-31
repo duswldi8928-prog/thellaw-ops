@@ -666,6 +666,9 @@ body, button, input, select, textarea{ font-family:"Pretendard Variable", Preten
 /* v33: iOS 전체화면(홈 화면 앱·인앱 웹뷰) 상단 상태바 겹침 방지 — env(safe-area-inset-top)이 0으로 오는 웹뷰는 JS가 --safe-top-min 을 채운다 */
 .app{ padding:calc(8px + env(safe-area-inset-top)) 14px calc(108px + env(safe-area-inset-bottom)); }
 .app{ padding-top:calc(8px + max(env(safe-area-inset-top, 0px), var(--safe-top-min, 0px))); }
+/* v35: iOS 상단 상태바(시계·배터리) 스크롤 겹침 방지 — 상태바 높이만큼만 덮는 얇은 고정 가림막 (터치 통과) */
+.safe-top-mask{position:fixed;top:0;left:0;right:0;z-index:9999;pointer-events:none;background:var(--bg,#F7F8FA);height:max(env(safe-area-inset-top,0px),var(--safe-top-min,0px));}
+@media print{ .safe-top-mask{display:none !important} }
 @media (min-width:1040px){ .app{ max-width:1200px; padding:14px 26px 44px; } }
 
 /* 헤더 슬림 (1줄) */
@@ -1062,7 +1065,6 @@ table.tbl.mini tr.tot td{ background:var(--fill); font-weight:800; }
 .cb-total .amt{font-variant-numeric:tabular-nums;white-space:nowrap}
 .team-badge.on{background:#E7F6EC;color:#1E7E4E}
 .team-track.ex i{background:#E08A5F}
-.team-track.pf i{background:#1E7E4E}
 
 /* ---------- v34: 사무장별 실적 · 월별 거래처별 건수 ---------- */
 .mgr-rank{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 4px;border-radius:6px;background:#0F1E33;color:#fff;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
@@ -1184,6 +1186,7 @@ table.tbl.mini tr.tot td{ background:var(--fill); font-weight:800; }
 </style>
 </head>
 <body>
+<div class="safe-top-mask" id="safeTopMask" aria-hidden="true"></div>
 <div class="app" id="app">
   <div id="boot"><div class="loading">불러오는 중…</div></div>
 </div>
@@ -1222,7 +1225,7 @@ var LOCK = {digits:'', busy:false, msg:''};
    · PIN 은 절대 저장 안 함 · KEEP_KEY==='1' 이고 저장된 토큰이 있을 때만 저장 · 12시간 지나면 무시
    · 잠금/토큰 만료/유지 해제 시 즉시 삭제 */
 var BOOT_CACHE_KEY = 'thellaw_ops_v2_boot_cache';
-var BOOT_CACHE_VER = 'v34';
+var BOOT_CACHE_VER = 'v35';
 var BOOT_CACHE_TTL = 12 * 3600 * 1000;
 var SYNCING = false;
 var IC_ANNUAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6"/><path d="M12 20V8"/><path d="M17 20v-9"/><path d="M5 9.5l4.5-4L13 8l5.5-4.5"/></svg>';
@@ -4275,35 +4278,6 @@ function anCountChartHtml(){
   h += '<div class="an-chart-note">' + esc(ANNUAL_DATA.monthlyCountNote || '') + '</div>';
   return h;
 }
-function anTeamChartHtml(){
-  var ts = ANNUAL_DATA.teams || [];
-  var max = 0;
-  for(var i=0;i<ts.length;i++){
-    var t0 = ts[i];
-    if(t0.contract > max) max = t0.contract;
-    if(t0.collected > max) max = t0.collected;
-    if(t0.expense > max) max = t0.expense;
-    if(t0.profit > max) max = t0.profit;
-  }
-  var h = '<div class="team-list">';
-  for(var j=0;j<ts.length;j++){
-    var t = ts[j];
-    var wC = max > 0 ? Math.round(t.contract / max * 100) : 0;
-    var wP = max > 0 ? Math.round(t.collected / max * 100) : 0;
-    var wE = max > 0 ? Math.round((t.expense || 0) / max * 100) : 0;
-    var wF = max > 0 ? Math.round((t.profit || 0) / max * 100) : 0;
-    var rate = t.contract > 0 ? Math.round(t.collected / t.contract * 100) : 0;
-    h += '<div class="team-card">' +
-      '<div class="team-hd"><span class="team-nm">' + esc(t.name) + '</span><span class="team-sub">' + fmtInt(t.n) + '건 · 수납률 ' + rate + '%</span><span class="team-badge on">인건비 전 ' + (t.profit >= 0 ? '+' : '') + anFmtEok(t.profit) + '</span></div>' +
-      '<div class="team-row"><span class="team-lab">계약액</span><span class="team-track"><i style="width:' + wC + '%"></i></span><span class="team-val">' + anFmtEok(t.contract) + '</span></div>' +
-      '<div class="team-row"><span class="team-lab">수납액</span><span class="team-track pay"><i style="width:' + wP + '%"></i></span><span class="team-val">' + anFmtEok(t.collected) + '</span></div>' +
-      '<div class="team-row"><span class="team-lab">지출</span><span class="team-track ex"><i style="width:' + wE + '%"></i></span><span class="team-val">' + anFmtEok(t.expense) + '</span></div>' +
-      '<div class="team-row"><span class="team-lab">공헌</span><span class="team-track pf"><i style="width:' + wF + '%"></i></span><span class="team-val">' + (t.profit >= 0 ? '+' : '') + anFmtEok(t.profit) + '</span></div>' +
-    '</div>';
-  }
-  h += '</div><div class="an-chart-note">' + esc(ANNUAL_DATA.teamNote || '') + '</div>';
-  return h;
-}
 /* v34: 사무장별 실적 (2026년) — 이카운트 2026 계약달 기준(취소 44건 제외) · 건수 많은 순 */
 function anManagersHtml(){
   var ms = ANNUAL_DATA.managers || [];
@@ -4489,9 +4463,6 @@ function anPerfHtml(){
       '<hr class="rpt-hr">' +
       '<div class="rpt-sec-t">사무장별 실적 (2026년)<span class="unit">단위: 억 원</span></div>' +
       anManagersHtml() +
-      '<hr class="rpt-hr">' +
-      '<div class="rpt-sec-t">팀별 공헌이익 (인건비 차감 전)<span class="unit">단위: 억 원</span></div>' +
-      anTeamChartHtml() +
       '<hr class="rpt-hr">' +
       '<div class="rpt-sec-t">2027년 핵심 경영과제</div>' +
       anGoalsHtml() +
