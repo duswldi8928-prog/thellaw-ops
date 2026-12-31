@@ -561,6 +561,8 @@ body{background:var(--bg);color:var(--text)}
 .hk-v .u{font-size:.5em;font-weight:700;margin-left:2px;letter-spacing:-.01em}
 .hk-s{margin-top:8px;font-size:13.5px;font-weight:600;color:#8B95A1;line-height:1.3}
 
+/* v33: iOS 상단 상태바 안전 여백 (홈 상단 헤더가 시계·배터리와 겹치지 않도록) */
+body.ios-bleed .hd{ padding-top:2px; }
 /* 월말 예상 실적 카드 */
 .fc{margin-top:10px;background:#fff;border:1px solid #E8EBEF;border-radius:16px;padding:16px 16px 14px}
 .fc-t{font-size:16.5px;font-weight:800;letter-spacing:-.025em;color:#191F28;line-height:1.3}
@@ -660,7 +662,10 @@ body{background:var(--bg);color:var(--text)}
 :root{ --line:#E5E9F0; --hero:#0F1E33; --hero2:#13233A; }
 body, button, input, select, textarea{ font-family:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; }
 .logo-tile, .hd-name{ font-family:Georgia, "Noto Serif KR", "Nanum Myeongjo", "Times New Roman", serif; font-weight:700; letter-spacing:.01em; }
+:root{ --safe-top-min: 0px; }
+/* v33: iOS 전체화면(홈 화면 앱·인앱 웹뷰) 상단 상태바 겹침 방지 — env(safe-area-inset-top)이 0으로 오는 웹뷰는 JS가 --safe-top-min 을 채운다 */
 .app{ padding:calc(8px + env(safe-area-inset-top)) 14px calc(108px + env(safe-area-inset-bottom)); }
+.app{ padding-top:calc(8px + max(env(safe-area-inset-top, 0px), var(--safe-top-min, 0px))); }
 @media (min-width:1040px){ .app{ max-width:1200px; padding:14px 26px 44px; } }
 
 /* 헤더 슬림 (1줄) */
@@ -864,18 +869,28 @@ body, button, input, select, textarea{ font-family:"Pretendard Variable", Preten
 .fx-row span small{ display:block; margin-top:2px; font-size:11.5px; font-weight:600; color:#8B95A1; line-height:1.35; }
 .fx-row b.pending{ font-size:13px; font-weight:800; color:var(--amber-fg); background:var(--amber-bg); border-radius:999px; padding:4px 9px; white-space:nowrap; }
 
-/* v26: 오늘의 브리핑 · 데이터 정합성 · 경영 시뮬레이션 */
-.brief{ margin-top:10px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px 14px 8px; }
-.brief-h{ display:flex; align-items:baseline; gap:7px; font-size:15px; font-weight:800; color:#191F28; }
-.brief-h small{ font-size:12px; font-weight:600; color:#8B95A1; margin-left:auto; white-space:nowrap; }
-.brief-dot{ width:8px; height:8px; border-radius:50%; background:#0F1E33; display:inline-block; flex:0 0 auto; }
-.brief-l{ margin:6px 0 0; padding:0; list-style:none; }
-.brief-l li{ display:flex; gap:8px; align-items:flex-start; padding:7px 0; border-top:1px solid var(--line); font-size:13.5px; font-weight:600; color:#4E5968; line-height:1.45; }
-.brief-l li:first-child{ border-top:0; }
-.brief-k{ flex:0 0 52px; font-size:12.5px; font-weight:800; color:#6B7684; padding-top:1px; }
-.brief-l b{ color:#191F28; font-weight:800; }
-.brief-l b.up{ color:#157A4A; } .brief-l b.down{ color:#B42318; }
-.brief-sub{ font-size:12px; font-weight:600; color:#8B95A1; }
+/* v31: 예정 지출 월별 그룹 (회계·자금관리 두 번째 섹션 · IMG_3024) */
+.up{ margin-top:2px; }
+.up-grp{ background:#fff; border:1px solid #E8EBEF; border-radius:16px; padding:2px 16px 4px; margin-top:10px; }
+.up-grp.up-main{ border-color:#D5DCE6; }
+.up-gh{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:12px 0 9px; border-bottom:1px solid #EEF0F3; }
+.up-gm{ display:inline-flex; align-items:baseline; gap:6px; font-size:16px; font-weight:800; letter-spacing:-.025em; color:#191F28; white-space:nowrap; }
+.up-gm small{ font-size:11.5px; font-weight:800; color:#B45309; background:#FFF3E6; border-radius:999px; padding:2px 7px; letter-spacing:-.01em; }
+.up-gb{ font-size:12.5px; font-weight:700; color:#6B7684; letter-spacing:-.01em; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.up-item{ padding:11px 0 10px; border-bottom:1px solid #F2F4F6; }
+.up-item:last-child{ border-bottom:0; }
+.up-top{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+.up-l{ display:flex; align-items:baseline; gap:8px; min-width:0; }
+.up-d{ flex:0 0 auto; font-size:12.5px; font-weight:800; color:#4E5968; font-variant-numeric:tabular-nums; white-space:nowrap; letter-spacing:-.01em; }
+.up-t{ font-size:15px; font-weight:700; color:#191F28; letter-spacing:-.02em; line-height:1.35; }
+.up-amt{ flex:0 0 auto; font-size:15.5px; font-weight:800; color:#191F28; letter-spacing:-.02em; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.up-var{ flex:0 0 auto; font-size:11.5px; font-weight:800; color:#B45309; background:#FFF3E6; border-radius:999px; padding:3px 8px; white-space:nowrap; letter-spacing:-.01em; }
+.up-det{ margin-top:5px; font-size:12.5px; font-weight:600; color:#8B95A1; line-height:1.4; }
+.up-more{ margin-top:4px; }
+.up-more > summary{ font-size:12.5px; font-weight:700; color:#6B7684; padding:4px 0; }
+.bnav-b span{white-space:nowrap;letter-spacing:-.03em}
+
+/* v26: 데이터 정합성 · 경영 시뮬레이션 (v33: 오늘의 브리핑 삭제) */
 .dc-card{ margin-top:10px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:13px 14px 8px; }
 .dc-head{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:0 2px 8px; }
 .dc-head h3{ margin:0; font-size:17px; font-weight:800; letter-spacing:-.02em; color:#191F28; }
@@ -918,6 +933,230 @@ table.tbl.mini td::before{ display:none; }
 table.tbl.mini td:first-child{ display:table-cell; text-align:left; font-size:13.5px; font-weight:800; padding:7px 6px; margin:0; border-bottom:0; border-top:1px solid var(--line); }
 table.tbl.mini tr.hi td{ background:#EEF4FB; }
 table.tbl.mini tr.tot td{ background:var(--fill); font-weight:800; }
+/* 📊 2026 연간 결산 원클릭 버튼 */
+.annual-btn{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:13px 14px;background:#fff;border:1px solid #D5DCE6;border-radius:16px;text-align:left;cursor:pointer;font-family:inherit;transition:border-color .12s,background .12s}
+.annual-btn:hover{border-color:#0F1E33}
+.annual-btn:active{background:#F7F8FA}
+.annual-ic{width:42px;height:42px;border-radius:12px;background:#0F1E33;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;flex:0 0 auto}
+.annual-txt{flex:1;min-width:0;display:block}
+.annual-ttl{display:block;font-size:17px;font-weight:800;letter-spacing:-.025em;color:#191F28;line-height:1.25}
+.annual-sub{display:block;margin-top:2px;font-size:13px;font-weight:600;color:#8B95A1;letter-spacing:-.01em;line-height:1.3}
+.annual-arr{color:#C0C6CE;font-size:22px;font-weight:700;flex:0 0 auto;line-height:1}
+
+/* ---------- v33: 2026 연간 결산 리포트 (사용자 최종 검수본 그대로 · 클래스 an- 접두) ---------- */
+#rpt{ --fill:#F2F4F6; --green-bg:#E7F6EC; --green:#157A4A; }
+/* ---------- v31: 2026 연간 결산 리포트 ---------- */
+.rpt-wrap{max-width:980px;margin:0 auto;padding-top:10px}
+.rpt-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 0}
+.rpt-back{border:0;background:transparent;padding:8px 4px;min-height:40px;font-size:15px;font-weight:700;color:#6B7684;cursor:pointer;font-family:inherit;letter-spacing:-.01em}
+.rpt-back:active{color:#191F28}
+.rpt-print{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#191F28;font-size:14.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;font-family:inherit;white-space:nowrap}
+.rpt-print:active{background:#F2F4F6}
+.rpt-print svg{width:18px;height:18px;flex:0 0 auto}
+
+.rpt-card{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 18px 20px}
+.rpt-eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.08em;color:#8B95A1}
+.rpt-title{margin:8px 0 0;font-size:clamp(26px,7.4vw,34px);font-weight:800;letter-spacing:-.035em;line-height:1.15;color:#191F28}
+.rpt-period{margin-top:8px;font-size:14.5px;font-weight:600;color:#6B7684;letter-spacing:-.01em}
+
+.rpt-kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
+.an-kpi{background:var(--fill);border-radius:16px;padding:14px 14px 13px;min-width:0}
+.an-kpi-l{font-size:13.5px;font-weight:600;color:#6B7684;letter-spacing:-.01em;line-height:1.3}
+.an-kpi-v{margin-top:8px;font-size:clamp(22px,6.2vw,28px);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:#191F28;white-space:nowrap;font-variant-numeric:tabular-nums}
+.an-kpi-v .num.none{color:#9AA3AE}
+.an-kpi-v .u{font-size:.52em;font-weight:700;margin-left:5px;letter-spacing:-.01em;color:#8B95A1}
+.an-kpi-v .num:not(.none) + .u{color:#6B7684}
+.an-kpi-badge{display:inline-flex;align-items:center;margin-top:9px;padding:4px 9px;border-radius:999px;background:#fff;border:1px solid #E5E9F0;color:#8B95A1;font-size:12px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.an-kpi-badge.on{background:var(--green-bg);border-color:var(--green-bg);color:var(--green)}
+
+.rpt-hr{height:1px;background:#EEF0F3;border:0;margin:20px 0 18px}
+.rpt-sec-t{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:18px;font-weight:800;letter-spacing:-.025em;color:#191F28;line-height:1.3}
+.rpt-sec-t .unit{font-size:12px;font-weight:600;color:#8B95A1;letter-spacing:0;flex:0 0 auto}
+
+/* 월별 승인기표 추이 */
+.an-chart{position:relative;height:150px;margin-top:14px}
+.an-chart-grid{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.an-chart-grid i{display:block;height:1px;background:#EDF0F4}
+.an-chart-grid i:last-child{background:#DCE1E8}
+.an-chart-pending{position:absolute;inset:6px 0 2px;border:1.5px dashed #D3D9E1;border-radius:12px;background:#F7F8FA;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 12px}
+.an-chart-pending span{font-size:14px;font-weight:700;color:#8B95A1;letter-spacing:-.01em}
+.an-chart-cols{position:absolute;inset:6px 0 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end}
+.bar-col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px;min-width:0}
+.bar-n{font-size:11px;font-weight:700;color:#6B7684;line-height:1;font-variant-numeric:tabular-nums}
+.bar{display:block;width:min(26px,100%);border-radius:6px 6px 2px 2px;background:#44618A}
+.bar.ph{height:30% !important;background:#F2F4F6;border:1.5px dashed #D3D9E1;border-bottom:0;border-radius:6px 6px 0 0}
+.an-chart-mlabels{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;margin-top:8px;text-align:center;font-size:11px;font-weight:600;color:#6B7684;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
+.an-chart-note{margin-top:10px;font-size:13px;font-weight:600;color:#8B95A1;letter-spacing:-.01em;line-height:1.45}
+
+/* ---------- 실데이터 반영: 8 KPI · 수납/팀 차트 · 2027 개편 방향 ---------- */
+.an-note{margin:12px 0 0;padding:11px 13px;border-radius:12px;background:var(--fill);color:#4E5968;font-size:12.5px;font-weight:600;line-height:1.55;letter-spacing:-.01em}
+.an-note b{color:#191F28;font-weight:800}
+.an-basis{margin:8px 0 0;font-size:12px;font-weight:600;color:#8B95A1;line-height:1.55;letter-spacing:-.01em}
+.an-chart-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12px;font-weight:700;color:#6B7684;letter-spacing:-.01em}
+.an-chart-legend span{display:inline-flex;align-items:center;gap:6px}
+.lg-sq{width:10px;height:10px;border-radius:3px;background:#44618A;display:inline-block;flex:0 0 auto}
+.lg-sq.ph{background:#F2F4F6;border:1.5px dashed #C9D0D9}
+.an-chart-ph{margin-top:10px;border:1.5px dashed #D3D9E1;border-radius:12px;background:#F7F8FA;padding:11px 14px;font-size:13px;font-weight:700;color:#8B95A1;letter-spacing:-.01em;line-height:1.4}
+.an-chart-ph b{color:#6B7684;font-weight:800}
+.team-list{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.team-card{border:1px solid #E9EDF2;border-radius:14px;padding:12px 14px;background:#fff}
+.team-hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.team-nm{font-size:16px;font-weight:800;letter-spacing:-.02em;color:#191F28}
+.team-sub{font-size:12.5px;font-weight:700;color:#8B95A1;font-variant-numeric:tabular-nums}
+.team-badge{margin-left:auto;font-size:11.5px;font-weight:700;color:#8B95A1;background:var(--fill);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.team-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.team-lab{width:44px;flex:0 0 auto;font-size:12px;font-weight:700;color:#6B7684}
+.team-track{flex:1 1 auto;height:14px;border-radius:5px;background:#EEF1F5;overflow:hidden}
+.team-track i{display:block;height:100%;border-radius:5px;background:#0F1E33}
+.team-track.pay i{background:#44618A}
+.team-val{width:68px;flex:0 0 auto;text-align:right;font-size:13px;font-weight:800;color:#191F28;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.future-card{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 18px 14px}
+.fut-lead{margin-top:10px;padding:12px 14px;border-radius:14px;background:#0F1E33;color:#fff;font-size:14.5px;font-weight:700;line-height:1.45;letter-spacing:-.02em}
+.fut-lead b{color:#fff;font-weight:800}
+.fut-grp{margin-top:16px;padding-bottom:4px;font-size:13px;font-weight:800;letter-spacing:.03em;color:#8B95A1}
+.prin-list{margin-top:6px;display:flex;flex-direction:column;gap:8px}
+.prin-row{display:flex;gap:10px;padding:11px 12px;border-radius:14px;background:var(--fill)}
+.prin-n{flex:0 0 auto;width:28px;height:28px;border-radius:9px;background:#0F1E33;color:#fff;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.prin-body{min-width:0;flex:1 1 auto}
+.prin-t{font-size:15px;font-weight:800;letter-spacing:-.02em;color:#191F28;line-height:1.35}
+.prin-d{margin-top:2px;font-size:13px;font-weight:600;color:#4E5968;line-height:1.45;letter-spacing:-.01em}
+.prin-d b{color:#0F1E33;font-weight:800}
+.fut-groups{margin-top:2px}
+.fut-sub{font-size:12px;font-weight:800;letter-spacing:.02em;color:#0F1E33;padding:6px 0 2px}
+.fut-row{padding:10px 0;border-top:1px solid #EEF0F3}
+.fut-row:first-child{border-top:0}
+.fut-src{font-size:15px;font-weight:800;letter-spacing:-.02em;color:#191F28;line-height:1.35}
+.fut-fact{margin-top:2px;font-size:13.5px;font-weight:600;color:#4E5968;line-height:1.45;letter-spacing:-.01em}
+.fut-apply{margin-top:4px;font-size:13.5px;font-weight:700;color:#0F1E33;line-height:1.45;letter-spacing:-.015em}
+.shot{display:flex;gap:12px;margin-top:10px;align-items:flex-start}
+.shot-img{width:116px;flex:0 0 auto;border-radius:12px;border:1px solid #E1E6ED;display:block;background:#fff}
+.shot-txt{min-width:0;flex:1 1 auto}
+.shot-t{font-size:13.5px;font-weight:800;color:#191F28;letter-spacing:-.02em;line-height:1.35}
+.shot-d{margin-top:3px;font-size:12.5px;font-weight:600;color:#6B7684;line-height:1.45;letter-spacing:-.01em}
+.an-kpi-sub{margin-top:5px;font-size:11.5px;font-weight:700;color:#6B7684;letter-spacing:-.01em;line-height:1.3}
+.bar-n{white-space:nowrap;letter-spacing:-.02em}
+/* 두 막대: 수납액 vs 지출액 */
+.an-chart.dual{height:176px}
+.bar-duo{display:flex;align-items:flex-end;justify-content:center;gap:2px;width:100%;height:100%}
+.bar-w{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}
+.bar-duo .bar-n{font-size:10px;letter-spacing:-.04em}
+.bar.ex{background:#E08A5F}
+.bar.pct{background:#0F1E33}
+.lg-sq.ex{background:#E08A5F}
+/* 총인건비·총운영비 산출 근거 */
+.cb{margin-top:12px;border:1px solid #E9EDF2;border-radius:14px;overflow:hidden;background:#fff}
+.cb-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#F7F8FA;border-top:1px solid #EEF0F3;font-size:13px;font-weight:800;color:#191F28;letter-spacing:-.02em;line-height:1.35}
+.cb-h:first-child{border-top:0}
+.cb-h .amt{flex:0 0 auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cb-row{padding:9px 12px;border-top:1px solid #F0F2F5}
+.cb-l1{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cb-tag{flex:0 0 auto;display:inline-flex;align-items:center;padding:3px 7px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:-.01em;line-height:1.15;white-space:nowrap}
+.cb-tag.real{background:var(--green-bg);color:var(--green)}
+.cb-tag.conf{background:#E8F0FB;color:#2B5FA8}
+.cb-tag.est{background:#FDEFE2;color:#B26A1B}
+.cb-tag.exc{background:#F2F4F6;color:#8B95A1}
+.cb-nm{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:700;color:#191F28;letter-spacing:-.015em;line-height:1.35}
+.cb-amt{flex:0 0 auto;font-size:13.5px;font-weight:800;color:#191F28;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cb-src{margin-top:3px;font-size:11.5px;font-weight:600;color:#8B95A1;line-height:1.4;letter-spacing:-.01em}
+.cb-total{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 12px;background:#0F1E33;color:#fff;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+.cb-total .amt{font-variant-numeric:tabular-nums;white-space:nowrap}
+.team-badge.on{background:#E7F6EC;color:#1E7E4E}
+.team-track.ex i{background:#E08A5F}
+.team-track.pf i{background:#1E7E4E}
+.cb-tag.no{background:#F2F4F6;color:#6B7684}
+.cb-tag.chk{background:#EDE9FE;color:#6D28D9}
+.lg-tbl{margin-top:8px;border:1px solid #E9EDF2;border-radius:14px;overflow-x:auto;background:#fff;-webkit-overflow-scrolling:touch}
+.lg-tbl table{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.lg-tbl th{background:#F7F8FA;color:#6B7684;font-weight:800;padding:7px 5px;text-align:right;white-space:nowrap;border-bottom:1px solid #EEF0F3}
+.lg-tbl th:first-child,.lg-tbl td:first-child{text-align:left}
+.lg-tbl td{padding:7px 5px;text-align:right;white-space:nowrap;border-top:1px solid #F0F2F5;color:#191F28;font-weight:700}
+.lg-tbl tr.tot td{background:#0F1E33;color:#fff;font-weight:800;border-top:0}
+@media (max-width:759px){ .lg-tbl table{font-size:8.5px;letter-spacing:-.06em} .lg-tbl th,.lg-tbl td{padding:5px 2px} }
+@media print{ .lg-tbl{overflow:visible} .lg-tbl table{font-size:8.5px;letter-spacing:-.05em} .lg-tbl th,.lg-tbl td{padding:4px 3px} }
+/* 맨 밑 '자세한 내용 보기' 아코디언 (기본 닫힘) */
+.more-wrap{margin-top:14px;display:flex;flex-direction:column;align-items:center}
+.more-btn{display:inline-flex;width:auto;align-items:center;justify-content:center;gap:6px;border:1px solid #C9D0D9;background:#fff;border-radius:999px;padding:9px 16px;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.02em;color:#4E5968;cursor:pointer}
+.more-btn[aria-expanded="true"]{background:#0F1E33;color:#fff;border-color:#0F1E33}
+.an-more-body{width:100%;margin-top:12px}
+.info-wrap{margin-top:10px}
+.info-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #E1E6ED;background:#fff;border-radius:999px;padding:7px 12px;font-family:inherit;font-size:12.5px;font-weight:700;color:#4E5968;letter-spacing:-.01em;cursor:pointer}
+.info-btn[aria-expanded="true"]{background:#0F1E33;color:#fff;border-color:#0F1E33}
+.info-pop{margin-top:8px;padding:12px 13px;border:1px solid #E3E8EF;border-radius:14px;background:#FBFCFD}
+.info-t{margin:0 0 6px;font-size:12.5px;font-weight:800;color:#0F1E33;letter-spacing:-.01em}
+.info-t + .an-note{margin-top:0}
+.info-pop .cb{margin-top:6px}
+.info-pop .an-basis{margin-top:10px}
+/* 2027년 핵심 경영과제 */
+.goal-list{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.goal-item{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--fill)}
+.goal-dot{width:8px;height:8px;border-radius:50%;background:#1E7E4E;flex:0 0 auto}
+.goal-t{font-size:14.5px;font-weight:700;color:#191F28;letter-spacing:-.02em;line-height:1.35}
+@media (max-width:759px){ .an-chart-cols{gap:2px} .bar-n{font-size:10.5px} .bar-duo .bar-n{font-size:8.5px} .an-chart.dual{height:160px} .cb-src{font-size:10.5px} .cb-nm,.cb-amt{font-size:12.5px} .cb-h{font-size:12px} }
+
+.rpt-foot{margin:16px 0 0;text-align:center;font-size:12px;font-weight:600;color:#9AA3AF;letter-spacing:.01em}
+
+@media (min-width:1040px){
+  .rpt-card{padding:32px 34px 30px}
+  .rpt-kpi{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .team-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .fut-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}
+  .shot{gap:16px;margin-top:12px}
+  .shot-img{width:150px}
+  .shot-t{font-size:15px}
+  .shot-d{font-size:13.5px}
+  .an-kpi{padding:18px 18px 16px}
+  .an-kpi-v{font-size:30px}
+}
+
+/* ===== A4 인쇄 / PDF 저장 ===== */
+@page{size:A4;margin:12mm}
+@media print{
+  html,body{background:#fff !important}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:13px}
+  .app{max-width:none !important;padding:0 !important}
+  .hd,.tabs,.bnav,.sheet-bg,.rpt-bar{display:none !important}
+  .rpt-wrap{max-width:none;padding-top:0}
+  .rpt-card{border:1px solid #D8DEE6;border-radius:12px;break-inside:auto}
+  .rpt-card{padding:16px 16px 12px}
+  .rpt-kpi{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:6px;margin-top:10px}
+  .an-note{font-size:9.5px;margin-top:5px;padding:5px 7px;line-height:1.4}
+  .an-basis{font-size:9px;margin-top:3px;line-height:1.4}
+  .an-chart-legend{font-size:9.5px;margin-top:4px;gap:4px 10px}
+  .an-chart-ph{padding:5px 8px;font-size:10px;margin-top:5px}
+  .team-list{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+  .team-card{padding:6px 8px;break-inside:avoid}
+  .team-nm{font-size:11.5px}.team-sub{font-size:9.5px}.team-badge{font-size:8.5px;padding:2px 6px}
+  .team-row{margin-top:3px;gap:5px}.team-lab{font-size:9px;width:30px}.team-val{font-size:9.5px;width:44px}.team-track{height:8px}
+  .future-card{padding:12px 14px 6px;break-inside:auto}
+  .fut-lead{font-size:11px;padding:6px 8px;margin-top:5px}
+  .fut-grp{font-size:10px;margin-top:7px;padding-bottom:2px}
+  .prin-list{gap:4px;margin-top:3px}
+  .prin-row{padding:5px 7px;gap:6px;break-inside:avoid}
+  .prin-n{width:18px;height:18px;font-size:8.5px;border-radius:5px}
+  .prin-t{font-size:10.5px}.prin-d{font-size:9.5px;margin-top:1px}
+  .fut-groups{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+  .fut-sub{font-size:9px;padding:3px 0 1px}
+  .fut-row{padding:4px 0;break-inside:avoid}
+  .fut-src{font-size:10.5px}.fut-fact,.fut-apply{font-size:9.5px;margin-top:1px}
+  .shot{gap:6px;margin-top:4px}
+  .shot-img{width:44px;border-radius:5px}
+  .shot-t{font-size:9.5px}.shot-d{font-size:8.5px;margin-top:1px}
+  .an-kpi{padding:10px 12px;break-inside:avoid}
+  .an-kpi-v{font-size:19px;margin-top:4px}
+  .an-kpi-l{font-size:11.5px}
+  .an-kpi-badge{margin-top:5px;font-size:10.5px;padding:2px 7px}
+  .rpt-title{font-size:24px}
+  .rpt-eyebrow{font-size:10.5px}
+  .rpt-period{font-size:12px;margin-top:4px}
+  .rpt-hr{margin:10px 0 8px}
+  .rpt-sec-t{font-size:14.5px}
+  .an-chart{height:96px;margin-top:8px}
+  .an-chart-mlabels{font-size:10px;margin-top:4px}
+  .an-chart-note{font-size:10.5px;margin-top:4px}
+  .rpt-foot{margin-top:8px;font-size:9.5px}
+  .test-note,.empty-tab{display:none !important}
+}
 </style>
 </head>
 <body>
@@ -945,8 +1184,10 @@ var UI = {
   tab: 'dash', month: '2026-12', cmp: false, cmpStart: '2026-03', cmpEnd: '2026-08',
   q: '', cf: 'all', taskF: 'all', pq: '', pOpen: {}, openCust: null, busy: false,
   cxm: 'ALL', cxk: 'ALL', cxp: 'ALL', cxq: '',
-  litMgr: 'ALL', litStatus: 'ALL', litQ: '', sheet: ''
+  litMgr: 'ALL', litStatus: 'ALL', litQ: '', sheet: '', report: false
 };
+/* v33: 2026 연간 결산 리포트 — PIN 토큰으로 받은 데이터(메모리에만 보관 · localStorage 저장 안 함) */
+var ANNUAL_DATA = null, ANNUAL_AT = '', ANNUAL_LOADING = false, ANNUAL_ERR = '';
 var LIVE = {sg:false, docs:false, lit:false, cached:false, errors:[], fetchedAt:''};
 /* v11: PIN 잠금 토큰 — localStorage 에는 서버가 준 토큰만 저장 */
 var AUTH_TOKEN = '';
@@ -957,9 +1198,10 @@ var LOCK = {digits:'', busy:false, msg:''};
    · PIN 은 절대 저장 안 함 · KEEP_KEY==='1' 이고 저장된 토큰이 있을 때만 저장 · 12시간 지나면 무시
    · 잠금/토큰 만료/유지 해제 시 즉시 삭제 */
 var BOOT_CACHE_KEY = 'thellaw_ops_v2_boot_cache';
-var BOOT_CACHE_VER = 'v30';
+var BOOT_CACHE_VER = 'v33';
 var BOOT_CACHE_TTL = 12 * 3600 * 1000;
 var SYNCING = false;
+var IC_ANNUAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6"/><path d="M12 20V8"/><path d="M17 20v-9"/><path d="M5 9.5l4.5-4L13 8l5.5-4.5"/></svg>';
 /* v26: 2차 서류 현황판(더엘_2차서류_현황판) 연동 표시·경고 스위치 — 2026-12-25 사용자 "아직 안 쓰고 어쩌면 안 쓸 수도 있어 그냥 연동 꺼도 될 듯" → false
    · false 이면: 홈 '경영진 확인 필요'의 2차 서류 행 · 설정 '연동 상태'의 2차 서류 현황판 행 · 사건현황의 2차 서류 카드/제출 현황 표 ·
      고객 타임라인의 현황판 기록/문구 · 경영분석 이상 징후 중 2차 서류 항목을 모두 숨긴다.
@@ -984,7 +1226,7 @@ function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g, function(c){ re
 function num(v){ var n = Number(v); return isFinite(n) ? n : 0; }
 function fmtInt(n){ return num(n).toLocaleString('ko-KR'); }
 function won(n){ return fmtInt(Math.round(num(n))) + '원'; }
-function manwon(n){ return fmtInt(Math.round(num(n)/10000)) + '만 원'; }
+function manwon(n){ return eokWon(n); }   /* v33: 1억 이상은 '1억 54만 원'으로 표기 */
 function eokShort(n){ // "2억 4,545만"
   var v = Math.round(num(n)/10000);
   var e = Math.floor(v/10000), m = v%10000, s='';
@@ -994,7 +1236,7 @@ function eokShort(n){ // "2억 4,545만"
   return s;
 }
 function eokWon(n){ var s = eokShort(n).replace(/\s+$/,''); return (s==='0' ? '0원' : s + ' 원'); }
-function manShort(n){ return fmtInt(Math.round(num(n)/10000)) + '만'; }
+function manShort(n){ return eokShort(n).replace(/\s+$/,''); }   /* v33: 10,054만 → 1억 54만 (eokShort 와 동일 표기) */
 function pct(a, b){ if(!b) return '–'; return (a/b*100).toFixed(1) + '%'; }
 function deltaTxt(cur, prev){ // "+4 (+5.8%)"
   var d = cur - prev;
@@ -1324,6 +1566,7 @@ function cmpRowHtml(){
 }
 function renderCtrl(){
   var cEl = $('#ctrl'); if(!cEl) return;
+  if(UI.report){ cEl.innerHTML = ''; cEl.style.display = 'none'; return; }   /* v33: 2026 연간 결산 리포트 — 자체 상단 바 사용 */
   if(UI.tab === 'settle'){ cEl.innerHTML = ''; cEl.style.display = 'none'; return; }   /* 7 거래처 정산 — 조회 월 바 없음(자체 월 드롭다운) */
   cEl.style.display = '';
   var cmp = UI.cmp;
@@ -1364,7 +1607,7 @@ function renderTabs(){
   if(el){ el.innerHTML = h; el.className = 'tabs'; }
   renderBnav();
 }
-/* ---------- v21: 모바일 하단 4칸 내비게이션 (홈 | 실적 | 자금 | 전체 메뉴) ---------- */
+/* ---------- v21: 모바일 하단 4칸 내비게이션 (홈 | 거래처별 | 자금 | 전체 메뉴 · v33 실적→거래처별) ---------- */
 var IC_HOME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>';
 var IC_CHART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-7"/><path d="M12 20V6"/><path d="M17 20v-10"/></svg>';
 var IC_WALLET = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18"/><path d="M15.5 15h2.5"/></svg>';
@@ -1379,7 +1622,7 @@ function renderBnav(){
   function has(k){ return al.indexOf(k) >= 0; }
   var items = [];
   if(has('dash')) items.push({k:'dash', lb:'홈', ic:IC_HOME});
-  if(has('partner')) items.push({k:'partner', lb:'실적', ic:IC_CHART});
+  if(has('partner')) items.push({k:'partner', lb:'거래처별', ic:IC_CHART});
   if(has('fin')) items.push({k:'fin', lb:'자금', ic:IC_WALLET});
   var extra = ['cust','docs','analysis','settle'].filter(has);
   if(extra.length) items.push({k:'__menu', lb:'전체 메뉴', ic:IC_MENU});
@@ -1408,6 +1651,7 @@ function menuSheetHtml(){
     if(!has(items[i][0])) continue;
     h += '<button type="button" class="sh-item" data-act="tab" data-tab="' + items[i][0] + '"><span class="sh-ico">' + items[i][3] + '</span><span class="sh-l"><span class="sh-nm">' + items[i][1] + '</span><span class="sh-desc">' + items[i][2] + '</span></span><span class="sh-arr">›</span></button>';
   }
+  if(has('dash')) h += '<button type="button" class="sh-item" data-act="openAnnual"><span class="sh-ico" style="background:#0F1E33;color:#fff">' + IC_ANNUAL + '</span><span class="sh-l"><span class="sh-nm">2026 연간 결산</span><span class="sh-desc">경영실적 리포트 · KPI·월별·팀별 실적</span></span><span class="sh-arr">›</span></button>';
   h += '<div class="sh-sec">설정</div>' +
     '<button type="button" class="sh-item" data-act="sheet" data-sheet="settings"><span class="sh-ico">' + IC_GEAR + '</span><span class="sh-l"><span class="sh-nm">연동 상태 · 새로고침</span><span class="sh-desc">시트 연결 상태 · 데이터 기준 시각 · 잠금</span></span><span class="sh-arr">›</span></button>';
   return h;
@@ -1461,6 +1705,7 @@ function renderPanel(){
     el.innerHTML = '<div class="card pad mt12"><div class="empty">이 메뉴는 관리자(대표·회계책임) 권한에서만 볼 수 있습니다.</div></div>';
     return;
   }
+  if(UI.report){ el.innerHTML = renderAnnualView(); return; }
   if(UI.tab === 'dash') el.innerHTML = renderDash();
   else if(UI.tab === 'cust') el.innerHTML = renderCust();
   else if(UI.tab === 'partner') el.innerHTML = renderPartner();
@@ -1783,51 +2028,15 @@ function hkCard(lab, val, unit, sub){
   return '<div class="hk"><div class="hk-l">' + esc(lab) + '</div><div class="hk-v">' + val + '<span class="u">' + esc(unit) + '</span></div><div class="hk-s">' + esc(sub) + '</div></div>';
 }
 function monthForecast(){
-  var conf = M.dec.conf;
-  return {simple: Math.round(conf / 16 * 6 + conf), lo: 90, hi: 96};
-}
-/* v26: 경영진 전용 일일 브리핑 — 실제 라이브 데이터만으로 만든 4줄 요약 (2차 서류 제외) */
-function dashBrief(){
-  if(!M) return '';
-  var mo = UI.month, mv = monthView(mo), sg = mv.sg, es = mv.esa || zeroEsa();
-  var c = monthCmp(mo);
-  var isDec = (mo === '2026-12');
-  var lab = (mo === 'ALL') ? '2026년' : ((+mo.slice(5)) + '월');
-  function dl(){
-    if(c.kind === 'same') return '전월 동기간 대비 <b class="' + dcls(c.d) + '">' + esc(deltaCompact(c.d, c.pct)) + '</b>';
-    if(c.kind === 'full') return '전월 대비 <b class="' + dcls(c.d) + '">' + esc(deltaCompact(c.d, c.pct)) + '</b>';
-    return '<span class="flat">전월 비교 없음</span>';
-  }
-  var l1 = esc(lab) + ' 승인 확정 <b>' + fmtInt(sg.conf) + '건</b> · ' + dl();
-  var l2 = '계약달 누적 입금 <b>' + esc(compactAmt(es.paid)) + '원</b>' + (es.recovery != null ? ' (회수율 ' + es.recovery.toFixed(1) + '%)' : '');
-  var dc = SNAP.finance && SNAP.finance.decCollect;
-  if(isDec && dc && dc.chargedTotal != null){
-    l2 += ' · 입금 예정 <b>' + esc(compactAmt(num(dc.dec25 && dc.dec25.total))) + '원</b>(12/25) + <b>' + esc(compactAmt(num(dc.dec31 && dc.dec31.total))) + '원</b>(12/31)';
-  }
-  var l3, us = unsigStat(), usTxt = '약정서 미서명 <b>' + fmtInt(us.count) + '명</b>' + (us.count ? ' <span class="brief-sub">(최장 ' + esc(us.maxTxt) + ')</span>' : '');
-  if(isDec){
-    var sd = window.__stlDec || null, sm = sd && sd.summary ? sd.summary : null;
-    var stlTxt = sm ? (num(sm.remainPartners) + '곳 · ' + fmtInt(num(sm.remainCases)) + '건') : '확인 중';
-    l3 = '거래처 미정산 <b>' + esc(stlTxt) + '</b> · ' + usTxt + ' · 승인 대기 <b>' + fmtInt(M.dec.wait) + '명</b>';
-  } else {
-    l3 = usTxt + ' · 승인 대기 <b>' + fmtInt(sg.wait) + '명</b>';
-  }
-  var l4 = '';
-  if(litOn()){
-    var rk = litRiskData();
-    l4 = '기각·취하·폐지 30일 <b>' + fmtInt(rk.closed30.length) + '건</b> · 승인 후 14일↑ 송무 미등재 <b>' + fmtInt(rk.un.length) + '건</b> · 보정 단계 <b>' + fmtInt(rk.bo.length) + '건</b>';
-  }
-  var tp = todayParts();
-  var h = '<section class="brief" id="homeBrief" aria-label="오늘의 브리핑">' +
-    '<div class="brief-h"><span class="brief-dot" aria-hidden="true"></span>오늘의 브리핑 <small>' + (tp ? (tp.mo + '월 ' + tp.d + '일 기준') : esc(lab)) + '</small></div>' +
-    '<ul class="brief-l">' +
-      '<li><span class="brief-k">실적</span><span>' + l1 + '</span></li>' +
-      '<li><span class="brief-k">자금</span><span>' + l2 + '</span></li>' +
-      '<li><span class="brief-k">우선 조치</span><span>' + l3 + '</span></li>' +
-      (l4 ? '<li><span class="brief-k">송무</span><span>' + l4 + '</span></li>' : '') +
-    '</ul>' +
-  '</section>';
-  return h;
+  /* v33: 예상 범위가 현재 확정 건수보다 작아지는 모순 방지 — 말일(12/31)에는 확정치 그대로(final), 그 전에는 하단을 현재 확정 이상으로 올림 */
+  var conf = num(M.dec.conf);
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(TODAY || ''));
+  var y = m ? +m[1] : 2026, mo = m ? +m[2] : 12, day = m ? +m[3] : 31;
+  var last = new Date(y, mo, 0).getDate();
+  if(day >= last) return {final: true, simple: conf, lo: conf, hi: conf};
+  var simple = Math.max(Math.round(conf / 16 * 6 + conf), conf);
+  var lo = Math.max(90, conf), hi = Math.max(96, lo);
+  return {final: false, simple: simple, lo: lo, hi: hi};
 }
 function renderDash(){
   var h = '';
@@ -1874,10 +2083,15 @@ function dashHome(){
   h += '<p class="basis" id="homeBasis">' + esc(cmpBasisText(mo, c)) + '</p>';
   h += '<p class="basis basis-src" id="homeSource">승인기표 기준 (' + fmtInt(sg.conf) + '건 · ' + esc(compactAmt(sg.fee)) + ')' +
        ' · 입금·미수금은 이카운트 계약달 기준 (' + fmtInt(es.n) + '건 · ' + esc(compactAmt(es.fee)) + ')</p>';
-  h += dashBrief();
+  /* v33: 2026 연간 결산 원클릭 버튼 — v26 오늘의 브리핑 자리. PIN 인증 안쪽(홈)에서만 보이며, 누르면 확정 리포트를 연다 */
+  h += '<button type="button" class="annual-btn" id="btnAnnual" data-act="openAnnual" aria-label="2026 연간 결산 리포트 열기">' +
+    '<span class="annual-ic" aria-hidden="true">📊</span>' +
+    '<span class="annual-txt"><span class="annual-ttl">2026 연간 결산</span><span class="annual-sub">경영실적 리포트 · KPI·월별·팀별 실적</span></span>' +
+    '<span class="annual-arr" aria-hidden="true">›</span>' +
+  '</button>';
   h += '<section class="hk-grid" id="homeKpi">' +
     hkCard('신규 등록', fmtInt(sg.rows), '건', '승인기표 등록') +
-    hkCard('계약금 합계', fmtInt(Math.round(num(sg.down)/10000)), '만', '확정 ' + fmtInt(sg.conf) + '건 기준') +
+    hkCard('계약금 합계', esc(eokShort(sg.down)), '원', '확정 ' + fmtInt(sg.conf) + '건 기준') +
     hkCard('승인 대기', fmtInt(sg.wait), '건', (sg.apWait ? ('승인일 공란 ' + fmtInt(sg.apWait) + ' · 기표 공란 ' + fmtInt(Math.max(0, sg.wait - sg.apWait))) : '승인 상태 공란')) +
     hkCard(isDec ? '당월 취소' : '취소', fmtInt(sg.cancel), '건', '승인기표 취소 표기') +
   '</section>';
@@ -1910,11 +2124,12 @@ function dashHome(){
     '</section>';
     var fc = monthForecast();
     var w = fc.simple > 0 ? Math.max(0, Math.min(100, Math.round(sg.conf / fc.simple * 100))) : 0;
+    var fcRange = (fc.lo === fc.hi) ? fmtInt(fc.lo) : (fc.lo + '~' + fc.hi);
     h += '<section class="fc" id="homeForecast">' +
-      '<div class="fc-t">월말 예상 실적 <span class="fc-tag">보수적 전망</span></div>' +
-      '<div class="fc-big">' + fc.lo + '~' + fc.hi + '<span class="u">건</span></div>' +
-      '<div class="fc-sub">현재 <b>' + fmtInt(sg.conf) + '건</b> · 단순 페이스 <b>' + fmtInt(fc.simple) + '건</b></div>' +
-      '<div class="fc-bar" role="img" aria-label="현재 ' + sg.conf + '건 / 단순 예상 ' + fc.simple + '건"><i style="width:' + w + '%"></i></div>' +
+      '<div class="fc-t">' + (fc.final ? '월말 확정 실적' : '월말 예상 실적 <span class="fc-tag">보수적 전망</span>') + '</div>' +
+      '<div class="fc-big">' + fcRange + '<span class="u">건</span></div>' +
+      '<div class="fc-sub">현재 <b>' + fmtInt(sg.conf) + '건</b>' + (fc.final ? ' · 12월 마감' : ' · 단순 페이스 <b>' + fmtInt(fc.simple) + '건</b>') + '</div>' +
+      '<div class="fc-bar" role="img" aria-label="현재 ' + sg.conf + '건 / ' + (fc.final ? '확정' : '단순 예상 ' + fc.simple + '건') + '"><i style="width:' + w + '%"></i></div>' +
     '</section>';
 
   }
@@ -3350,20 +3565,63 @@ function finUnpaid(){
 }
 function finUpcoming(){
   var f = SNAP.finance;
-  /* v11(IMG_2692): 예정 지출에서 입금(수입) 항목 제외 — 12/25 분납금 문자 전송 4,770만 등은 들어오는 돈(입금 예정) */
-  var list = (f.upcoming || []).filter(function(it){ return !(it && /분납금|입금/.test(String(it.label || ''))); });
-  var fixedSum = 0, fixedN = 0, pendingN = 0;
-  for(var k=0;k<list.length;k++){ var x0 = list[k]; if(x0.amt != null){ fixedSum += num(x0.amt); fixedN++; } else pendingN++; }
-  var h = '<div class="sec-h">예정 지출 <small>12월 말 ~ 2027년 1월 · 확정 ' + eokShort(fixedSum) + ' 원 (' + fixedN + '건)' + (pendingN ? ' + 확인 필요 ' + pendingN + '건' : '') + '</small></div>';
+  /* v31(IMG_3024): 예정 지출을 월별 그룹으로 — 다가오는 다음 달(2027년 1월)을 첫 그룹으로 두고, 이번 달(12월·내일 12/31)은 별도 그룹으로 구분.
+     · 입금(수입) 항목(분납금 문자 전송·입금 등)은 제외 — 지출만 · 이미 지난 날짜(오늘 이전)는 숨김 */
+  var today = String(TODAY || '');
+  var thisYm = today.slice(0, 7);
+  var list = (f.upcoming || []).filter(function(it){
+    if(!it || !it.date) return false;
+    if(/분납금|입금/.test(String(it.label || ''))) return false;
+    if(today && String(it.date).length >= 10 && String(it.date) < today) return false;
+    return true;
+  });
+  if(!list.length) return '';
+  var groups = {}, keys = [];
   for(var u=0;u<list.length;u++){
-    var it = list[u];
-    var amt = it.amt != null ? won(it.amt) : (it.amtMin ? eokShort(it.amtMin) + ' ~ ' + eokShort(it.amtMax) + ' 원' : '금액 미확정');
-    var dlen = String(it.detail || '').length;
-    h += '<div class="task"><div class="t-head"><span class="pill pill-blue">' + esc(it.date) + '</span><span class="t-title">' + esc(it.label) + '</span></div>' +
-      '<div class="t-detail"><b style="font-size:17px;color:var(--text)">' + esc(amt) + '</b>' + (it.amt === null && !it.amtMin ? ' <span class="pill pill-amber">확인 필요</span>' : '') + '</div>' +
-      (it.detail ? (dlen > 36 ? '<details class="more"><summary>상세</summary><div class="more-body"><div class="t-detail">' + esc(it.detail) + '</div></div></details>' : '<div class="t-detail">' + esc(it.detail) + '</div>') : '') +
-      '</div>';
+    var ym = String(list[u].date).slice(0, 7);
+    if(!groups[ym]){ groups[ym] = []; keys.push(ym); }
+    groups[ym].push(list[u]);
   }
+  /* 미래 월 먼저 오름차순, 이번 달(또는 그 이전 월)은 마지막 그룹 */
+  var order = keys.filter(function(k){ return k > thisYm; }).sort().concat(keys.filter(function(k){ return k <= thisYm; }).sort());
+  function ymLab(ym){ var p = ym.split('-'); return p[0] + '년 ' + (+p[1]) + '월'; }
+  function dLab(d){ d = String(d || ''); return d.length >= 10 ? d.slice(5, 10) : ((+d.slice(5, 7)) + '월'); }
+  function amtTxt(it){
+    if(it.amt != null) return won(it.amt);
+    if(it.amtMin != null && it.amtMax != null) return manShort(it.amtMin) + '~' + manShort(it.amtMax) + ' 원';
+    return '';
+  }
+  function isoAdd(iso, n){ var p = String(iso).split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function dayTag(items, ym){
+    if(!today || today.slice(0, 7) !== ym) return '';
+    var minD = '';
+    for(var i=0;i<items.length;i++){ var dd = String(items[i].date || ''); if(dd.length >= 10 && (!minD || dd < minD)) minD = dd; }
+    if(!minD) return '';
+    if(minD === today) return '오늘 ' + (+minD.slice(5, 7)) + '/' + (+minD.slice(8, 10));
+    if(minD === isoAdd(today, 1)) return '내일 ' + (+minD.slice(5, 7)) + '/' + (+minD.slice(8, 10));
+    return (+minD.slice(5, 7)) + '/' + (+minD.slice(8, 10));
+  }
+  var nextLab = ymLab(order[0]);
+  var h = '<div class="sec-h" id="finOutH">예정 지출 <small>다가오는 ' + esc(nextLab) + ' 납부 예정</small></div>';
+  h += '<div class="up" id="finUpcoming">';
+  for(var g=0; g<order.length; g++){
+    var gym = order[g], items = groups[gym], fixedSum = 0, varN = 0;
+    for(var k=0;k<items.length;k++){ if(items[k].amt != null) fixedSum += num(items[k].amt); else varN++; }
+    var badge = (fixedSum ? ('확정 ' + fmtInt(fixedSum) + '원') : '') + (varN ? ((fixedSum ? ' · ' : '') + '변동/미확정 ' + varN + '건') : '');
+    var tg = dayTag(items, gym);
+    h += '<div class="up-grp' + (g === 0 ? ' up-main' : '') + '" data-ym="' + esc(gym) + '">' +
+      '<div class="up-gh"><span class="up-gm">' + esc(ymLab(gym)) + (tg ? '<small>' + esc(tg) + '</small>' : '') + '</span>' +
+      '<span class="up-gb">' + esc(badge) + '</span></div>';
+    for(var u=0; u<items.length; u++){
+      var it = items[u], at = amtTxt(it), dlen = String(it.detail || '').length;
+      h += '<div class="up-item"><div class="up-top"><span class="up-l"><span class="up-d">' + esc(dLab(it.date)) + '</span><span class="up-t">' + esc(it.label) + '</span></span>' +
+        (at ? '<span class="up-amt">' + esc(at) + '</span>' : '<span class="up-var">금액 미확정 · 확인 필요</span>') + '</div>' +
+        (it.detail ? (dlen > 44 ? '<details class="more up-more"><summary>상세</summary><div class="more-body"><div class="up-det">' + esc(it.detail) + '</div></div></details>' : '<div class="up-det">' + esc(it.detail) + '</div>') : '') +
+        '</div>';
+    }
+    h += '</div>';
+  }
+  h += '</div>';
   return h;
 }
 function finFixed(){
@@ -3493,27 +3751,25 @@ function finPeriodCard(ctx){
 }
 function renderFin(){
   var f = SNAP.finance, ctx = finCtx();
-  var h;
+  var h = '';   /* v33: 실시간 6계좌 잔액 카드 없음(사용자 지시로 제외) */
   if(ctx.isDec){
-    // 2026년 12월 — 히어로 요약 + 입금 기준 분리(계약달 누적 / 입금일 통장 유입)
-    h = heroCard({ id:'finHero', lab: '12월 계약 고객 누적 입금액', big: esc(eokShort(ctx.paid)) + '<span class="u">원</span>',
-      sub: '이카운트 계약달 12월 ' + fmtInt(ctx.n) + '건의 현재까지 누적 입금(계약금+분납) · 회수율 <b>' + (ctx.recovery != null ? ctx.recovery.toFixed(1) + '%' : '–') + '</b>',
-      cols: [{k:'총 수임료', v: esc(compactAmt(ctx.eFee))}, {k:'미수금', v: esc(compactAmt(ctx.unpaid))}] });
-    h += '<p class="basis" id="finSource">' + esc(finSourceTxt()) + ' · ' + fmtInt(ctx.n) + '건 · ' + esc(compactAmt(ctx.eFee)) + '</p>';
-    h += finDepositBasis(ctx);
-    h += finDecForecastHtml();
-    h += '<div class="sec-h">12월 입금 예정 · 자금 계획</div>';
-    h += finDecKpis(f, true);
-    h += finGroups();
-    h += finUnpaid();
+    /* v33: 자금 탭 다이어트(실시간 계좌잔액 카드는 제외) — 바로 보이는 건 예정 지출(월별) 하나.
+       · v31 정리 유지: 12월 계약 고객 누적 입금액 네이비 카드 · 12월 입금 기준 · 12월 자금 전망 · 미수금 구간 · 장기 미납 명단 삭제
+       · 나머지(12월 입금 예정·분납금 5종·고정비·손익분기·사무장별·취소)는 기본 닫힌 '상세 자금 현황' 안으로 */
     h += finUpcoming();
-    h += finFixed();
-    h += finMgrTable(ctx);
-    h += finCancelSheets();
+    var finRest = '';
+    finRest += '<div class="sec-h">12월 입금 예정 · 자금 계획</div>';
+    finRest += finDecKpis(f, true);
+    finRest += finGroups();
+    finRest += finFixed();
+    finRest += finMgrTable(ctx);
+    finRest += finCancelSheets();
+    h += '<details class="more dash-more" id="finMore"><summary><span>상세 자금 현황 펼쳐보기</span><small>12월 입금 예정 · 분납금 5종 · 월 고정비·손익분기 · 사무장별 · 취소</small></summary>' +
+         '<div class="more-body" id="finDetail">' + finRest + '</div></details>';
     return h;
   }
   // 2026년 1~11월 · 전체 · 기간 비교 — 해당 월/기간 이카운트 집계를 메인으로
-  h = heroCard({ id:'finHero', lab: ctx.full + ' 실입금 · 이카운트 계약달', big: esc(eokShort(ctx.paid)) + '<span class="u">원</span>',
+  h += heroCard({ id:'finHero', lab: ctx.full + ' 실입금 · 이카운트 계약달', big: esc(eokShort(ctx.paid)) + '<span class="u">원</span>',
     sub: '회수율 <b>' + (ctx.recovery != null ? ctx.recovery.toFixed(1) + '%' : '–') + '</b> · ' + fmtInt(ctx.n) + '건 기준',
     cols: [{k:'총 수임료', v: esc(compactAmt(ctx.eFee))}, {k:'미수금', v: esc(compactAmt(ctx.unpaid))}] });
   h += '<p class="basis" id="finSource">' + esc(finSourceTxt()) + ' · ' + fmtInt(ctx.n) + '건 · ' + esc(compactAmt(ctx.eFee)) + '</p>';
@@ -3526,7 +3782,6 @@ function renderFin(){
   '</div>' +
   '<details class="more"><summary>집계 기준</summary><div class="more-body"><p class="note">' + esc(ctx.full) + ' · 이카운트 ESA001M 계약달 기준입니다. 회수율 = 실입금 ÷ 총 수임료 · 미수금 = 총 수임료 − 실입금.</p></div></details>';
 
-  h += finUnpaid();
   h += finFixed();
   h += finMgrTable(ctx);
   h += finCancelSheets();
@@ -3881,43 +4136,31 @@ function renderAnalysis(){
   var avg = M.dec.conf / 16, simple = Math.round(avg * 6 + M.dec.conf), bt = beTiers();
   function sg2(n){ return (n >= 0 ? '+' : '') + n; }
   var fcA = monthForecast();
-  // v23: 월말 예상은 보수적 전망을 큰 메인 수치로 우선 강조 (단순 페이스는 보조 한 줄)
-  var h = heroCard({ id:'analysisHero', lab: '12월 월말 예상 · 보수적 전망', big: fcA.lo + '~' + fcA.hi + '<span class="u">건</span>',
-    sub: '현재 <b>' + fmtInt(M.dec.conf) + '건</b> · 단순 페이스 <b>' + fmtInt(simple) + '건</b>',
-    cols: [{k:'손익분기 대비(단순)', v: sg2(simple - bt.taxCntMax) + '~' + sg2(simple - bt.taxCntMin) + '<span class="u">건</span>'}, {k:'기준선', v: '80<span class="u">건 이상</span>'}] });
-  h += '<div class="sec-h">월말 예상 산출 <small>12월 진행 중(' + TODAY + ' 기준) · 확정 ' + M.dec.conf + '건 · 남은 영업일 6일(12/23·24·28·29·30·31)</small></div>';
-  h += '<div class="kpi-grid">' +
-    kpiCard('단순 일평균 페이스', '약 ' + simple + '<span class="unit">건</span>', '16영업일 ' + M.dec.conf + '건 → 일평균 ' + avg.toFixed(2) + '건 × 남은 6일 → <b>' + (simple-2) + '~' + (simple+2) + '건</b>', 'dot-blue') +
-    kpiCard('보수적 구간', '90~96<span class="unit">건</span>', '연말 둔화 반영 (9월 94 · 10월 104 · 11월 104 기준)', 'dot-amber') +
-    kpiCard('현장 기준선', '80<span class="unit">건 이상</span>', '80건 이하로 내려가면 안 된다는 현장 기준 · 세금·경비 포함 손익분기 <b>' + bt.taxCntMin + '~' + bt.taxCntMax + '건</b>', 'dot-navy') +
-    kpiCard('손익분기 대비', sg2(simple - bt.taxCntMax) + '~' + sg2(simple - bt.taxCntMin) + '<span class="unit">건</span>', '단순 페이스 ' + simple + '건 − 세금·경비 포함 손익분기 ' + bt.taxCntMin + '~' + bt.taxCntMax + '건 · 잉여자금 포함 ' + bt.allCntMin + '~' + bt.allCntMax + '건 기준 <b>' + sg2(simple - bt.allCntMax) + '~' + sg2(simple - bt.allCntMin) + '건</b>', 'dot-green') +
-  '</div>';
+  /* v33: 월말 예상 실적 역전 버그 수정 — 말일(12/31)에는 확정치 그대로, 그 전에는 예상 하단 ≥ 현재 확정 건수 */
+  var fcRangeA = (fcA.lo === fcA.hi) ? fmtInt(fcA.lo) : (fcA.lo + '~' + fcA.hi);
+  var baseCntA = fcA.final ? M.dec.conf : fcA.lo;
+  var h = heroCard({ id:'analysisHero', lab: fcA.final ? '12월 월말 확정' : '12월 월말 예상 · 보수적 전망', big: fcRangeA + '<span class="u">건</span>',
+    sub: '현재 <b>' + fmtInt(M.dec.conf) + '건</b>' + (fcA.final ? ' · 12월 마감' : ' · 단순 페이스 <b>' + fmtInt(fcA.simple) + '건</b>'),
+    cols: [{k: fcA.final ? '손익분기 대비(확정)' : '손익분기 대비(예상 하단)', v: sg2(baseCntA - bt.taxCntMax) + '~' + sg2(baseCntA - bt.taxCntMin) + '<span class="u">건</span>'}, {k:'기준선', v: '80<span class="u">건 이상</span>'}] });
+  if(fcA.final){
+    h += '<div class="sec-h">12월 월말 확정 <small>12월 마감(' + TODAY + ' 기준) · 확정 ' + fmtInt(M.dec.conf) + '건</small></div>';
+    h += '<div class="kpi-grid">' +
+      kpiCard('월말 확정 건수', fmtInt(M.dec.conf) + '<span class="unit">건</span>', '승인기표 승인일 기준 확정 · 12월 마감', 'dot-blue') +
+      kpiCard('현장 기준선', '80<span class="unit">건 이상</span>', '80건 이하로 내려가면 안 된다는 현장 기준 · 세금·경비 포함 손익분기 <b>' + bt.taxCntMin + '~' + bt.taxCntMax + '건</b>', 'dot-navy') +
+      kpiCard('손익분기 대비', sg2(M.dec.conf - bt.taxCntMax) + '~' + sg2(M.dec.conf - bt.taxCntMin) + '<span class="unit">건</span>', '확정 ' + fmtInt(M.dec.conf) + '건 − 세금·경비 포함 손익분기 ' + bt.taxCntMin + '~' + bt.taxCntMax + '건 · 잉여자금 포함 ' + bt.allCntMin + '~' + bt.allCntMax + '건 기준 <b>' + sg2(M.dec.conf - bt.allCntMax) + '~' + sg2(M.dec.conf - bt.allCntMin) + '건</b>', 'dot-green') +
+    '</div>';
+  } else {
+    h += '<div class="sec-h">월말 예상 산출 <small>12월 진행 중(' + TODAY + ' 기준) · 확정 ' + fmtInt(M.dec.conf) + '건</small></div>';
+    h += '<div class="kpi-grid">' +
+      kpiCard('단순 일평균 페이스', '약 ' + fmtInt(fcA.simple) + '<span class="unit">건</span>', '현재 확정 <b>' + fmtInt(M.dec.conf) + '건</b> 기준 단순 페이스', 'dot-blue') +
+      kpiCard('보수적 구간', fcRangeA + '<span class="unit">건</span>', '연말 둔화 반영 · 하단은 현재 확정 건수 이상 (' + fmtInt(M.dec.conf) + '건 기준)', 'dot-amber') +
+      kpiCard('현장 기준선', '80<span class="unit">건 이상</span>', '80건 이하로 내려가면 안 된다는 현장 기준 · 세금·경비 포함 손익분기 <b>' + bt.taxCntMin + '~' + bt.taxCntMax + '건</b>', 'dot-navy') +
+      kpiCard('손익분기 대비', sg2(fcA.lo - bt.taxCntMax) + '~' + sg2(fcA.hi - bt.taxCntMin) + '<span class="unit">건</span>', '예상 ' + fcRangeA + '건 − 세금·경비 포함 손익분기 ' + bt.taxCntMin + '~' + bt.taxCntMax + '건 · 잉여자금 포함 ' + bt.allCntMin + '~' + bt.allCntMax + '건 기준 <b>' + sg2(fcA.lo - bt.allCntMax) + '~' + sg2(fcA.hi - bt.allCntMin) + '건</b>', 'dot-green') +
+    '</div>';
+  }
   h += '<p class="note mt8">※ 월말 예상은 12월 진행분 기준 (과거 월은 확정 실적) · 손익분기 = 세금·경비 포함 <b>' + bt.taxCntMin + '~' + bt.taxCntMax + '건</b> (잉여자금 2,500만 포함 ' + bt.allCntMin + '~' + bt.allCntMax + '건 · 기본 고정비만 ' + bt.baseCnt + '건)</p>';
 
   if(UI.cmp) h += renderCompare();
-
-  // v26: 이상 징후 요약 — 긴급 / 주의 / 참고 3등급 · 기본은 TOP 3만, 나머지는 ‘전체 N건 펼쳐보기’(기본 닫힘)
-  //      (SHOW_SECOND_DOCS=false 이면 2차 서류 현황판 관련 항목은 anomaliesForDisplay()에서 제외)
-  var list = anomaliesForDisplay();
-  function anGrade(a){ return (a.sev === '긴급' || a.sev === '오류') ? '긴급' : (a.sev === '주의' ? '주의' : '참고'); }
-  var gc = {'긴급':0, '주의':0, '참고':0};
-  list.forEach(function(a){ gc[anGrade(a)]++; });
-  var gOrd = {'긴급':0, '주의':1, '참고':2};
-  var ordered = list.map(function(a, i){ return {a:a, g:anGrade(a), i:i}; }).sort(function(x, y){ return (gOrd[x.g] - gOrd[y.g]) || (x.i - y.i); });
-  function anItem(x){
-    return '<div class="an-item"><span class="' + sevClass(x.g) + '" style="flex:0 0 auto">' + esc(x.g) + '</span><span><span class="an-t">' + esc(x.a.title) + '</span><br><span class="an-d">' + esc(x.a.detail) + '</span></span></div>';
-  }
-  h += '<div class="sec-h" id="anomHead">이상 징후 요약 <small>긴급 ' + gc['긴급'] + ' · 주의 ' + gc['주의'] + ' · 참고 ' + gc['참고'] + '</small></div>';
-  h += '<div class="card pad" id="anomCard"><div id="anomTop">';
-  ordered.slice(0, 3).forEach(function(x){ h += anItem(x); });
-  h += '</div>';
-  if(ordered.length > 3){
-    h += '<details class="more an-more" id="anomMore"><summary>전체 ' + ordered.length + '건 펼쳐보기</summary><div class="an-rest" id="anomRest">';
-    ordered.slice(3).forEach(function(x){ h += anItem(x); });
-    h += '</div></details>';
-  }
-  if(list.some(function(a){ return String(a.code || '').indexOf('UNSIGNED:') === 0; })) h += '<p class="note mt8" id="anomUnsignedNote">※ 약정서 미서명 D+N일 = 발송일부터 오늘(' + esc(TODAY) + ')까지 달력일 기준 자동 계산 · 발송일이 없으면 발송일 미기재</p>';
-  h += '</div>';
 
   // 2026년 월별 실적 — 그래프 + 컴팩트 비교표 (월 / 확정 건수 / 수임료 / 전월 대비)
   h += '<div class="sec-h">2026년 월별 실적 <small>승인기표 확정 · 막대를 누르면 그 달로 전환</small></div>';
@@ -3938,10 +4181,352 @@ function renderAnalysis(){
   h += '<tr class="tot"><td>2026 합계</td><td>' + tConf + '건</td><td>' + manShort(tFee) + ' 원</td><td>–</td></tr>';
   h += '</tbody></table></div>';
 
-  h += dataCheckCard();
   h += simSectionHtml();
   return h;
 }
+
+
+/* =====================================================================
+   v33: 2026 연간 결산 — PIN 토큰으로 서버(getAnnual2026)에서 받아 메모리에서만 렌더
+   ===================================================================== */
+var IC_AN_PRINT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2.2"/><path d="M7 14h10v6H7z"/></svg>';
+;
+function trim1(x){ return (Math.round(x * 10) / 10).toFixed(1).replace(/\.0$/, ''); }
+function anFmtCompact(v){
+  if(v == null || v === '' || isNaN(v)) return null;
+  v = Number(v);
+  var a = Math.abs(v);
+  if(a === 0) return { t:'0', u:'원' };
+  if(a >= 1e12) return { t:trim1(v / 1e12), u:'조 원' };
+  if(a >= 1e8)  return { t:trim1(v / 1e8),  u:'억 원' };
+  if(a >= 1e4)  return { t:Math.round(v / 1e4).toLocaleString('ko-KR'), u:'만 원' };
+  return { t:Math.round(v).toLocaleString('ko-KR'), u:'원' };
+}
+
+function anFmtEok(v){ return (Math.round(v / 1e8 * 10) / 10).toFixed(1) + '억'; }
+function anKpiCard(k){
+  var v = k.value;
+  var has = (typeof v === 'number' && !isNaN(v));
+  var valHtml;
+  if(has){
+    if(k.unit === '건') valHtml = '<span class="num">' + fmtInt(v) + '</span><span class="u">건</span>';
+    else { var f = anFmtCompact(v); valHtml = '<span class="num">' + esc(f.t) + '</span><span class="u">' + esc(f.u) + '</span>'; }
+  } else {
+    valHtml = '<span class="num none">—</span><span class="u">' + esc(k.unit || '원') + '</span>';
+  }
+  var badge = '<span class="an-kpi-badge' + (has ? ' on' : '') + '">' + esc(k.badge || (has ? '반영됨' : '자료 대기')) + '</span>';
+  var sub = k.sub ? '<div class="an-kpi-sub">' + esc(k.sub) + '</div>' : '';
+  var tt = has ? ' title="' + esc(k.unit === '건' ? fmtInt(v) + '건' : Math.round(v).toLocaleString('ko-KR') + '원') + '"' : '';
+  return '<div class="an-kpi" data-kpi="' + esc(k.key) + '"' + tt + '>' +
+    '<div class="an-kpi-l">' + esc(k.label) + '</div>' +
+    '<div class="an-kpi-v">' + valHtml + '</div>' + badge + sub + '</div>';
+}
+function anMlabels(){
+  var ml = '';
+  for(var k=1;k<=12;k++) ml += '<span>' + k + '월</span>';
+  return '<div class="an-chart-anMlabels" aria-hidden="true">' + ml + '</div>';
+}
+function anCountChartHtml(){
+  var m = ANNUAL_DATA.monthlyCount || [];
+  var has = false, max = 0;
+  for(var i=0;i<12;i++){ var v = m[i]; if(typeof v === 'number' && !isNaN(v)){ has = true; if(v > max) max = v; } }
+  var h = '<div class="an-chart" role="img" aria-label="월별 계약 건수 추이 — 2026년 1월부터 12월까지 승인기표 확정 건수 막대 그래프">' +
+    '<div class="an-chart-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>';
+  if(!has){
+    h += '<div class="an-chart-pending"><span>월별 계약 건수 · 집계 대기</span></div>';
+  } else {
+    h += '<div class="an-chart-cols" aria-hidden="true">';
+    for(var j=0;j<12;j++){
+      var x = m[j];
+      if(typeof x === 'number' && !isNaN(x)){
+        var pct = max > 0 ? Math.max(6, Math.round(x / max * 82)) : 6;
+        h += '<div class="bar-col"><span class="bar-n">' + fmtInt(x) + '</span><span class="bar" style="height:' + pct + '%"></span></div>';
+      } else {
+        h += '<div class="bar-col"><span class="bar-n">–</span><span class="bar ph"></span></div>';
+      }
+    }
+    h += '</div>';
+  }
+  h += '</div>' + anMlabels();
+  h += '<div class="an-chart-note">' + esc(ANNUAL_DATA.monthlyCountNote || '') + '</div>';
+  return h;
+}
+function anCollectedChartHtml(){
+  var m = ANNUAL_DATA.monthlyCollected || [];
+  var lab = ANNUAL_DATA.monthlyLabor || [];
+  var opx = ANNUAL_DATA.monthlyOpex || [];
+  var exp = [], max = 0;
+  for(var i=0;i<12;i++){
+    var e = (typeof lab[i]==='number' && typeof opx[i]==='number') ? lab[i] + opx[i] : null;
+    exp.push(e);
+    if(typeof m[i]==='number' && m[i] > max) max = m[i];
+    if(e !== null && e > max) max = e;
+  }
+  var h = '<div class="an-chart dual" role="img" aria-label="월별 수납액 vs 지출액 — 수납액(실측)과 지출액(인건비 실측 + 수임료대장 실측 3~12월)을 월별 두 막대로 비교(단위 억 원)">' +
+    '<div class="an-chart-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' +
+    '<div class="an-chart-cols" aria-hidden="true">';
+  for(var j=0;j<12;j++){
+    var x = m[j], de = exp[j];
+    var px = max > 0 ? Math.max(6, Math.round(x / max * 82)) : 6;
+    var lx = (Math.round(x / 1e8 * 10) / 10).toFixed(1);
+    var eHtml;
+    if(de !== null){
+      var pe = max > 0 ? Math.max(6, Math.round(de / max * 82)) : 6;
+      var le = (Math.round(de / 1e8 * 10) / 10).toFixed(1);
+      eHtml = '<div class="bar-w" title="지출액 ' + fmtInt(Math.round(de)) + '원 (인건비 ' + (typeof lab[j]==='number'?fmtInt(lab[j]):'–') + ' + 대장 지출 ' + (typeof opx[j]==='number'?fmtInt(opx[j]):'–') + ')"><span class="bar-n">' + le + '</span><span class="bar ex" style="height:' + pe + '%"></span></div>';
+    } else {
+      eHtml = '<div class="bar-w" title="수임료대장 미기재 (1~2월)"><span class="bar-n">–</span><span class="bar ph" style="height:14%"></span></div>';
+    }
+    h += '<div class="bar-col"><div class="bar-duo">' +
+      '<div class="bar-w" title="수납액 ' + fmtInt(x) + '원"><span class="bar-n">' + lx + '</span><span class="bar" style="height:' + px + '%"></span></div>' +
+      eHtml +
+      '</div></div>';
+  }
+  h += '</div></div>' + anMlabels() +
+    '<div class="an-chart-legend" aria-hidden="true"><span><i class="lg-sq"></i>수납액 (실측)</span><span><i class="lg-sq ex"></i>지출액 = 인건비(실측) + 수임료대장 실측(3~12월)</span><span><i class="lg-sq ph"></i>1~2월 대장 미기재</span></div>' +
+    '<div class="an-chart-note">' + esc(ANNUAL_DATA.monthlyCollectedNote || '') + ' ' + esc(ANNUAL_DATA.monthlyExpenseNote || '') + '</div>';
+  return h;
+}
+function anTeamChartHtml(){
+  var ts = ANNUAL_DATA.teams || [];
+  var max = 0;
+  for(var i=0;i<ts.length;i++){
+    var t0 = ts[i];
+    if(t0.contract > max) max = t0.contract;
+    if(t0.collected > max) max = t0.collected;
+    if(t0.expense > max) max = t0.expense;
+    if(t0.profit > max) max = t0.profit;
+  }
+  var h = '<div class="team-list">';
+  for(var j=0;j<ts.length;j++){
+    var t = ts[j];
+    var wC = max > 0 ? Math.round(t.contract / max * 100) : 0;
+    var wP = max > 0 ? Math.round(t.collected / max * 100) : 0;
+    var wE = max > 0 ? Math.round((t.expense || 0) / max * 100) : 0;
+    var wF = max > 0 ? Math.round((t.profit || 0) / max * 100) : 0;
+    var rate = t.contract > 0 ? Math.round(t.collected / t.contract * 100) : 0;
+    h += '<div class="team-card">' +
+      '<div class="team-hd"><span class="team-nm">' + esc(t.name) + '</span><span class="team-sub">' + fmtInt(t.n) + '건 · 수납률 ' + rate + '%</span><span class="team-badge on">인건비 전 ' + (t.profit >= 0 ? '+' : '') + anFmtEok(t.profit) + '</span></div>' +
+      '<div class="team-row"><span class="team-lab">계약액</span><span class="team-track"><i style="width:' + wC + '%"></i></span><span class="team-val">' + anFmtEok(t.contract) + '</span></div>' +
+      '<div class="team-row"><span class="team-lab">수납액</span><span class="team-track pay"><i style="width:' + wP + '%"></i></span><span class="team-val">' + anFmtEok(t.collected) + '</span></div>' +
+      '<div class="team-row"><span class="team-lab">지출</span><span class="team-track ex"><i style="width:' + wE + '%"></i></span><span class="team-val">' + anFmtEok(t.expense) + '</span></div>' +
+      '<div class="team-row"><span class="team-lab">공헌</span><span class="team-track pf"><i style="width:' + wF + '%"></i></span><span class="team-val">' + (t.profit >= 0 ? '+' : '') + anFmtEok(t.profit) + '</span></div>' +
+    '</div>';
+  }
+  h += '</div><div class="an-chart-note">' + esc(ANNUAL_DATA.teamNote || '') + '</div>';
+  return h;
+}
+function anRatioChartHtml(){
+  var m = ANNUAL_DATA.monthlyCollected || [], lab = ANNUAL_DATA.monthlyLabor || [];
+  var h = '<div class="an-chart" role="img" aria-label="월별 매출 대비 인건비율 — 월별 실제 수납액 대비 인건비 비율(단위 %) 막대 그래프, 연간 23.0%">' +
+    '<div class="an-chart-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' +
+    '<div class="an-chart-cols" aria-hidden="true">';
+  for(var j=0;j<12;j++){
+    var v = (m[j] > 0 && typeof lab[j] === 'number') ? Math.round(lab[j] / m[j] * 1000) / 10 : null;
+    if(v === null){ h += '<div class="bar-col"><span class="bar-n">–</span><span class="bar ph"></span></div>'; continue; }
+    var pc = Math.max(6, Math.min(100, Math.round(v)));
+    h += '<div class="bar-col" title="' + (j+1) + '월 인건비 ' + fmtInt(lab[j]) + '원 ÷ 수납액 ' + fmtInt(m[j]) + '원 = ' + v + '%">' +
+      '<span class="bar-n">' + Math.round(v) + '%</span><span class="bar pct" style="height:' + pc + '%"></span></div>';
+  }
+  h += '</div></div>' + anMlabels() +
+    '<div class="an-chart-note">' + esc(ANNUAL_DATA.ratioNote || '') + '</div>';
+  return h;
+}
+var AN_CB_TAG = { real:'실측', conf:'확인값', est:'보수적 추정', exc:'제외', no:'미반영', chk:'추가 확인' };
+function anCbRowHtml(r){
+  var amt;
+  if (typeof r.amt === 'number') amt = fmtInt(r.amt) + '원';
+  else if (r.amtLabel) amt = r.amtLabel;
+  else amt = '제외';
+  return '<div class="cb-row"><div class="cb-l1"><span class="cb-tag ' + esc(r.tag) + '">' + esc(AN_CB_TAG[r.tag] || r.tag) + '</span>' +
+    '<span class="cb-nm">' + esc(r.nm) + '</span><span class="cb-amt">' + esc(amt) + '</span></div>' +
+    '<div class="cb-src">' + esc(r.src) + '</div></div>';
+}
+function anLedgerTableHtml(){
+  var t = ANNUAL_DATA.ledgerTable;
+  if(!t) return '';
+  var h = '<div class="lg-tbl"><table aria-label="수임료 관리대장 팀별 연간 지출 내역 (3~12월, 단위 만 원)"><thead><tr><th>팀</th>';
+  for(var i=0;i<t.cols.length;i++) h += '<th>' + esc(t.cols[i]) + '</th>';
+  h += '</tr></thead><tbody>';
+  for(var r=0;r<t.rows.length;r++){
+    var row = t.rows[r];
+    h += '<tr' + (row.total ? ' class="tot"' : '') + '><td>' + esc(row.name) + '</td>';
+    for(var c=0;c<row.v.length;c++){
+      var v = row.v[c];
+      h += '<td>' + (v === 0 ? '-' : Number(v).toLocaleString('ko-KR', {minimumFractionDigits:1, maximumFractionDigits:1})) + '</td>';
+    }
+    h += '</tr>';
+  }
+  h += '</tbody></table></div><div class="cb-src" style="margin-top:4px">' + esc(t.note || '') + ' (단위: ' + esc(t.unit || '') + ')</div>';
+  return h;
+}
+function anCostBreakdownHtml(){
+  var c = ANNUAL_DATA.cost || { labor:[], opex:[], offLedger:[] };
+  var sl = 0, so = 0, i;
+  for(i=0;i<c.labor.length;i++) sl += (c.labor[i].amt || 0);
+  for(i=0;i<c.opex.length;i++) so += (c.opex[i].amt || 0);
+  var h = '<div class="cb"><div class="cb-h"><span>① 총인건비 — 급여시트 실측 (세전 · 12회차)</span><span class="amt">' + fmtInt(sl) + '원</span></div>';
+  for(i=0;i<c.labor.length;i++) h += anCbRowHtml(c.labor[i]);
+  h += '<div class="cb-h"><span>② 총운영비 — 수임료 관리대장 실측 (3~12월 · 10개월)</span><span class="amt">' + fmtInt(so) + '원</span></div>';
+  for(i=0;i<c.opex.length;i++) h += anCbRowHtml(c.opex[i]);
+  h += '<div class="cb-total"><span>총운영비 합계 (수임료대장 실측 · 3~12월)</span><span class="amt">' + fmtInt(so) + '원</span></div></div>';
+  h += '<div class="info-t" style="margin-top:12px">수임료 관리대장 — 팀별 연간 지출 내역 (2026년 3~12월)</div>' + anLedgerTableHtml();
+  if(c.offLedger && c.offLedger.length){
+    h += '<div class="cb" style="margin-top:12px"><div class="cb-h"><span>③ 대장 밖 — 별도 미반영 · 추가 확인</span></div>';
+    for(i=0;i<c.offLedger.length;i++) h += anCbRowHtml(c.offLedger[i]);
+    h += '</div>';
+    h += '<div class="an-note" style="margin-top:8px"><b>반영 시 영업이익</b> · 6.45억(대장 실측 3~12월 기준) → 1~2월을 월평균(2.53억 × 2)으로 환산하면 <b>약 1.39억</b> → 대장에 없는 4대보험(추정)·공무원연금·건보 정산·12/31 퇴직연금(합 약 1.20억)까지 반영하면 <b>약 0.19억</b></div>';
+  }
+  h += '<div class="an-basis">' + esc(ANNUAL_DATA.costNote || '') + '</div>';
+  return h;
+}
+function anGoalsHtml(){
+  var g = ANNUAL_DATA.goals || [];
+  var h = '<ul class="goal-list">';
+  for(var i=0;i<g.length;i++){
+    h += '<li class="goal-item"><span class="goal-dot" aria-hidden="true"></span><span class="goal-t">' + esc(g[i]) + '</span></li>';
+  }
+  return h + '</ul>';
+}
+function anCasesHtml(){
+  var c = ANNUAL_DATA.cases;
+  var ps = ANNUAL_DATA.principles || [];
+  var h = '<section class="future-card" id="futureCard" aria-labelledby="futureTitle">' +
+    '<div class="rpt-sec-t" id="futureTitle">2027 업무 개편 방향<span class="unit">5대 실행 원칙 · 국내·해외 사례</span></div>' +
+    '<div class="fut-lead">' + c.lead + '</div>' +
+    '<div class="fut-grp">더엘 5대 실행 원칙</div><div class="prin-list">';
+  for(var i=0;i<ps.length;i++){
+    var sh = ps[i].shot ? '<div class="shot"><img class="shot-img" src="' + ps[i].shot + '" alt="더엘 피자 트래커 4단계 예시 화면"><div class="shot-txt"><div class="shot-t">' + esc(ps[i].shotT || '') + '</div><div class="shot-d">' + esc(ps[i].shotD || '') + '</div></div></div>' : '';
+    h += '<div class="prin-row"><span class="prin-n" aria-hidden="true">' + esc(ps[i].n) + '</span>' +
+      '<div class="prin-body"><div class="prin-t">' + esc(ps[i].t) + '</div><div class="prin-d">' + ps[i].d + '</div>' + sh + '</div></div>';
+  }
+  h += '</div><div class="fut-grp">국내·해외 참고 사례</div><div class="fut-groups">';
+  for(var g=0; g<c.groups.length; g++){
+    var grp = c.groups[g];
+    h += '<div class="fut-block"><div class="fut-sub">' + esc(grp.g) + '</div>';
+    for(var j=0;j<grp.rows.length;j++){
+      var r = grp.rows[j];
+      h += '<div class="fut-row"><div class="fut-src">' + esc(r.src) + '</div>' +
+        '<div class="fut-fact">' + esc(r.fact) + '</div>' +
+        '<div class="fut-apply">→ 더엘: ' + esc(r.apply) + '</div></div>';
+    }
+    h += '</div>';
+  }
+  h += '</div></section>';
+  return h;
+}
+function anPerfHtml(){
+  var kpi = '';
+  for(var i=0;i<ANNUAL_DATA.kpi.length;i++) kpi += anKpiCard(ANNUAL_DATA.kpi[i]);
+  return '<section class="rpt-card" aria-labelledby="rptTitle">' +
+      '<div class="rpt-eyebrow">THE L · ANNUAL REPORT 2026</div>' +
+      '<h2 class="rpt-title" id="rptTitle">2026 연간 경영실적</h2>' +
+      '<div class="rpt-period">2026.01.01 ~ 2026.12.31 · 기준일 2026.12.30</div>' +
+      '<div class="rpt-kpi" id="rptKpi">' + kpi + '</div>' +
+      '<div class="info-wrap">' +
+        '<button type="button" class="info-btn" data-act="anInfo" data-target="basisPop" aria-expanded="false" aria-controls="basisPop">ⓘ 산정 기준 · 산출 근거</button>' +
+        '<div class="info-pop" id="basisPop" hidden>' +
+          '<div class="info-t">산정 기준</div>' +
+          '<div class="an-note">' + ANNUAL_DATA.kpiNoteHtml + '</div>' +
+          '<div class="an-basis">' + esc(ANNUAL_DATA.kpiBasis) + '</div>' +
+          '<div class="info-t" style="margin-top:12px">총인건비 · 총운영비 산출 근거 — 수임료 관리대장 실측</div>' +
+          anCostBreakdownHtml() +
+        '</div>' +
+      '</div>' +
+      '<hr class="rpt-hr">' +
+      '<div class="rpt-sec-t">월별 계약 건수<span class="unit">단위: 건</span></div>' +
+      anCountChartHtml() +
+      '<hr class="rpt-hr">' +
+      '<div class="rpt-sec-t">월별 수납액 vs 지출액<span class="unit">단위: 억 원</span></div>' +
+      anCollectedChartHtml() +
+      '<hr class="rpt-hr">' +
+      '<div class="rpt-sec-t">월별 매출 대비 인건비율<span class="unit">단위: %</span></div>' +
+      anRatioChartHtml() +
+      '<hr class="rpt-hr">' +
+      '<div class="rpt-sec-t">팀별 공헌이익 (인건비 차감 전)<span class="unit">단위: 억 원</span></div>' +
+      anTeamChartHtml() +
+      '<hr class="rpt-hr">' +
+      '<div class="rpt-sec-t">2027년 핵심 경영과제</div>' +
+      anGoalsHtml() +
+    '</section>';
+}
+function anReportHtml(){
+  return '<div class="rpt-wrap" id="rpt">' +
+    '<div class="rpt-bar">' +
+      '<button type="button" class="rpt-back" data-act="closeAnnual">‹ 경영 현황</button>' +
+      '<button type="button" class="rpt-print" data-act="anPrint" aria-label="인쇄 또는 PDF로 저장">' + IC_AN_PRINT + '<span>인쇄 / PDF 저장</span></button>' +
+    '</div>' +
+    anPerfHtml() +
+    '<div class="more-wrap">' +
+      '<button type="button" class="more-btn" id="btnMore" data-act="anMore" data-target="moreWrap" aria-expanded="false" aria-controls="moreWrap">자세한 내용 보기 ▾</button>' +
+      '<div class="an-more-body" id="moreWrap" hidden>' +
+        anCasesHtml() +
+      '</div>' +
+    '</div>' +
+    '<div class="rpt-foot">THE L · 2026 연간 결산 리포트 · 실데이터 반영 (2026-12-30 기준)</div>' +
+  '</div>';
+}
+function renderAnnualView(){
+  if(ANNUAL_LOADING){
+    return '<div class="rpt-wrap" id="rpt"><div class="rpt-bar"><button type="button" class="rpt-back" data-act="closeAnnual">‹ 경영 현황</button></div>' +
+      '<div class="card pad mt12"><div class="empty">2026 연간 결산을 불러오는 중…</div></div></div>';
+  }
+  if(!ANNUAL_DATA){
+    return '<div class="rpt-wrap" id="rpt"><div class="rpt-bar"><button type="button" class="rpt-back" data-act="closeAnnual">‹ 경영 현황</button></div>' +
+      '<div class="card pad mt12"><div class="empty">' + esc(ANNUAL_ERR || '2026 연간 결산 데이터가 없습니다') +
+      '<div class="mt8"><button type="button" class="btn-line" data-act="annualReload">다시 불러오기</button></div></div></div></div>';
+  }
+  return anReportHtml();
+}
+function openAnnual(){
+  UI.report = true; UI.sheet = ''; closeModal();
+  if(ANNUAL_DATA){
+    renderCtrl(); renderTabs(); renderSheet(); renderPanel(); window.scrollTo(0, 0); return;
+  }
+  ANNUAL_LOADING = true; ANNUAL_ERR = '';
+  renderCtrl(); renderTabs(); renderSheet(); renderPanel(); window.scrollTo(0, 0);
+  loadAnnual();
+}
+function closeAnnual(){
+  UI.report = false;
+  renderCtrl(); renderTabs(); renderPanel(); window.scrollTo(0, 0);
+}
+function loadAnnual(){
+  ANNUAL_LOADING = true; ANNUAL_ERR = '';
+  if(UI.report) renderPanel();
+  var tk = AUTH_TOKEN || getToken();
+  api('getAnnual2026', [tk]).then(function(res){
+    ANNUAL_LOADING = false;
+    if(res && res.locked){ clearToken(); showLock('시간이 지나 잠겼습니다. 비밀번호를 다시 입력해 주세요'); return; }
+    if(!res || !res.ok || !res.data){ ANNUAL_ERR = (res && res.error) || '2026 연간 결산 데이터를 불러오지 못했습니다'; if(UI.report) renderPanel(); return; }
+    ANNUAL_DATA = res.data; ANNUAL_AT = res.generatedAt || '';
+    if(UI.report) renderPanel();
+  }).catch(function(e){
+    ANNUAL_LOADING = false; ANNUAL_ERR = '불러오기 실패: ' + (e && e.message ? e.message : e);
+    if(UI.report) renderPanel();
+  });
+}
+
+/* v33: iOS 전체화면(홈 화면 앱·인앱 웹뷰)에서 env(safe-area-inset-top)이 0으로 오는 경우 최소 상단 여백 확보 */
+function ensureIosSafeTop(){
+  try{
+    var ua = navigator.userAgent || '';
+    if(!/iPhone|iPod/.test(ua)) return;
+    var probe = document.createElement('div');
+    probe.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none';
+    document.body.appendChild(probe);
+    var envTop = probe.getBoundingClientRect().height || 0;
+    document.body.removeChild(probe);
+    var standalone = (navigator.standalone === true) || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    var fullBleed = standalone || (window.innerHeight >= (window.screen.height - 4));
+    if(envTop < 20 && fullBleed){
+      var minTop = (window.screen.height >= 812 ? 54 : 24) + 'px';
+      document.documentElement.style.setProperty('--safe-top-min', minTop);
+      document.body.classList.add('ios-bleed');
+    }
+  }catch(e){}
+}
+ensureIosSafeTop();
 
 /* =====================================================================
    EVENTS
@@ -3950,8 +4535,14 @@ document.addEventListener('click', function(ev){
   var t = ev.target.closest('[data-act]');
   if(!t) return;
   var act = t.getAttribute('data-act');
-  if(act === 'tab'){ UI.tab = t.getAttribute('data-tab'); UI.sheet = ''; closeModal(); renderCtrl(); renderTabs(); renderSheet(); renderPanel(); window.scrollTo(0, 0); }
-  else if(act === 'goto'){ var gtab = t.getAttribute('data-tab'); var gcf = t.getAttribute('data-cf'); if(gcf) UI.cf = gcf; else if(gtab === 'cust') UI.cf = 'all'; UI.tab = gtab; UI.sheet = ''; closeModal(); renderCtrl(); renderTabs(); renderSheet(); renderPanel(); window.scrollTo(0, 0); }
+  if(act === 'tab'){ UI.tab = t.getAttribute('data-tab'); UI.report = false; UI.sheet = ''; closeModal(); renderCtrl(); renderTabs(); renderSheet(); renderPanel(); window.scrollTo(0, 0); }
+  else if(act === 'openAnnual'){ openAnnual(); }
+  else if(act === 'closeAnnual'){ closeAnnual(); }
+  else if(act === 'annualReload'){ loadAnnual(); }
+  else if(act === 'anPrint'){ window.print(); }
+  else if(act === 'anInfo'){ var anPid = t.getAttribute('data-target'); var anPop = document.getElementById(anPid); if(anPop){ var anHid = anPop.hasAttribute('hidden'); if(anHid) anPop.removeAttribute('hidden'); else anPop.setAttribute('hidden', ''); t.setAttribute('aria-expanded', anHid ? 'true' : 'false'); } }
+  else if(act === 'anMore'){ var anMid = t.getAttribute('data-target'); var anMb = document.getElementById(anMid); if(anMb){ var anMh = anMb.hasAttribute('hidden'); if(anMh){ anMb.removeAttribute('hidden'); t.textContent = '간단히 보기 ▴'; t.setAttribute('aria-expanded', 'true'); } else { anMb.setAttribute('hidden', ''); t.textContent = '자세한 내용 보기 ▾'; t.setAttribute('aria-expanded', 'false'); } } }
+  else if(act === 'goto'){ var gtab = t.getAttribute('data-tab'); var gcf = t.getAttribute('data-cf'); if(gcf) UI.cf = gcf; else if(gtab === 'cust') UI.cf = 'all'; UI.tab = gtab; UI.report = false; UI.sheet = ''; closeModal(); renderCtrl(); renderTabs(); renderSheet(); renderPanel(); window.scrollTo(0, 0); }
   else if(act === 'sheet'){ var sk = t.getAttribute('data-sheet') || 'menu'; openSheet(UI.sheet === sk ? '' : sk); }
   else if(act === 'closeSheet'){ closeSheet(); }
   else if(act === 'toggleCmp'){ UI.cmp = !UI.cmp; renderCtrl(); if(UI.tab === 'dash' || UI.tab === 'analysis' || UI.tab === 'fin') renderPanel(); }
@@ -4085,6 +4676,7 @@ function lockPaint(){
 }
 function showLock(msg){
   SNAP = null; M = null; BOOT = null; USER = null; STL.data = null; STL.busy = ''; STL.loading = false; STL.modal = null; STL.sheet = null; window.__stlDec = null; UI.sheet = '';
+  UI.report = false; ANNUAL_DATA = null; ANNUAL_AT = ''; ANNUAL_LOADING = false; ANNUAL_ERR = '';
   LOCK = {digits:'', busy:false, msg: msg || ''};
   try{ $('#modal').hidden = true; }catch(e){}
   document.body.style.overflow = '';
@@ -4109,6 +4701,9 @@ function showLock(msg){
   if(msg){ var er = document.getElementById('lockErr'); if(er) er.textContent = msg; }
 }
 function lockApp(){
+  /* v33: 설정 → 잠금(로그아웃) — 서버에 저장된 기기 토큰도 폐기해 이 기기 자동 로그인을 해제한다 */
+  var tkL = getToken();
+  if(tkL && !window.__LOCAL__){ try{ gasCall('revokeDevice', [tkL]).catch(function(){}); }catch(eL){} }
   clearToken();
   REFRESHING = false;
   showLock('');
@@ -4122,9 +4717,12 @@ function submitPin(){
     LOCK.busy = false;
     if(res && res.ok && res.token){
       var keepEl = document.getElementById('lockKeep');
-      saveToken(res.token, keepEl ? !!keepEl.checked : true);
+      var keepThis = keepEl ? !!keepEl.checked : true;
+      /* v33: '이 기기에서 유지' 체크 시 서버가 발급한 기기 토큰(오래 유지)을 저장 → 같은 기기(내 폰)는 다시 PIN 을 묻지 않는다 */
+      var saveTk = (keepThis && res.deviceToken) ? res.deviceToken : res.token;
+      saveToken(saveTk, keepThis);
       document.body.classList.remove('locking');
-      bootWithToken(res.token);
+      bootWithToken(saveTk);
     } else {
       LOCK.digits = ''; LOCK.msg = (res && res.error) || '비밀번호가 일치하지 않습니다';
       lockPaint();
